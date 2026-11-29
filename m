@@ -2,105 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02EB9606A31C
-	for <ath10k@archiver.kernel.org>; Sat, 28 Nov 2026 20:31:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E84F7606A336
+	for <ath10k@archiver.kernel.org>; Sun, 29 Nov 2026 09:03:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hbxGVwJA;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DOWSw02M
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CDSDzRdC;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OWOV45gb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:MIME-Version:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=d9O+XyIyNGj3TCdOizAXGIQw9TCOaevUuwhgRcfaS78=; b=hbxGVwJAyAYk+q2yky86XHBECX
-	ecXONNSrYVST6CNvu5+GjOXbj8iwF1uns7p5q1cBL/K1ckbryk8GW3ONLRduytloy0NXONxKP4FpF
-	hYbcNmuxOc+8RjFsan5yEDhOeRVlmwRTrs4KjMCrsRzTRUYweWE0ylmz2SU4KlkTjPrSzN+oeQYXO
-	bW7tztGSvr9Al66Pn/38OFhV7fV5ybyJ93wHV9yOsQkADTrFyaT/0XEmWF8ARnbQCPVOxeqMAR0lo
-	537+E4b3N6c0X6qCqXLso/hpo5YcCNSWqG2atxJ6OKvmpwOOCXga+Dge3PHFNFVakmRL1EggcQsVl
-	8Tf85S0Q==;
+	bh=Bra6GOzUHxPEiFoPSuvH32c+taQNHpWwv3qGC2h6ODo=; b=CDSDzRdCx9q63M8wOnIP3ZLCxL
+	p0F6TLb/5bOXZDz7M+wS/zxNwh6pmkfWgLCFaoPMyw4hew4hb3ynuV0/f+E5xl7VxyLT8OJ6uXuGi
+	7tkZHDdw45JQOQFxrIZoEcZh7X1uRZ+Nb/echue51Jfk/wgMhL5N3IzuiU7QDp55jK8TsDxDTgb9B
+	ucxkKsdBvXLYvV9/srUdg9l2PYBgh2NzafZAhtmtc8XLzy2SIcOmb5BqreWKoBqt55poSLKiU3Mk5
+	sF3WL2Y4Nyg1qFfk/xTz90ju8Xr+8hWK0TtWvgKMV3MtQEdQBRlgLvLawvGrfoaGnoKV8Bf+LJ7aK
+	t753QWlw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXP4U-00000001AyQ-2LcL;
-	Sat, 28 Nov 2026 20:30:58 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xXap2-00000001iJU-1fxE;
+	Sun, 29 Nov 2026 09:03:48 +0000
+Received: from mail-qv1-xf35.google.com ([2607:f8b0:4864:20::f35])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXP4T-00000001AyK-1jX3
+	id 1xXaoz-00000001iJB-1BB8
 	for ath10k@lists.infradead.org;
-	Sat, 28 Nov 2026 20:30:57 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 112AB60A77;
-	Sat, 28 Nov 2026 20:30:56 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795897855;
-	b=qC33Y87AU1198rdy/JvbaeXmVJXcJta/EwTTQaWcFi2ExtzCXJOEo0Jo5dAWUwpPVMQR
-	 YuirpkbIieYCSj65c7YHzVfGEcAaxMp2JWYXVLClZYNQdhliA1Y+deOmXtpW1a6v7gdnS
-	 WwNuZ+ZcXTbCK+00hnVmqweu8qmCbDwlsU2fxOaR1aoT/4Z+qWIqi7Ujg6Kn7uv0JncIL
-	 1pOf2Z5eME9sx1WfzyskKS+lqvZ7mtgo7f/H1jd1qb0YtxSKjRSgTJv8fscXe+NFod9i6
-	 pzsC5ZH0u+026E0Lq3GLypYflnWi6R3paUBPmX9mtQNauaeN8OLTGKTkcS2mljuRy3w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795897855;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=d9O+XyIyNGj3TCdOizAXGIQw9TCOaevUuwhgRcfaS78=;
-	b=UURCHXWaYbrPULgL660KXiZEeQ7IW8OisbYqEAoPRAnf3juQGkjAFKYwLH0o7FqslLVp
-	 Cy0uTDjwcj7lUVFqlEAkhfXJ9yPE0hf8v+sp8QLZxeXtfZgw1mdDw///+8w7fuwo1+Fp+
-	 5hZpWvwG8O0+pslkzLhg9Rn/4i427sJr/mgDCTRewN8alBZNxZuQG6zBsuj6FubET+s1w
-	 B0PhmxHh1jS61XWcxS8CCwb+Yt8KuA0SXHx28SRaAlYQ9isNru//EEZlRrNckq6nih5E1
-	 sMxUmVwLIX6X+3OAHCRy0HPDnZUkw33ZYVx8OKBLYgqSHGIoThlTcZUAlXtZLGNePAA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3A3DA1F000C1;
-	Sat, 28 Nov 2026 20:30:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795897855;
-	bh=d9O+XyIyNGj3TCdOizAXGIQw9TCOaevUuwhgRcfaS78=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=DOWSw02MNRHJ/P8jRohRx/F7O9tCZ9K5Nj+2wB5Ip0CgOC/x1xN9J29knITRMIRM5
-	 4hvh7fNvIFG4552nblMR8kZCMkO1pz0wEYDiJ1eqOB3kDkMItBRvGs5jcOHI3/7DRu
-	 AulsjXGGrApj0Tf1kskYscpbl2WYDrva4DQYaMAjrg/OCl/x0eeO/LzR43sGvP4zsC
-	 1dbKIWapajOrrVnvxb4HANmNMhQXHpBYS8EyJdRAN6DUqHhxXV4LRtN8OSn8wDX5or
-	 g/2NYA1j+4ss25Ha+7yx8pUCBIPKDTXMejhQvSCEg2kfBgsdNZyvxXqD/i4zQOpUgm
-	 npFu7FFooaP8A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BCB694E21B;
-	Sat, 28 Nov 2026 20:30:54 +0000 (UTC)
-From: Orel Fichman via B4 Relay <devnull+orelmz.gmail.com@kernel.org>
-Date: Sat, 28 Nov 2026 22:30:35 +0200
-Subject: [PATCH] wifi: ath10k: reset TXBF before taking the vdev down on
- disassoc
+	Sun, 29 Nov 2026 09:03:46 +0000
+Received: by mail-qv1-xf35.google.com with SMTP id 6a1803df08f44-91f0274f88cso127528876d6.0
+        for <ath10k@lists.infradead.org>; Sun, 29 Nov 2026 01:03:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795943023; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Ag9p2chWBf5JTUQDju/m6rAeAEptAayoDsVc9tdXDgSlRBl8E7pWRaZex42gGx/2Ad
+         oXouNDza8It24H3UMxArq/rhpUyzfZnsVEJ2qtK8YTEoXIQjGhYVQV8VvLsKG26uz1hA
+         EZftaWFg41B151+S1DhrGiHtR9aNV7hpK2hCVbzvPYNH626EF8Fs49/0ZDxARtstWYjN
+         2KGT0VIEQcUnS+TxBBOJrAUnXKwQ2AoPfV7ImAQFEqHeEIT0D3MxdjghHVw9hMWTyk7E
+         U5uteEK36KdjM+TPXPDl1DydJ5ABlONhx7cY4pSH1AW0VVGJVneB/ReyS1lsEnG9QUhg
+         G3fA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=Bra6GOzUHxPEiFoPSuvH32c+taQNHpWwv3qGC2h6ODo=;
+        fh=257NU1k7yWpMtvADl0QXIxasDlKNfhRrsESSisMuHik=;
+        b=nKSHrjlpy6xsLzge2b++J8V7OBW09cr6ocOQeXm8w3ve7WL0V5qjnej2rziuWWR8D8
+         J4Uno3fEQjxyQzMpd/xgzkMC+VyDKSoz4nrlgjuWdN1d59cUBe2mULciTxfc/BfnfStz
+         RVskV3+niV/45typvERT3Jl6agNJlT225vWZeT7KRMOxPj5MN4Bh4H6fsRM9DjmzwT+q
+         S46ZX0H+eOOW9iopmaqa70XQlvqyGUBLxW+r5Cb5YGOXW/tsw0G5Cdng7L90TZIwgji6
+         9NKQYGrB1U3qgVodE1wahBUvuQZOHiwdwOTsRyqf5kMq6XCKVXgxEJU5rDf8etoaT/aT
+         vqNA==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795943023; x=1796547823; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Bra6GOzUHxPEiFoPSuvH32c+taQNHpWwv3qGC2h6ODo=;
+        b=OWOV45gbXd6GJEcVBGu0wpnjW/WhdOtVA7GKyaz95Q1k5GqBBWyKLJndA4m1qqrN9Q
+         Tg11MgDn354yAcoNB+lZhZpqWCBbEIS1s2ANmunquJRpuUQ7v2dZDdMhfClIMMIh83So
+         fxNomw/Y308Xinay2WwEpdWIjRerG8UgBmpfOwk/Sq+mNWBgtX15dZY3bsCtkdMOZgHt
+         O6GwxmjofchhifbhtIlPqfQDz2xtP61CYK0gPMMNFX+nFoE4Oc5YEMUWW6AZS70ByFq8
+         LrXB7CLDs4rbODsddcq7I8PYNgIEbiNGydS0Z9oHNrQ7KXiT/vQP7OARDTxpwrC82o/H
+         CDuQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795943023; x=1796547823;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Bra6GOzUHxPEiFoPSuvH32c+taQNHpWwv3qGC2h6ODo=;
+        b=PBzuaJBafk3YTpN5kjAPgcCRcq3eOagAgI77gJjXsyn7N62AIaOGb1QTgcpeQ0s3E9
+         38GTzqkFmOP+4pmoTMzRKOz6+LSGfD9OECrGl7JnTVG91BaeGQtZ8sSwDmPc0nYrLqWi
+         lSm46w9sYJH9ZmcR7SpC4fNpg3oA2o0trxNohFIEh6mB4YvoEDtIIokkS6/WwJXUffQl
+         svqI+jZ0M5dOFuK/ZkFrjpqQ5tBiYmQnB4GhQiYm1ox7N+Z0k2kCVwhLBG/eCHk0a3/+
+         WPqAL6WoLx9quIcACo5cx9lVpLhOGT8BXqL2AXuLtGxe7n6Ca3YCZmA7cHdsULO7NzZT
+         fRbw==
+X-Gm-Message-State: APuU4Z+E97kTcGoa1lVsb9/mkGItn89N2oUVw6BEY/q7IC48mMF3NfeB
+	VOXi9vz0kg5MU+rPoH6fHjx2QFVF3nSLrK4HAIHI/D8B0iBE7z5oueI70eM0JWg9UIr/7NCtAnH
+	SphkAOmKOPC2dJgOzyoNxN/fR0cKCGywg98FS
+X-Gm-Gg: AZFdTZfgD+N6F752t0z8G0hbhyFHcU9t9XV5DLOLu9L+5HuOL8vJp5BX3TpbiMQiI4G
+	KUPAqEaJXNaRV9ONtdV4ZIIALcUoLH6h9XRbWAotO/Dl2zCpPHAvm4I5lybqvkbKluLOFCYtWYN
+	BMMM0pXQATUWXw/qrm+rkgpsjAroJSoeqdoZBw22H2dw4SnWGJgRmPQmLNa9RwdqDtgxjNg+YlC
+	d1cK3nEhg0MyqsbepqKaKwwwzHaV1GxOnUEOIwcaTH/ShHir7gEqZdMgoD/SbDjLqwrnNnqqvCv
+	nfybEJOUmcf9f7i5GoK/nH0AuBl0n87H9tYgiudNTb87fmKuoR7zuXUNTfM4GFlQyW6WZvbt6Nx
+	RGL0Dmhi0R+S/AwOoMs2HWNTBg6NIifaAJqsx9Q==
+X-Received: by 2002:a05:6214:4f01:b0:91e:9b7a:7f12 with SMTP id
+ 6a1803df08f44-92134abd48fmr428282056d6.9.1795943023304; Sun, 29 Nov 2026
+ 01:03:43 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261128-ath10k-txbf-disassoc-v1-1-c714edd639a3@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDQAxA0atI1g2YYEvpVUoX4yRqFLRMpkUQ7
- +60Lt/i/w1ck6nDo9og6dfclrmALhXEIcy9okkxcM03Ir5jyAPVE+a17VDMg/sSUVnkShoajgI
- lfSftbP1vn6/T/mlHjfn3gn0/ADMLUk94AAAA
-X-Change-ID: 20261128-ath10k-txbf-disassoc-e2dd51ea42cd
-To: Jeff Johnson <jjohnson@kernel.org>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: linux-wireless@vger.kernel.org, ath10k@lists.infradead.org, 
- "Claude Opus 5.5" <noreply@anthropic.com>, Orel Fichman <orelmz@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795897854; l=2596;
- i=orelmz@gmail.com; s=20261128; h=from:subject:message-id;
- bh=SdDEtslTVtzP5XubbEBuJRKOLY+v1lLUgiIWwZ7DBkc=;
- b=UwdGdB61aLmBiaNoIpMPUVKCKYFPgXB2be87YRbLJg34XO3w3imcEcE5Zsdmu1bOT8flHk1Dy
- LTkv4rgv2zUD2RGHuW0UmVLG5hQLlXoXop9cCZUCuIr9h0J7GBCPc7K
-X-Developer-Key: i=orelmz@gmail.com; a=ed25519;
- pk=V/0LisYOqumnXjWepsPmrdFQvGO2Ne5eOAuTPmK2yMQ=
-X-Endpoint-Received: by B4 Relay for orelmz@gmail.com/20261128 with
- auth_id=1679
-X-Original-From: Orel Fichman <orelmz@gmail.com>
-Content-Transfer-Encoding: 7bit
+From: Morgan Wong <pbodq2@gmail.com>
+Date: Sun, 29 Nov 2026 17:03:31 +0800
+X-Gm-Features: Aa3M54oHc7GfH92LJRkxh7ihbhQra9FVqIVPEgwgzO7cZkYSd5a_7LskNG59wSU
+Message-ID: <CABzKGg0_8QNsRUSPVuqygQVqqHxgXwZjKAbXj8nc1FCBV0=MPg@mail.gmail.com>
+Subject: [PATCH 1/1] wifi: ath10k: fix missing unlocks of htt stats buffer
+ synchronization handler
+To: ath10k@lists.infradead.org
+Cc: linux-wireless@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261129_010345_350580_66993F13 
+X-CRM114-Status: UNSURE (   8.03  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: ath10k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,86 +111,66 @@ List-Post: <mailto:ath10k@lists.infradead.org>
 List-Help: <mailto:ath10k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath10k>,
  <mailto:ath10k-request@lists.infradead.org?subject=subscribe>
-Reply-To: orelmz@gmail.com
 Sender: "ath10k" <ath10k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Orel Fichman <orelmz@gmail.com>
+Unbalanced unlocks or repeated locks in the normal path cause kernel
+stall in the long run.
 
-On WCN3990 with firmware WLAN.HL.1.0.1 (SDM630, Nokia 6.1), every
-disconnect crashes the WLAN firmware, which takes the modem down with
-it:
+Tested-on: Linksys WHW03 v2 with both radios,
+IPQ4019 (qca4019 hw1.0 with firmware ver 10.4-3.6-00140)
+QCA9886 (qca9888 hw2.0 with firmware ver 10.4-3.9.0.2-00157)
+on Openwrt 25.12.6 (kernel 6.18.60 with built-in mac80211 7.2RC backports)
 
-  qcom-q6v5-mss 4080000.remoteproc: fatal error received: err_qdi.c:459:EX:wlan_process:1:WLAN RT:3082:PC=b00c9af4
-
-ath10k_bss_disassoc() resets the TXBF vdev param after
-ath10k_wmi_vdev_down(), and this firmware does not cope with TXBF being
-changed on a vdev that is down. Reset it first and only then bring the
-vdev down. A failed reset no longer skips the rest of the teardown.
-
-The crash was tracked down and the fix written with the help of Claude,
-an AI assistant, in an interactive debugging session on the device.
-
-Tested-on: WCN3990 hw1.0 SNOC WLAN.HL.1.0.1.c2-00717-QCAHLSWMTPLZ-1
-
-Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
-Signed-off-by: Orel Fichman <orelmz@gmail.com>
+Fixes: cec17c382140 ("ath10k: add per peer htt tx stats support for 10.4")
+Link: https://lore.kernel.org/all/1475852332-18217-2-git-send-email-akolli@qti.qualcomm.com
+Signed-off-by: Morgan Wong <pbodq2@gmail.com>
 ---
-Tested by disconnecting/reconnecting and toggling the radio repeatedly:
-the firmware crashed on every disconnect before this change and never
-after it.
-Only tested on WCN3990; on other chips this just moves an existing vdev param update ahead of vdev down.
----
- drivers/net/wireless/ath/ath10k/mac.c | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ drivers/net/wireless/ath/ath10k/htt_rx.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/ath/ath10k/mac.c b/drivers/net/wireless/ath/ath10k/mac.c
-index 8e604697d..fe9e7c20f 100644
---- a/drivers/net/wireless/ath/ath10k/mac.c
-+++ b/drivers/net/wireless/ath/ath10k/mac.c
-@@ -3198,6 +3198,14 @@ static void ath10k_bss_disassoc(struct ieee80211_hw *hw,
- 	ath10k_dbg(ar, ATH10K_DBG_MAC, "mac vdev %i disassoc bssid %pM\n",
- 		   arvif->vdev_id, arvif->bssid);
- 
-+	/* Some firmware (e.g. WCN3990 WLAN.HL.1.0.1) crashes if TXBF is
-+	 * changed on a vdev that is down, so reset it first.
-+	 */
-+	ret = ath10k_mac_vif_recalc_txbf(ar, vif, vht_cap);
-+	if (ret)
-+		ath10k_warn(ar, "failed to recalc txbf for vdev %i: %d\n",
-+			    arvif->vdev_id, ret);
+diff --git a/drivers/net/wireless/ath/ath10k/htt_rx.c
+b/drivers/net/wireless/ath/ath10k/htt_rx.c
+index ab2d373b4750..59b575dd5776 100644
+--- a/drivers/net/wireless/ath/ath10k/htt_rx.c
++++ b/drivers/net/wireless/ath/ath10k/htt_rx.c
+@@ -3942,7 +3942,7 @@ static void ath10k_htt_fetch_peer_stats(struct ath10k *ar,
+  spin_lock_bh(&ar->data_lock);
+  peer = ath10k_peer_find_by_id(ar, peer_id);
+  if (!peer || !peer->sta) {
+- ath10k_warn(ar, "Invalid peer id %d peer stats buffer\n",
++ ath10k_warn(ar, "Invalid peer id %d in peer stats buffer\n",
+     peer_id);
+  goto out;
+  }
+@@ -3965,6 +3965,11 @@ static void ath10k_htt_fetch_peer_stats(struct
+ath10k *ar,
+
+  ath10k_update_per_peer_tx_stats(ar, sta, p_tx_stats);
+  }
 +
- 	ret = ath10k_wmi_vdev_down(ar, arvif->vdev_id);
- 	if (ret)
- 		ath10k_warn(ar, "failed to down vdev %i: %d\n",
-@@ -3205,13 +3213,6 @@ static void ath10k_bss_disassoc(struct ieee80211_hw *hw,
- 
- 	arvif->def_wep_key_idx = -1;
- 
--	ret = ath10k_mac_vif_recalc_txbf(ar, vif, vht_cap);
--	if (ret) {
--		ath10k_warn(ar, "failed to recalc txbf for vdev %i: %d\n",
--			    arvif->vdev_id, ret);
--		return;
--	}
--
- 	arvif->is_up = false;
- 
- 	ath10k_mac_txpower_recalc(ar);
++ spin_unlock_bh(&ar->data_lock);
++ rcu_read_unlock();
++
++ return;
 
----
-base-commit: 18d0bedbb5f0538396cb7f763ed9cd1dd69c5b23
-change-id: 20261128-ath10k-txbf-disassoc-e2dd51ea42cd
+ out:
+  spin_unlock_bh(&ar->data_lock);
+@@ -4017,6 +4022,7 @@ static void ath10k_fetch_10_2_tx_stats(struct
+ath10k *ar, u8 *data)
 
-Best regards,
---  
-Orel Fichman <orelmz@gmail.com>
+  ath10k_update_per_peer_tx_stats(ar, sta, p_tx_stats);
+  }
++
+  spin_unlock_bh(&ar->data_lock);
+  rcu_read_unlock();
 
-
+-- 
+2.56.1
 
