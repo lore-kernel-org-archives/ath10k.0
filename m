@@ -2,137 +2,152 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C6BE606A31A
-	for <ath10k@archiver.kernel.org>; Wed,  2 Dec 2026 03:18:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B3B1606A684
+	for <ath10k@archiver.kernel.org>; Wed,  2 Dec 2026 06:09:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LBg6eqVJ;
-	dkim=pass (2048-bit key, unprotected) header.d=OUTLOOK.IN header.i=@OUTLOOK.IN header.a=rsa-sha256 header.s=selector1 header.b=WWNEFMeC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xu3UENKg;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TroBQSid;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Jlafac3o
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=ZY50+iYx7Qd02KACdJfsrS00cDygubtNwL8E1oUi4XE=; b=LBg6eqVJvcoT8nlbTWNgODVmtq
-	oDUnQ66KQKHYevgxYe8gzvOv/oQE+No5e4ZmSHF1CgsqXzj5Os5Ne1H9mLuFByZIOYwHcS5B3C3OD
-	hVl0TuLH25GZ1yWeKZwNYF19cZUDnvkzJum7yE/rrG/obH7iYsFMVDUn0xmto7adWf0YVARmExxPw
-	ohXnKrhFRcCKuKPqb0tFKlLUJzbUelys1KmMxJBdWdKQw/pqJazy/Y8a+IURs5smb7NBlje3XYoKs
-	ncENKG9kDNBkI6sz6DrRh3y+iIXMRe6WxDG7HQPFGYHy2XuJAMWGsdDJcM+rP1+XyKlCVEuz/SEuY
-	OcJpnJCA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=jgElazGdonkyNXYhBd02LaNAsoICmC7WqPnARIz4dOM=; b=Xu3UENKgMfFMOg
+	PrkFQReGAEp+EkuLSmPm3SSzXCFc+Tm7Np5t7JS5UFjBPjC3Cn1fvWBD2k6ZLWxeb95h/vS5f/UGx
+	QJ5JI645wXDL5MYsPSpvLNjH4aZmExzml7Ghs8QrZPJSx8S/cTJSOa+e7SR62k85widhcHhQuUsOM
+	jkhjAyujyMK3c3ch5FRAjfb3F3Ry7KFKOiMeOVBEoPg+R6FZ9ESgtNtdTiXKWyVCBFC6tqQM8AdP3
+	WneDUFVtFCllwNs0DBNA2qYfdlghPTWkerF1Ca//0MoxR9d49D0vtyfeSkRMGP9u7xOlX8GhqlRdk
+	VBDkh24RYWVgxuMQTwmw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYarQ-0000000A514-2LPH;
-	Wed, 02 Dec 2026 03:18:24 +0000
-Received: from mail-koreacentralazolkn190130003.outbound.protection.outlook.com ([2a01:111:f403:d40f::3] helo=SEYPR02CU001.outbound.protection.outlook.com)
+	id 1xYdX0-0000000ALhe-0tZX;
+	Wed, 02 Dec 2026 06:09:30 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYarM-0000000A4y1-32Oj
+	id 1xYdWx-0000000ALf7-2H8X
 	for ath10k@lists.infradead.org;
-	Wed, 02 Dec 2026 03:18:23 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QB1pSkjUHHP0AEm4svIasRmLt39wX1TB75pY981C2JWvMFize4nal4xz87SLkDivydSjGVf4NrqUj50HUbcFA5rXT4MiezePOJEIhUMP2tEfk3CxddRNZtDh3oKxIzgpofLV+/0Y/Q52U25JItHN0NPsMgBNx3l4yTklcI0lM1QTK9/4Uu4FWtyCtTtCn35fxIwyq96ppRKHlji3Pwrz+W3yR4yF6CNBYWVIuYU1gwW502X+ZDBYCDxcbHBj7Z1suwYzt2xLrSERirX+NAYSOC1kCx09BR7F3pT+3sLZwLufTkWfRZogxN1Tznr7E7zYG0oUtSwyCKNTOOda76iakg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZY50+iYx7Qd02KACdJfsrS00cDygubtNwL8E1oUi4XE=;
- b=MqIs2ap5BuL8VXUnG/518xbzuHGT27mPm1+FapkV+niVY+hrB9Nc5Vb7erSHJP3wafJ6RdQQasaKWZQ3/Qj3H63uZf4/DzhDV0TvwqpRtp7dJvFbMTtPLl4uHIQu42nYzUmYqKwlr4wFKSDDE5MjpN30st/kdswme0G7Gz1nt+XffG305eavD8eJprvpOCzvERiuQvG/JoEkfPn2GBcZXUzK4kyA2VN3vpPiGfNvCgRPeCw1kYl+NbgOfmqwGi+9XcZ5aLrLJOZ7ikYZVnqII/vc5YQCKOiFh9cXKKm1ZjCaip9DvK/aFEhk1HFtc0Iz05FdPLIm2kXkUgyaSRo1FQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=OUTLOOK.IN;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZY50+iYx7Qd02KACdJfsrS00cDygubtNwL8E1oUi4XE=;
- b=WWNEFMeCaqWNpisKNfOEo6Y0dgD9SxFFAU5UTIzuL6VjFGiYH2QyN65MRtRRWyEJrkWb51nnusX6tyaYIG26LJcaRMDjXy1ts69U+fJATZTxozaDm3ssCvkEekNhfMaTUxzE+AxXM2zeVPEGA/1ilRwu2dGBRkOrqjwyVOj6+fHApQWntzhyL/pYfun6VVaA7Ze/Dse163dOaHu6CZF/bRcLYg/ek/aPk6gd9OYguMMZy9xjuVp9grS6D7Smj2lTpLeJkvA3/gZF2xLewGoGz1Njky7aXOE3ubWHDnTj1RlL9ma4+Pw82aQIIE4w6shI32OUv7pwLNA3QBFWgKUqVw==
-Received: from TYSPR01MB6204.apcprd01.prod.exchangelabs.com
- (2603:1096:405:53::14) by SEZPR01MB7462.apcprd01.prod.exchangelabs.com with
- HTTP via P2P; Wed, 2 Dec 2026 03:18:09 +0000
-Received: from TYSPR01MB6204.apcprd01.prod.exchangelabs.com
- ([fe80::fb31:bf3b:597e:24e3]) by TYSPR01MB6204.apcprd01.prod.exchangelabs.com
- ([fe80::fb31:bf3b:597e:24e3%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 03:18:09 +0000
-From: Shujath Mohd <shujath@outlook.in>
-To: linux-firmware@vger.kernel.org
-Cc: ath10k@lists.infradead.org,
-	linux-wireless@vger.kernel.org,
-	Kalle Valo <kvalo@kernel.org>,
-	Josh Boyer <jwboyer@kernel.org>
-Subject: [PATCH linux-firmware] ath10k: WCN3990 hw1.0: add Sony Xperia Tama board file
-Date: Wed,  2 Dec 2026 08:48:00 +0530
-Message-ID: <TYSPR01MB6204FC079A576FFE324A49A0C34C2@TYSPR01MB6204.apcprd01.prod.exchangelabs.com>
-X-Mailer: git-send-email 2.56.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: PN4P287CA0057.INDP287.PROD.OUTLOOK.COM
- (2603:1096:c01:270::11) To TYSPR01MB6204.apcprd01.prod.exchangelabs.com
- (2603:1096:405:53::14)
-X-Microsoft-Original-Message-ID: <20261202031800.9803-1-shujath@outlook.in>
+	Wed, 02 Dec 2026 06:09:28 +0000
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B22uA3L3048703
+	for <ath10k@lists.infradead.org>; Wed, 2 Dec 2026 06:09:26 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	jgElazGdonkyNXYhBd02LaNAsoICmC7WqPnARIz4dOM=; b=TroBQSidEd2kROO0
+	F8al93lQ4kImIyrRDj28nHNVqLkGTujLlU3v0EhaIWvZw+nfvL3sJXJsgTatEBDV
+	IiPMmPTRM+CKmt7bO8KppDuB5hktzcGDiaVXjh2ulQ3Lh51MAT4eRxUAuDQZJ2tE
+	2DM4B5y9n9HgBWiLKPBtNc8xH3bIm0owSH82OdwKz/ixnWHBNzs2xdKdYevF7zJJ
+	FtGvu/v0NmgUihE3SiUawiUS71Sbs2FsRx9/7rpYkt+MNopvehNji5TS+Su+Zjuz
+	h55A6QUWCca3YS674BLIWTUqthDVFpmIanHMUGLngRi4JJi/VGOjlbg6U+Xhdnvs
+	8ifqfw==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja3aj2cy6-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <ath10k@lists.infradead.org>; Wed, 02 Dec 2026 06:09:26 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso14801858eec.1
+        for <ath10k@lists.infradead.org>; Tue, 01 Dec 2026 22:09:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796191766; x=1796796566; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jgElazGdonkyNXYhBd02LaNAsoICmC7WqPnARIz4dOM=;
+        b=Jlafac3oY2mncStITwziTlijdsyCCqb+THA6IoBYiuM3zgCESpb+Wnkls1VPdeQOWG
+         GwtOePSlbzqDO+O1wvkA2eL5eYmlWDSmEJmWugnuWMPlifXlao9/XPNI6I7EenDH2/o5
+         WjfC++CtoatcnaUedHwhorEcTK2BS8Hx96a/bj43vqNFOi+z8CLBVJGHj2YF/SLtZzHg
+         dCaXsod5HS+TAFoVY9XBqKd4+TSD+8XWLB0TVF4iSBtbUPUYZvgN3tD0qjfsTph8pfZJ
+         Z9+yAtGt3wHGUW4X3+Bt9aQxzbDvp+op46kbqq56Y/Gru/QB68tuMWyM28XjlvtvQIAt
+         6FpA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796191766; x=1796796566;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jgElazGdonkyNXYhBd02LaNAsoICmC7WqPnARIz4dOM=;
+        b=fmLAIYHLRAMtKhERWan0iPJMPvD7ehM3+/XjWRzxA3PfIhE2eA+d9JyvOe2FhIxsSr
+         6XevsQHvzKOW81nnfBu77UJHgxKTaBERSjdePpjoeJaIY7PBT1FE8I7lZCUSEhy2VxiM
+         COtwsxTiVhnbT7EY2KsHYfQ2H63c7iAXgCWKfeuFygzqkQbHwDHDzv2es5k0lVKW9l2e
+         /986aqs6g4R9IrA5a8Lc1uCtF6aE/JSAKbScyXi+wiFl26nJBoWA/AJeXv+uDUQPu2rQ
+         xeTCBMPhhlaRBLL3aWTHVBex/Gj+Rw9TXK8U7I/ftCLFp5gcmD3+e1SxGAkpHrb1Iou9
+         xRHA==
+X-Forwarded-Encrypted: i=1; AL+hErEa7s22I92p5WHuYpOKhXaxUFFsDsw4zB9HJ0TOoCKDskLSg68qB7LarjDa9uV8WYmklUr1gSE=@lists.infradead.org
+X-Gm-Message-State: APuU4Z84HvIhrkhXL10KXNtBVu7Lnmnu/jyAjLIIRKNsg3lVncrKoJIb
+	IamPhBgW0rEvRcd+h+qEQz6c4fla6noQHFuE/jUpjRbdA6IupWOOP/JBM6XZ95/C5X5g7D5v3l1
+	B4h7uNELhZvg2d/4bECfMfL7uJtETVlwweeYuUZkeSbOZo/4KePrbqkxK1xmF/V0W
+X-Gm-Gg: AZFdTZezN4VfEj8LOshPB5p4gKHr2zr/1TDtIoRxCS46A7pNIQJExHD9AU6XEVPnX56
+	rk1z+RT/jLVj9YCm10BKspWupRe75tt2F76sK4IfM0Xdu1V23rAjO8BAjvCBJ32Wxtt39O+sQri
+	zTqziax5Di6EUgGWzTJIsCoOBUNz3Keu+IbrL1Zzfxc/iul1pGOoWUUUmyN8VpGBBXIYX6x7xqg
+	12hBEcMCAQvS91LeVLCH/gckQI49/+OgIRkZE/zWA76MkvGaN27Ou50sa0q34iS2MwPX/phGcRX
+	EHabmVwD1faKywjqmqOWsKdJYrCrlEmlS1eTBrhNx+s2jmM/Zx51TS0GOxwDRSM9SUvU18JXU5i
+	GQUv6ULNiKMcpmo1dg9L5kD40S1cZj1EToS7VRREh/kfiqD4CV6W1wAW/VmbOcy2BcYeR6WwfEk
+	Vbb5zIuiSbi9HQ6IUtNwUOdOGo
+X-Received: by 2002:a05:7301:6188:10b0:386:9ba8:2864 with SMTP id 5a478bee46e88-3869ba82acfmr31883343eec.0.1796191765335;
+        Tue, 01 Dec 2026 22:09:25 -0800 (PST)
+X-Received: by 2002:a05:7301:6188:10b0:386:9ba8:2864 with SMTP id 5a478bee46e88-3869ba82acfmr31883309eec.0.1796191764709;
+        Tue, 01 Dec 2026 22:09:24 -0800 (PST)
+Received: from hu-kangyang-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm145065345eec.11.2026.12.01.22.09.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 22:09:24 -0800 (PST)
+From: Kang Yang <kang.yang@oss.qualcomm.com>
+Date: Tue, 01 Dec 2026 22:09:10 -0800
+Subject: [PATCH ath-next v5 01/12] wifi: ath10k: fix SDIO aux workqueue
+ starvation in recovery detection
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: TYSPR01MB6204:EE_|SEZPR01MB7462:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 7b9ff8da-b690-4ca9-8727-643c16f71127
-request-id: 61af45de-4c6e-42a0-3304-08df5022e3ac
-X-MS-Office365-Filtering-Correlation-Id: 61af45de-4c6e-42a0-3304-08df5022e3ac
-X-Microsoft-Antispam: BCL:0;ARA:14566002|5072599009|23021999003|15080799012|5062599005|16041099003|4140399003|25010399006|260925184616899003|55001999006|24021099003|8060799015|19110799012|26104999009|440099028|3412199025|53005399003|40105399003;
-X-Microsoft-Antispam-Message-Info: =?us-ascii?Q?gOsSmTy2ug0TCVJ4cI9bBz4FKq5vwBc1b/rsIcRn2hmyDgtQnQbq4KHaek48?=
- =?us-ascii?Q?Pimpzag7bRpO7vgJ0v5G82Tj/XPFm1vUotYCBfaGIYE1DcFrB+oCku1MAg8V?=
- =?us-ascii?Q?aYXIBlErxWplv+1RJA5AZQStCicT0cjUoUXi4grtG15xAjQTI7+BcBIP4e1f?=
- =?us-ascii?Q?C623Z6QXWtfmdTK84+4JAmg3UxQNAy1YNUWJUvVLpgZzQ4qf87r/twTXUd6Z?=
- =?us-ascii?Q?sJsL8FDpWxggIb/JCDgjEekdIVMtOD0LW1sPtVoVycG2mJ5hcudz95prAyrX?=
- =?us-ascii?Q?7C3DpGX7V0V6hRNB6Ggj4ftEaMdf27McTCC87M8PnUom27vnmjCyN5VoWWVz?=
- =?us-ascii?Q?foFc88CQENSkESISkZhyMRc3WYmWSYtx6IL05ZPPGLM/joJiONJ8P3JH+Q2t?=
- =?us-ascii?Q?mx9CFjHWETtI1OtUyr3Sp8DYi7RvGCEwDDft4qmVKSQCrak13eRqmMYgu0po?=
- =?us-ascii?Q?MozLJrnqr+XroEJTQq35lpk/zR6EHujr1IYbNHhHpUYd5ci7WpRUkJZWQwoi?=
- =?us-ascii?Q?HYlEqPmNRJ+cQu/CtgCXABVpYR3/t96X/tSupHksoNhtUjINfvnaLlYk/eTa?=
- =?us-ascii?Q?PrEr/9x3fpYxV3ZEGhKQ3TWllm3dVbVqYTRtroiZyFeObO5tpIdw3+OAjZH9?=
- =?us-ascii?Q?UfyKPeNSUz7KYXdN5g9ebwuqz5I1x7oTp8UbNsurD5PoB5MPTbT9kBs1JdGX?=
- =?us-ascii?Q?ZOYrHvK2fR3K0aunIPX+3Y+JCYI/H8Jdv2iynDrP8a9pTA/yD7/l04C6kOkS?=
- =?us-ascii?Q?yqZxVaaZRBvrx67SQjV2qDkc7l7351rec4Dn1I+RGbncARPbumbY2oWfYk0U?=
- =?us-ascii?Q?iKhqcsf7k7EVpoiH1leFPjLxXd5v66nzaAxsDWwTIeJhGiWQpzzjwU7DzK1j?=
- =?us-ascii?Q?TBGV5Lou4/bycfgz8y/hQBO5o8xSS147sxWkJvP/F78W2r7GzJwZhetu/XJ1?=
- =?us-ascii?Q?otjuVz1poJtMm7cZ36b8iuA/BJdBChGJrfKn8T0JZz0AHw+zbawZEidQUzyf?=
- =?us-ascii?Q?wzAA8rLEDoratfAF7XxhFxcccVGF8c11ZW/IWrth/TJ2irA=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?PyFpgjcymf22Bsi9Avjcr6aVd4AP2DORPlFTV95XSiDpJMWWqczWpgwz+4LI?=
- =?us-ascii?Q?Jsr60pSyY/lgogc9DBky6+Z74HnZSzSzFB1eWVzmL3ff/hlrTHTicpZ6w8M7?=
- =?us-ascii?Q?l9z5PTnV82f4bOPysjtqdZhS7Ud/fRGnjmpfWxIf4kF1Su4iTZ0QxG/9EU8w?=
- =?us-ascii?Q?DDKVP4sqJ2n9rf9Em3pVPFiijJILNpxMGBcIs8M5dtlr2+SkpKGev2Y2A33J?=
- =?us-ascii?Q?xjZAv5TmH9xmlGcoQO29EaVzd2WL+XEZ2MIkMeJBHKS+qV+OXHHA/DrIv6UW?=
- =?us-ascii?Q?u6H3/KSBFNTXbeBqWTP24wtuWnEB83j5co4kHkvywnaH60gREu2lHfvTfXVg?=
- =?us-ascii?Q?/dXvWLSVa8yTvK2cgSP2/uieR4sXNrcg75is+5nKtDpc6ztD+0DBMue/Sa2y?=
- =?us-ascii?Q?mJad0y0dZO265ElTS+KxNs1yJp4orL3JEKawFI5ciFYEGNsGyrtMVeQmmxoo?=
- =?us-ascii?Q?0GUysp1N4JraqiUE09/xUMJTjslccAB72COmt/IZFjnbawxfyj7fEOV0LrkH?=
- =?us-ascii?Q?bNnwwQI7+Wp+DDrYZZcqnccLeQQEUjkKm6RrnIkg3m4U45ARx58qPaIeBGY+?=
- =?us-ascii?Q?/0DpNRdHNdigvj4wIrBDxJta40JxD6g3ENpetJmHbDI5H8Ih0Az4ng05WiM1?=
- =?us-ascii?Q?j/RDS2weBzVUwjO95NGDkSh1Pk53R0MazxsE/mqfQOLfbklE4VcBrEyiqe8m?=
- =?us-ascii?Q?L7yfEIEDRrqt2XNT6C0uALnTrwA2Zd8bp02giCKStD3A3Cs9aNHM6jSebbrs?=
- =?us-ascii?Q?ciXEexO3R6MHvGzua+z5uQ2yAW3DzcAn3Lh92o2VWco6rzaXojaAgN07rb8d?=
- =?us-ascii?Q?gREfz9XSkwusLwhzXef8Vdjb9IAZr6rEmZc9ECrtxgnIet3JYzLnlaBhA4mZ?=
- =?us-ascii?Q?yWCudwSxZRWGcZpAO/QL6ZbBZ/BRPC7qPkNa1fUcczYJxyqZEUOL0KLgew1I?=
- =?us-ascii?Q?yqvVoXIOzeu1duy9V8EodEUNP9oDBQwKvv5qSgNsk66Tr5LXvi8IU9AHoKRj?=
- =?us-ascii?Q?F2HH8/OlXFPa/Oj7j4OWF+NOiHtOMaFxu/bR+bPvAoUrRTCSX839BHbZtlYl?=
- =?us-ascii?Q?ZHPEEvYdBI3hiUbzoMYE2iLOkeaouetaiV1HvhFRyse5vDGCtjbtK7jHaYjJ?=
- =?us-ascii?Q?IhloWEvM6U9TjoeTz35H3gKszaErWbEzkBQv0msUDUzxu0Gzo21IvPOaoQ7c?=
- =?us-ascii?Q?hzUOstPWO+/xNMZyHTowNI+B4iBtO4w9BBNqN6PzkO9GTurM3p3rbTCJTx0u?=
- =?us-ascii?Q?jVRlqoanYCVwABY2MBaNxpxHnrrzLTFfQtsXescKVV+hxjVff+CTCQxug7Wt?=
- =?us-ascii?Q?KOIjn1utLh3fCIJ/SLd4GT5BiEzckmmAqoj1NclBAuLf9CJfiCN4lrMD0Kg3?=
- =?us-ascii?Q?bha/m4fviMzQlEC80etbGhO0Epyw?=
-X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-3e488.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: 61af45de-4c6e-42a0-3304-08df5022e3ac
-X-MS-Exchange-CrossTenant-AuthSource: TYSPR01MB6204.apcprd01.prod.exchangelabs.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 03:18:09.1251
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEZPR01MB7462
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261201-recovery-v4-v5-1-f980968eec16@oss.qualcomm.com>
+References: <20261201-recovery-v4-v5-0-f980968eec16@oss.qualcomm.com>
+In-Reply-To: <20261201-recovery-v4-v5-0-f980968eec16@oss.qualcomm.com>
+To: Jeff Johnson <jjohnson@kernel.org>,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+Cc: Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+        linux-wireless@vger.kernel.org, ath10k@lists.infradead.org,
+        linux-kernel@vger.kernel.org, Kang Yang <kang.yang@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796191762; l=8263;
+ i=kang.yang@oss.qualcomm.com; s=20260921; h=from:subject:message-id;
+ bh=Uqq4lKNLTpbnKoMbWpSqx/w//V7MCIBKw9lvUK4hsC8=;
+ b=wR/9X+++K5IBYHM1b/2QR4tGK6wP+z5RKdYbBnUTgAxr5r8vPr7ZFysSzAfGa0I8d6wsY4sDj
+ upUFztMu3xvBg7u6+lTy1ja12yvfHp11G05A7pnSZaNe6ByvmAp5QYd
+X-Developer-Key: i=kang.yang@oss.qualcomm.com; a=ed25519;
+ pk=qz684ZqyU2kfjPKl3UVYeUcHg1oCLfFIhi0n3vK+MFk=
+X-Authority-Analysis: v=2.4 cv=Y7xtIReN c=1 sm=1 tr=0 ts=6b0fb616 cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=EUspDBNiAAAA:8 a=R-HyCTxOwtzRwdezAWwA:9 a=QEXdDO2ut3YA:10
+ a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-GUID: 6EgtPCSFvL2eQDF1clUeHpC1ea7naEag
+X-Proofpoint-ORIG-GUID: 6EgtPCSFvL2eQDF1clUeHpC1ea7naEag
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAyNCBTYWx0ZWRfXzzQ/fgOf9yTc
+ EIxu0GFci4B6u95ub38RvZH3hvF1xUzZnUJIL1bbMcWDmpnGhtKpLseoSOaLzaVv32SkUyWpjvH
+ xXTRgRipjnNkEio/cjn1Q7LJB/10iAA=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAyNCBTYWx0ZWRfX6lFcL/ItNVVO
+ NvbyBXHCG2fHKhcYVhTqk/MwBqYVOwEB8l5m5idWRFNGQOUzBuEdm5aH0AjjgpaKcCpcvbS/BER
+ ZjMGpzj8ivv9+DnlovlhLriX234usLliibtd3LhmMqszinmQQf3BolN+e3iHexHHAQM/puEzoD4
+ GBFRInfWHSg73BRoxOFi96xhNsfum59+7JJW86xVkbt2e7rU3uMzwyn7zEN0Sd/lr04IZzNVlyq
+ 6RT23MRzoDHFX/BcVc43VvyR8OZhG0vhyWjA6KnZVHmjlhALq3sUsnetlbPtcO7XwMjh+mqq7DD
+ snBzLzO5D7WeJMFwM/F2WMhQBl25B8TB8Od/Rf6vHFB7O2LoRJhZER6Kh0EP4XqrDlmP0m5ry0M
+ g/cX7PRnjAmCxUs9iCzM3wreZJS/j5xUNLD/3nBMXcBXhsBIZyYn5n2U/8mPCix4kc+zQDllEDd
+ 5bscoF5cOXVxmfycqHg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_01,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 suspectscore=0 malwarescore=0 clxscore=1015 spamscore=0
+ phishscore=0 priorityscore=1501 impostorscore=0 adultscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020024
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_191820_766940_25C8FED1 
-X-CRM114-Status: UNSURE (   6.82  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261201_220927_624249_02A3C3D3 
+X-CRM114-Status: GOOD (  27.49  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: ath10k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -143,86 +158,214 @@ List-Help: <mailto:ath10k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath10k>,
  <mailto:ath10k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath10k" <ath10k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add WCN3990 board calibration for Sony Xperia Tama (XZ2 / XZ2 Compact /
-XZ3 on SDM845), extracted from the stock OEM firmware.
+Recovery monitoring runs on workqueue_aux, which is also
+used by SDIO RX dispatch and WMI SERVICE_READY handling.
 
-IE (ATH10K_BD_IE_BOARD_NAME):
-  bus=snoc,qmi-board-id=ff,qmi-chip-id=30214,variant=Sony_tama
-  sha256: 49904cadce3f840409c579de5a05b6087335638ca16e1786b6ae316dc35c9d74
-  size: 19152
+A single firmware crash may generate multiple recovery
+triggers. Recovery detection currently handles each one by
+waiting for recovery completion on workqueue_aux. On SDIO,
+this blocks the same workqueue needed to deliver recovery
+traffic, preventing recovery from completing.
 
-Intended DT property:
-  qcom,calibration-variant = "Sony_tama";
+As a result, otherwise recoverable firmware crashes fail
+with:
+  ctl_resp never came in (-110)
 
-Tested on Xperia XZ2 Compact (apollo) with ath10k_snoc.
+Treat duplicate triggers as part of the same recovery attempt. Use an
+atomic compare-and-exchange on pending_recovery so only the first
+trigger starts restart_work.
 
-Signed-off-by: Shujath Mohd <shujath@outlook.in>
+Convert the recovery monitor to self-rearming delayed work. While
+recovery remains pending, the monitor periodically checks its state
+without blocking workqueue_aux. Cancel the monitor when recovery
+succeeds or the device is stopped.
+
+The monitor is armed for every trigger, so ath10k_core_restart() must
+also disarm it when the device is in ATH10K_STATE_OFF and there is
+nothing to restart, for example because ath10k_start() failed after the
+firmware crashed while booting. Otherwise the stale pending_recovery
+blocks the next real recovery and the monitor eventually marks the
+device WEDGED even though it is only not started. Clear it there, and
+arm the monitor before queueing restart_work so the cancel cannot run
+before the monitor is armed. This case was found by code inspection and
+has not been reproduced.
+
+Tested-on: QCA6174 hw3.2 PCI WLAN.RM.4.4.1-00288-QCARMSWPZ-1
+Tested-on: QCA6174 hw3.2 SDIO WLAN.RMH.4.4.1-00189
+
+Fixes: f35a07a4842a ("wifi: ath10k: move recovery check logic into a new work")
+Signed-off-by: Kang Yang <kang.yang@oss.qualcomm.com>
 ---
- ath10k/WCN3990/hw1.0/board-2.bin | Bin 893528 -> 912764 bytes
- 1 file changed, 0 insertions(+), 0 deletions(-)
+ drivers/net/wireless/ath/ath10k/core.c | 71 +++++++++++++++++++---------------
+ drivers/net/wireless/ath/ath10k/core.h |  2 +-
+ drivers/net/wireless/ath/ath10k/mac.c  |  9 ++++-
+ 3 files changed, 49 insertions(+), 33 deletions(-)
 
-diff --git a/ath10k/WCN3990/hw1.0/board-2.bin b/ath10k/WCN3990/hw1.0/board-2.bin
-index 07f9532cf53a3e3af48135c7f3cece2033bef385..d7162383f257cd203a2cca0d64c63f0c1d2c073e 100644
-GIT binary patch
-delta 4285
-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
-ULy2{}(=pCR%-b&*b9!(90EZws?*IS*
-
-delta 35
-qcmex!%lyU>vxXMN7N!>F7M2#)7Pc1l7LFFq7OocV7M?A<5sLu-Z48+J
+diff --git a/drivers/net/wireless/ath/ath10k/core.c b/drivers/net/wireless/ath/ath10k/core.c
+index 2aa18adb31cc..ab461aaf5c01 100644
+--- a/drivers/net/wireless/ath/ath10k/core.c
++++ b/drivers/net/wireless/ath/ath10k/core.c
+@@ -2535,48 +2535,51 @@ static int ath10k_init_hw_params(struct ath10k *ar)
+ 
+ static void ath10k_core_recovery_check_work(struct work_struct *work)
+ {
+-	struct ath10k *ar = container_of(work, struct ath10k, recovery_check_work);
+-	long time_left;
++	struct ath10k *ar = container_of(work, struct ath10k,
++					 recovery_check_work.work);
++	int fail_count;
+ 
+-	/* Sometimes the recovery will fail and then the next all recovery fail,
+-	 * so avoid infinite recovery.
+-	 */
+-	if (atomic_read(&ar->fail_cont_count) >= ATH10K_RECOVERY_MAX_FAIL_COUNT) {
+-		ath10k_err(ar, "consecutive fail %d times, will shutdown driver!",
+-			   atomic_read(&ar->fail_cont_count));
+-		ar->state = ATH10K_STATE_WEDGED;
++	if (ar->state == ATH10K_STATE_WEDGED)
+ 		return;
+-	}
+ 
+-	ath10k_dbg(ar, ATH10K_DBG_BOOT, "total recovery count: %d", ++ar->recovery_count);
+-
+-	if (atomic_read(&ar->pending_recovery)) {
+-		/* Sometimes it happened another recovery work before the previous one
+-		 * completed, then the second recovery work will destroy the previous
+-		 * one, thus below is to avoid that.
+-		 */
+-		time_left = wait_for_completion_timeout(&ar->driver_recovery,
+-							ATH10K_RECOVERY_TIMEOUT_HZ);
+-		if (time_left) {
+-			ath10k_warn(ar, "previous recovery succeeded, skip this!\n");
+-			return;
+-		}
++	/*
++	 * Pure monitor: only ath10k_core_start_recovery() starts a fresh
++	 * cycle. Bail if there is nothing in flight.
++	 */
++	if (!atomic_read(&ar->pending_recovery))
++		return;
+ 
+-		/* Record the continuous recovery fail count when recovery failed. */
+-		atomic_inc(&ar->fail_cont_count);
++	/* Record the continuous recovery fail count when recovery is late. */
++	fail_count = atomic_inc_return(&ar->fail_cont_count);
+ 
+-		/* Avoid having multiple recoveries at the same time. */
++	if (fail_count >= ATH10K_RECOVERY_MAX_FAIL_COUNT) {
++		ath10k_err(ar, "consecutive fail %d times, will shutdown driver!",
++			   fail_count);
++		ar->state = ATH10K_STATE_WEDGED;
+ 		return;
+ 	}
+ 
+-	atomic_inc(&ar->pending_recovery);
+-	queue_work(ar->workqueue, &ar->restart_work);
++	/* Recovery still in flight; check again later. */
++	queue_delayed_work(ar->workqueue_aux, &ar->recovery_check_work,
++			   ATH10K_RECOVERY_TIMEOUT_HZ);
+ }
+ 
+ void ath10k_core_start_recovery(struct ath10k *ar)
+ {
+-	/* Use workqueue_aux to avoid blocking recovery tracking */
+-	queue_work(ar->workqueue_aux, &ar->recovery_check_work);
++	if (ar->state == ATH10K_STATE_WEDGED)
++		return;
++
++	/* SDIO raises several triggers per crash; only the first one wins. */
++	if (atomic_cmpxchg(&ar->pending_recovery, 0, 1) != 0)
++		return;
++	ath10k_dbg(ar, ATH10K_DBG_BOOT, "total recovery count: %d",
++		   ++ar->recovery_count);
++	/* Start a fresh failure budget; the last cycle may not have completed. */
++	atomic_set(&ar->fail_cont_count, 0);
++	/* Arm the monitor first; restart_work may cancel it. */
++	queue_delayed_work(ar->workqueue_aux, &ar->recovery_check_work,
++			   ATH10K_RECOVERY_TIMEOUT_HZ);
++	queue_work(ar->workqueue, &ar->restart_work);
+ }
+ EXPORT_SYMBOL(ath10k_core_start_recovery);
+ 
+@@ -2655,6 +2658,9 @@ static void ath10k_core_restart(struct work_struct *work)
+ 		 * or if the crash happens during FW probing
+ 		 */
+ 		ath10k_warn(ar, "cannot restart a device that hasn't been started\n");
++		/* Nothing to restart; drop the stale pending_recovery. */
++		cancel_delayed_work(&ar->recovery_check_work);
++		atomic_set(&ar->pending_recovery, 0);
+ 		break;
+ 	case ATH10K_STATE_RESTARTING:
+ 		/* hw restart might be requested from multiple places */
+@@ -3769,7 +3775,7 @@ struct ath10k *ath10k_core_create(size_t priv_size, struct device *dev,
+ 
+ 	INIT_WORK(&ar->register_work, ath10k_core_register_work);
+ 	INIT_WORK(&ar->restart_work, ath10k_core_restart);
+-	INIT_WORK(&ar->recovery_check_work, ath10k_core_recovery_check_work);
++	INIT_DELAYED_WORK(&ar->recovery_check_work, ath10k_core_recovery_check_work);
+ 	INIT_WORK(&ar->set_coverage_class_work,
+ 		  ath10k_core_set_coverage_class_work);
+ 
+@@ -3806,6 +3812,9 @@ EXPORT_SYMBOL(ath10k_core_create);
+ 
+ void ath10k_core_destroy(struct ath10k *ar)
+ {
++	cancel_work_sync(&ar->restart_work);
++	cancel_delayed_work_sync(&ar->recovery_check_work);
++
+ 	destroy_workqueue(ar->workqueue);
+ 
+ 	destroy_workqueue(ar->workqueue_aux);
+diff --git a/drivers/net/wireless/ath/ath10k/core.h b/drivers/net/wireless/ath/ath10k/core.h
+index dfee432615eb..e8fcbef38ca6 100644
+--- a/drivers/net/wireless/ath/ath10k/core.h
++++ b/drivers/net/wireless/ath/ath10k/core.h
+@@ -1207,7 +1207,7 @@ struct ath10k {
+ 
+ 	struct work_struct register_work;
+ 	struct work_struct restart_work;
+-	struct work_struct recovery_check_work;
++	struct delayed_work recovery_check_work;
+ 	struct work_struct bundle_tx_work;
+ 	struct work_struct tx_complete_work;
+ 
+diff --git a/drivers/net/wireless/ath/ath10k/mac.c b/drivers/net/wireless/ath/ath10k/mac.c
+index 8e604697d6c2..c224d3db10f6 100644
+--- a/drivers/net/wireless/ath/ath10k/mac.c
++++ b/drivers/net/wireless/ath/ath10k/mac.c
+@@ -5427,7 +5427,11 @@ static void ath10k_stop(struct ieee80211_hw *hw, bool suspend)
+ 	cancel_work_sync(&ar->set_coverage_class_work);
+ 	cancel_delayed_work_sync(&ar->scan.timeout);
+ 	cancel_work_sync(&ar->restart_work);
+-	cancel_work_sync(&ar->recovery_check_work);
++	cancel_delayed_work_sync(&ar->recovery_check_work);
++
++	/* Works are cancelled; clear stale recovery state for next start. */
++	atomic_set(&ar->fail_cont_count, 0);
++	atomic_set(&ar->pending_recovery, 0);
+ }
+ 
+ static int ath10k_config_ps(struct ath10k *ar)
+@@ -8170,6 +8174,9 @@ static void ath10k_reconfig_complete(struct ieee80211_hw *hw,
+ 		ar->state = ATH10K_STATE_ON;
+ 		ieee80211_wake_queues(ar->hw);
+ 
++		/* Cancel the monitor first so it cannot bump the count after reset. */
++		cancel_delayed_work_sync(&ar->recovery_check_work);
++
+ 		/* Clear recovery state. */
+ 		complete(&ar->driver_recovery);
+ 		atomic_set(&ar->fail_cont_count, 0);
 
 -- 
-2.56.0
+2.34.1
 
 
