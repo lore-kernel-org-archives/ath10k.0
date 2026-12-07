@@ -2,146 +2,169 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8541F606A31F
-	for <ath10k@archiver.kernel.org>; Mon,  7 Dec 2026 08:10:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD41606A32F
+	for <ath10k@archiver.kernel.org>; Mon,  7 Dec 2026 09:25:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w2CczwAN;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GyxyhwaN;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HhYW2JLC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cPQ27AxD;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ORPzmsW+;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cL/UbJtD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=zQ9ylq99eNsipPkhKcr9b6F62OnKmrGEwqQP8eIBtUI=; b=w2CczwANGDJ8qZ
-	W/mFgi0wV+AWnVamXpTQV9U51xZ/P/RK9rvvP3lIhwUdksNJJMASF+AiRUf9Er6FARP4rli0daNdQ
-	YG2y2a9eIZsNq41eN3xq7IGgbynpIXCfzlqQ+DM2hS3WwSraadhdqBWk3EwB4QU90nuosUhba3wL7
-	WFbhTmcVwkL2pIxdcLHHd/FkgLoF7UujqN7riAPEcAzFsx/cgd87vQ/jPjlqEtYrfQAe2EVP0H6Bb
-	wOA3BXJMINSUSjEde7npO5pieXwU7bMrmlr+B0zHDogqM5m+Q/SY3qA+WX4jhw/aErkSpa1+kfVKD
-	55dIeTw3VAAXW++TJt7Q==;
+	List-Owner; bh=q2LLXgfqwD+xrLJorPVwTBLDULLlABEy70l/ShybkrI=; b=cPQ27AxDz51NAc
+	nwtL8HkjZv7YdMzp1tbMc0soGNey0JMNitqO6a+GZ9M1/gSMI1dTX3XCkCU+nwWSEaOBro2NsmOSI
+	jFtQ3xY71021j8Qg5su26rS4tJu1gKVEs8AwLvW3BGfI588dJCr/t9EcK6SZt4bdzhOZ5dyueUvb4
+	lnYwtv5NFmyZE7wbvCux25s/mtGlRIAXEUYPYa20N882jXlqwuoXTrpjYSWNa0Onzxy0OdaWmmhGt
+	ocbtr2osbINEtAoroMiOSUvHbI3z0P6Loa0T73LTd0Tdtdj/PCJ3uZFM/fXnuzCQ3jexoSGU/c4SX
+	sAWDuOLJuOojfpo4ISFw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaTo6-00000004sXk-1mWk;
-	Mon, 07 Dec 2026 08:10:46 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xaUxu-0000000558m-0mFG;
+	Mon, 07 Dec 2026 09:24:58 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaTo4-00000004sXO-1GzS
+	id 1xaUxr-0000000554e-02Jm
 	for ath10k@lists.infradead.org;
-	Mon, 07 Dec 2026 08:10:45 +0000
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76jwKF2933055
-	for <ath10k@lists.infradead.org>; Mon, 7 Dec 2026 08:10:43 GMT
+	Mon, 07 Dec 2026 09:24:57 +0000
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76jshx2839531
+	for <ath10k@lists.infradead.org>; Mon, 7 Dec 2026 09:24:49 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	zQ9ylq99eNsipPkhKcr9b6F62OnKmrGEwqQP8eIBtUI=; b=GyxyhwaN0ymCZwsf
-	OmfWfdctG/rHrYqaE1jWic29DiNR5vjvIHDhIMhMOEU+0rjOl8UIeKUN9M1x5uOr
-	WAV014Jh2v8mgix+3KqJy01WyvelLmjCcwDazo1bOi8jdPaq0+WERmXaQfPA9aFk
-	dWfgytIFkLV2pxWVbHjpaVpoHNwWEr+ZWUzDF1Gl4mwlN1B8rZBUFMhb5vyTr3eO
-	ksIU0Ahj2boydptgTzVEzNGGuoj39CqLCqguGdqLFpBghFuQIuC723pAgs3hVvBF
-	LTkc63sYCaAgUoZdl+588H1s9STFNkj0fwkb5sX8MvLxRxLOLCQovFy7YkAmfk/j
-	/2x8jA==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbpc6hbg-1
+	q2LLXgfqwD+xrLJorPVwTBLDULLlABEy70l/ShybkrI=; b=ORPzmsW+budKeNmN
+	OsnawHo27GXZqN6s69C0+mbmxgxjoaLNh7+8OtN/kHgamoLOYVrbPA+DCitHvkyJ
+	bBC0vODP31tI7+iuzRJMxmvy1BGuXWrpPlLG0AUwAVcHN+fm3Y+SwLzGwkxr1bSW
+	nuoryOiGO32p/4CjSp43eIX2X7ommX+MrMZHmhhwQwgI+Y+5FYCnrFIc21fhDFKf
+	KeibVftDd3e1tSea+XC834ooQzzt0SKKH5Y46wJ3hAReGrPTGTkrbzGlDi13U12E
+	TMlcliSzP6Qkz8FRzyZors7xhBI8UiPHbVtXy5Wu3RID90f2XP+t0zlJequM5VRC
+	EXV2dA==
+Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbk56nm1-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <ath10k@lists.infradead.org>; Mon, 07 Dec 2026 08:10:43 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b41e8c1ac0so4891694a91.2
-        for <ath10k@lists.infradead.org>; Mon, 07 Dec 2026 00:10:42 -0800 (PST)
+	for <ath10k@lists.infradead.org>; Mon, 07 Dec 2026 09:24:49 +0000 (GMT)
+Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7db29d66e9eso8299137.3
+        for <ath10k@lists.infradead.org>; Mon, 07 Dec 2026 01:24:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796631042; x=1797235842; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zQ9ylq99eNsipPkhKcr9b6F62OnKmrGEwqQP8eIBtUI=;
-        b=HhYW2JLCBpSpfBJL8Zv9EMFNPzmwu7hj8OjLLZoEW2NFUfY/XUTjjYrRwrocHJBViQ
-         JJ/1ImJNiNkyRah33kSLskFdg3Uz8jn1/gib2p5PbimV7BYXOKwJ8J6IntkPP/qeNc9c
-         sYNzGlSTxaq2jxK1zHaROOD4zFEQNBbfZD00GHEdTOY0oC9GPVl75Ot+sjLz8iMe66Hv
-         UwaMG6hB9IsJ14Ggu7tG939u/JdfY941LpYlK3auPfBI2m8AJIMLMqHvjEbREepK5ZNP
-         hFdMptPlH2FZRHWCOLgeVi3M/hJqaor/xqfThmvJQtxAkodGdHgI8wiGyuLrakBVzazT
-         992w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796631042; x=1797235842;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=oss.qualcomm.com; s=google; t=1796635488; x=1797240288; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zQ9ylq99eNsipPkhKcr9b6F62OnKmrGEwqQP8eIBtUI=;
-        b=w0ddVbtiBYy+Mplm/XXxLh0sevnzPbdZd3AwSpUE1T6HuquNvPLC3rnfu41TtJUBUr
-         /2Aewc989XVX+LeNzNgvPoVT1NFWRYoHznqdLr8Wkp6rFnOHm1SSWoxmmx9PBG0gmIBU
-         jmvPk0Vl9ROZqABngFZs9QvDRcZifMfbv05mVFVvRDWaRAsUz6iteQA9a0IGQTyH5+xx
-         oDdM830kU7YeofjtBPd8LzDvbYcu8nSACf91Lc8UHZc0zGfsrd7eQs4+lPo8RjWaDP6K
-         N0lhXygXHUN/7AhYsUnTEqc13Q6ThTeWKdEjQ+K2rxkmCdzlh4KCeywFhlZ1GYa+KNnN
-         GGJw==
-X-Forwarded-Encrypted: i=1; AL+hErHXToUT6o+s6x7wYl93dmM7d4N5orS/QxOjFyjK7XM5DdmOH8C7mTlKbUPyIn/HRx9eYWzybgQ=@lists.infradead.org
-X-Gm-Message-State: AB4q+uHdrMINOJy2ak8ojrVTbEfeRfPfmbgGbCxLEFY1hN+I1Pb0qMQu
-	OxX24WUqffkSF9P7UPEE+WiqoszsjuuneLxDvyYkBh8StGLZBmDoH4/o+7Q3+RUxCRU+Id43Xi/
-	0WYR3CemfDAkm2tVdVFe7221gBJb81c95haXlF8EJQcmxGndvZkpZdQB/cMh6fNw4
-X-Gm-Gg: AZFdTZd4oJNxKXbULvWfTxPXlp2zMutdfWQT5ufrPar/GUVaUxZDJQFxE4pStpl7CW7
-	Mdtkmt2bfH7NoKSyZ/JJJJRl3BPPzTpnnnGAtI6H847jTTtG98jrBytuS3zPJ7Ou7NQRTxau+IK
-	h/h+w205rv7c/qZ/8cvqgpJLlWleY91xUS+cNNP7pQaMbLWjrjENkOmyuVawYuO98wYqHJD07X5
-	heWPtcqDrCESkHEp/8rW09b9ehv+pnku2vuZr5Fa6FW4dYWx8TCiBG41ZUStc0g2oSXs1D5UTgX
-	xUZQcIRrEPAkyRfUL8QhAY3Co8uGcwBqf/FOsASYuH1BSw8JRfr21pKu+fqSECsnCCArsJUylTF
-	jSpFKvz61UljDWIvs4pGqO4HVMgNYFdzFkfEFMENptpgr/sbUSWQo4naztTOn+voOcuy+VX3XTa
-	zZIkR+uUa/l4+hS5BwP1GOgnk4bOBm0kwIzz56zK+LPkY=
-X-Received: by 2002:a17:90b:4a48:b0:3ac:4291:f569 with SMTP id 98e67ed59e1d1-3b5e053b0bcmr9083539a91.8.1796631041774;
-        Mon, 07 Dec 2026 00:10:41 -0800 (PST)
-X-Received: by 2002:a17:90b:4a48:b0:3ac:4291:f569 with SMTP id 98e67ed59e1d1-3b5e053b0bcmr9083524a91.8.1796631041247;
-        Mon, 07 Dec 2026 00:10:41 -0800 (PST)
-Received: from [10.133.33.7] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc54888sm15568061a91.11.2026.12.07.00.10.39
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 00:10:40 -0800 (PST)
-Message-ID: <dbbdb945-0e64-45ae-9327-9d19d2a80076@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 16:10:36 +0800
+        bh=q2LLXgfqwD+xrLJorPVwTBLDULLlABEy70l/ShybkrI=;
+        b=cL/UbJtDl/KiG8gu5EYNaAY8zD9SvAktklGiwV5IJyQnzaPVqZuZ/n2+YthpgZBcFl
+         UOqhf3i4DA0/Hf0wh4YhBJgKbyDM7h6fpee/zMj8EeLBf+jkEvjYFd2JkpxgPhFaFX6C
+         nMS9I4diuRfvAWrWVTSPEOdr7W7i6guwmIfNZfR+dDQjcnxfTBK7FxSSomSyIYm3Sn9D
+         4e6SGQwhJg5254MsXxoWY+0fdnpj+1Lyy7HSbsQ0ASi3I0+DcxeGe4WYpYcI7T2ptt0P
+         tVXIq3wsPHSPP7liIt8lNdPD6fh2/83/isGE9a+ph5SwkkWmHuCwi4M6IpW4XZOuHXa+
+         IhaQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796635488; x=1797240288;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=q2LLXgfqwD+xrLJorPVwTBLDULLlABEy70l/ShybkrI=;
+        b=Ui6Znp18Oyb8JLZbYByEUENc2fVDsa3nKYKoHgiPw2n+BPJey1AzjI741DIYkx87K9
+         HbLAIKF969Sb6mV/jgm0xaD41+dzsQGA7LyMpKSiBtMFobApTSKUFRuoBUHXkDsLCLVH
+         SphB9XIMxTnMxEnFyx+Istyqjg06TJqzH2dh8Qp5ezy/EDloVnMXkuAA2olbkWcrpRyn
+         UgrGUoIJsSnj7JxXL61WDcQfzxUy3mMfLWWt9cuPXMICsPy0EVRIQmXp7nqt9PA7Rw5g
+         y+oOzgPyqEZdMLcCeC8q/rEIkdWN8yRwKalN5ngpXM3c+J/otVU4mSgOzYObs+IMmDHn
+         Y8Tw==
+X-Forwarded-Encrypted: i=1; AL+hErHb8KbjK9hpRNEg9aapASnKYoIsnNJPXJVp2IP6AXeGy4ydHMhHc81c7hcpeWQP41dU6WNn4jk=@lists.infradead.org
+X-Gm-Message-State: AB4q+uHEgw5hdkt2FyX1QcN+Yehry6zyHrrCExvu3XZK9kQs9+9iLzxy
+	amu0IDOupO92QphmqQLhqi6usd/NnFf5OFogzkTpGFdot0HJi6oIetogWoGxhtTaVaYwfev4HqE
+	uGr5y69hXKVWp4xdbcDIqhEfRb6/o+kusWb9y19pR/4N2kX2JgY6L6bukOf7xWYWe
+X-Gm-Gg: AZFdTZeu7beE0yujKmJKnWxKDC6JV7zAe3MI9WgsbxDPASUHfyz+x7v6tXgqcS/2/Rv
+	vuohBjf6ZH8VRW7/HeMSCV3vrwakJdhFCE5GTT1720uoCm+8XU6SQnVUbIzBmLExEKdgXo9ji6n
+	Vk8UoUD7Yj9OevEq9Ne/v0v/J6rVx4vllfUlU0zBdbuj58SuG0MlZ3brzBt3ot9hJ38pF0BHopl
+	p3DyRuErXrlhP8PDVE7S98tWqAIY836dhXKAZD7EfC+qYsk4S9/k3oynK0i5IsPMM93noD4es42
+	bpiVjufTjepDxd0cqGLGP6ufEr4In4vBvEdGOqTO+ccyCakvqhRySjaIGA0miJTxjfLbw1Q5e28
+	8i3cYkkyOL+z7ty+RF9b9iF1atQVyXfk2IyY1quihidppjGDqDtSLopgjwbQH2ihdi46lj03hzg
+	AKme+7F8GX0D3tCyPjRKnahThe5gisxTACvLEzQvqdA7WtzqqIPeu6wARYzexjed1A50QcnxSWA
+	mQrvVV0d88B/pZ1EE7lrUs4P84S
+X-Received: by 2002:a05:6102:6054:b0:7ce:a69d:b020 with SMTP id ada2fe7eead31-7daec56d605mr6995656137.5.1796635488095;
+        Mon, 07 Dec 2026 01:24:48 -0800 (PST)
+X-Received: by 2002:a05:6102:6054:b0:7ce:a69d:b020 with SMTP id ada2fe7eead31-7daec56d605mr6995610137.5.1796635487552;
+        Mon, 07 Dec 2026 01:24:47 -0800 (PST)
+Received: from QCOM-eG0v1AUPpu.na.qualcomm.com ([2a01:e0a:830:450:2022:3328:5af7:2b49])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435e113sm23233691f8f.52.2026.12.07.01.24.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 01:24:46 -0800 (PST)
+From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Date: Mon, 07 Dec 2026 10:24:40 +0100
+Subject: [PATCH v15 1/2] block: partitions: of: Attach partition fwnode to
+ the block device
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH ath-next v5 00/12] wifi: ath10k: fix recovery and WEDGED
- failure handling
-To: Kang Yang <kang.yang@oss.qualcomm.com>,
-        Jeff Johnson
- <jjohnson@kernel.org>,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
-        linux-wireless@vger.kernel.org, ath10k@lists.infradead.org,
-        linux-kernel@vger.kernel.org
-References: <20261201-recovery-v4-v5-0-f980968eec16@oss.qualcomm.com>
-From: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <20261201-recovery-v4-v5-0-f980968eec16@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyMiBTYWx0ZWRfX4orLXvm/5w27
- JtV9PX7vUZEwPZrFoyXC+fZ7pjQ/su/5lJIjHh1UCdLiR3zBEh773QOi0SxnmtjsNAVmp+08sT/
- LdsFfqo1mW/LcNyItSQXZVXVaoMPqwY=
-X-Proofpoint-ORIG-GUID: B0o47-SWAN18TNSHIF5roGu9hmrK9i5E
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyMiBTYWx0ZWRfX1sLvRrOpTvdO
- ksz3c80VsWbWqv6X6/LGlTotKG4S1qViSDPzWBY1UKz4DNvPPUtEQc89Uk9GRFrtSbpDjFev0xV
- sStvdoaIpcCYwu4hbgjetxz4uIhYw3/odhyHEz31ZDYiqMBgWVNAdCUYEz4+O4uiYr6CgbZDQAW
- 2R1+AVLVDKJQBkoXCA8SyRSqPugO1Sg1H2juVJ/Z7+owkVKjEDwlTP5rP4frV7eC/5NyEja0Jy4
- oXbuAMZW28RRkY8MbTgch4dSmfHcSg/FzNN83cJaYUF0xXxVB4a19GaBBQwvTJN9v6RSErpdbgt
- melNmklSDBt+2rzzyhcUhjdFoPF3lp4q7p3fbWQixy4zkZz/ki/2s2oXWWHAh/tlZlFcv69s4P/
- L07EXB9qSBKia5I3Pb3m1VvmYVKu3z4HU5U/YQyrhD4qp7KUfewWqS3n6QN7uCdaOM330fCMyOC
- OQ0M/I0x12v/hDmezTw==
-X-Proofpoint-GUID: B0o47-SWAN18TNSHIF5roGu9hmrK9i5E
-X-Authority-Analysis: v=2.4 cv=BI8mP1QG c=1 sm=1 tr=0 ts=6b166a03 cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=JfrnYn6hAAAA:8 a=KmDZYeaBWni3bfZtPJ4A:9
- a=QEXdDO2ut3YA:10 a=uKXjsCUrEbL0IQVhDsJ9:22 a=1CNFftbPRP8L7MoqJWF3:22
+Message-Id: <20261207-block-as-nvmem-v15-1-3beab20f0f95@oss.qualcomm.com>
+References: <20261207-block-as-nvmem-v15-0-3beab20f0f95@oss.qualcomm.com>
+In-Reply-To: <20261207-block-as-nvmem-v15-0-3beab20f0f95@oss.qualcomm.com>
+To: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+        Johannes Berg <johannes@sipsolutions.net>,
+        Jeff Johnson <jjohnson@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Marcel Holtmann <marcel@holtmann.org>,
+        Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+        Balakrishna Godavarthi <quic_bgodavar@quicinc.com>,
+        Rocky Liao <quic_rjliao@quicinc.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+        Simon Horman <horms@kernel.org>,
+        Srinivas Kandagatla <srini@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
+        Heiner Kallweit <hkallweit1@gmail.com>,
+        Russell King <linux@armlinux.org.uk>,
+        Saravana Kannan <saravanak@kernel.org>,
+        Christian Marangi <ansuelsmth@gmail.com>,
+        Eric Dumazet <edumazet@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Eric Dumazet <edumazet@kernel.org>
+Cc: linux-mmc@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-block@vger.kernel.org, linux-wireless@vger.kernel.org,
+        ath10k@lists.infradead.org, linux-bluetooth@vger.kernel.org,
+        netdev@vger.kernel.org, daniel@makrotopia.org,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Christoph Hellwig <hch@lst.de>
+X-Mailer: b4 0.14.2
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNyBTYWx0ZWRfX+NnDxGvTEdhB
+ Y55yOKILA9Cm05vt73xFmDN3tU3QG2XISxztvePEbFEZKvyr8v2Z+d+iudEhaVyLKq9pBMwaKXK
+ aVwkaMtJdwswyZDYA/kXuWCzcRr0fb4=
+X-Authority-Analysis: v=2.4 cv=S51MU4sP c=1 sm=1 tr=0 ts=6b167b61 cx=c_pps
+ a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
+ a=VwQbUJbxAAAA:8 a=_IYX2gaGVZBpxN60pRUA:9 a=QEXdDO2ut3YA:10
+ a=gYDTvv6II1OnSo0itH1n:22
+X-Proofpoint-GUID: 4Zn3__sfgSCS14fLUiZF3SmuR-4fk5ZL
+X-Proofpoint-ORIG-GUID: 4Zn3__sfgSCS14fLUiZF3SmuR-4fk5ZL
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNyBTYWx0ZWRfX6JhKc4f+78Mi
+ msxFyeq4V6cWuxW6nmVEopsTapPRyiQUFuczgEA2C27oCzFGLkaxPNUnq0fwF8QjSABQ7WyO8/a
+ q6TPX1DJ7pCsyb4OQraibzebwPSyluS+y/KUhL+ggud19GFv1KC9mjm8xDnzTHIYuy7c/0CL6MA
+ IVoFfRvyEu7QwSmV+chKH54woP77zgEWa45XgnJ1KFQmFXjkeuW4nV7d932NPCNS0iqn8MFwfnY
+ vYcU5oTxarpz3GIKXAjcMysKD+YSYp9F4JWRQ6sWhqtkpTJoGdRa3ydxTGQSf8sZAjYoSuDxFO8
+ tylRgMAY9ClYh6A/eW8kNu6atNp9ADRZr56pqjUYxIarnib9j/vMCDsUJdaxOuId4lsauV2fJAK
+ mLueU9+c3pxaZ74nNiAodiiFLqAYGAGUYlbzqZ+zwIlfTKwYnFEKQMtOmL1FQTAVLwl/+EyxI5b
+ ErS2/Ay+9t7l4bNiYJA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 phishscore=0 suspectscore=0 priorityscore=1501
- lowpriorityscore=0 bulkscore=0 adultscore=0 impostorscore=0 spamscore=0
+ malwarescore=0 spamscore=0 phishscore=0 priorityscore=1501 suspectscore=0
+ impostorscore=0 lowpriorityscore=0 clxscore=1015 bulkscore=0 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070022
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070027
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_001044_491140_3A70FF14 
-X-CRM114-Status: GOOD (  33.29  )
+X-CRM114-CacheID: sfid-20261207_012455_197853_B5B0A3A5 
+X-CRM114-Status: GOOD (  23.52  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: ath10k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -153,148 +176,156 @@ List-Help: <mailto:ath10k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath10k>,
  <mailto:ath10k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath10k" <ath10k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+The OF partition parser reads offset, size and label from each
+"fixed-partitions" child node but does not associate that node with the
+resulting partition block device. As a result a partition has no
+of_node, unlike the whole-disk device which gets its firmware node via
+add_disk_fwnode().
 
+Carry the partition's device tree node through the parser and attach it
+to the partition's block device with device_set_node(), mirroring the
+whole-disk case. This lets consumers describe per-partition properties
+in the device tree (for example an NVMEM layout on a partition node) and
+look them up through the partition device.
 
-On 12/2/2026 2:09 PM, Kang Yang wrote:
-> Recovery failures can consume significant time before the
-> driver eventually gives up and enters ATH10K_STATE_WEDGED.
-> 
-> This series fixes several issues in the recovery and WEDGED
-> failure-handling paths, including recovery detection,
-> recovery time bounding, waiter release, and PCIe error
-> handling.
-> 
-> Several patches fix specific bugs and therefore carry Fixes
-> tags. The remaining patches address closely related issues in
-> the same recovery path because the fixes alone do not fully
-> resolve the reported failures.
-> 
-> Taken together, the series ensures that recovery either
-> succeeds or transitions to ATH10K_STATE_WEDGED within a
-> bounded amount of time, avoids unnecessary waits after
-> recovery has failed, and reduces the likelihood of watchdog
-> timeouts on affected platforms.
-> 
-> Google has reported this class of failures for an extended
-> period, with more than 4000 observed crashes over the last
-> month.
-> 
-> ---
-> v5:
-> - patch 2: in ath10k_reconfig_complete(), move
->   cancel_delayed_work_sync() and the pending_recovery reset
->   in front of the ATH10K_STATE_RESTARTED check so the monitor
->   cancellation always pairs with the reset and the final state
->   is read after the monitor can no longer run.
-> - patch 5: introduce ath10k_peer_delete_start() that wraps
->   reinit_completion(&ar->peer_delete_done) and
->   ath10k_wmi_peer_delete(), and use it from all three
->   peer-delete call sites so the reinit-before-send pattern
->   lives in one place.
-> - patch 9: trim the verbose comment next to
->   ath10k_sdio_disable_intrs() down to "Prevent IRQ storm.".
-> - patch 11 (new): move irqs_disabled_comp into struct
->   ath10k_sdio so a late complete() from wr_async_work or
->   ath10k_sdio_drop_wr_async_reqs() cannot write to a dead
->   stack frame after wait_for_completion_timeout() has
->   expired.
-> - reformat the series' multi-line block comments to the
->   "/*" alone on the first line kernel style.
-> 
-> v4:
-> - patch 1: also clear pending_recovery and cancel the monitor when
->   ath10k_core_restart() has nothing to restart (OFF state), and arm
->   the monitor before queueing restart_work.
-> - patch 2 (new): the monitor never restarts restart_work, so its
->   periodic re-arming and fail_cont_count only measured elapsed time.
->   Replace them with a single one-shot deadline and drop fail_cont_count
->   and ATH10K_RECOVERY_MAX_FAIL_COUNT. The time allowed for recovery
->   stays at 20 seconds.
-> - patch 3 (new): shorten the recovery timeout from 20 to 10 seconds.
->   This replaces the old patch 4 ("bound recovery time before entering
->   WEDGED") and its recovery_start_jiffies based 15-second deadline,
->   which a single timeout makes unnecessary.
-> - patch 4, 7: adapt to the one-shot monitor, no functional change.
-> - patch 9: reword the commit message to match the order of the
->   calls.
-> - patch 10: fix the function name in the commit message.
-> - patch 11: describe the change in skb ownership in
->   ath10k_sdio_hif_stop() in the commit message.
-> 
-> v3:
-> - rebase onto the latest ath-next.
-> - patch 1: fold the old patch 5 ("check the recovery deadline on its own
->   timeline") into this patch, so the recovery monitor is a self-rearming
->   delayed work from the start; move recovery_start_jiffies to patch 4.
-> - patch 4: reword the commit message; recovery_start_jiffies is now
->   introduced here, where it is first used.
-> - patch 8 (new): on SDIO, mask the target interrupts and start recovery
->   when an invalid HTC bundle count is read from the lookahead, to stop
->   the SDIO IRQ storm.
-> - patch 9 (new): reject scan requests while the device is not running.
-> - patch 10 (new): sdio: drop pending async writes and stop the sleep timer
->   and work across power cycles, so stale requests cannot touch the bus
->   after power up.
-> 
-> v2:
-> - patch 3: also wake wow.wakeup_completed, peer_stats_info_complete and
->   wmi.radar_confirm on WEDGED; reinit peer_delete_done before each
->   peer delete command.
-> - patch 5: remove the early-return time_after() branch from the monitor;
->   in ath10k_reconfig_complete(), cancel the monitor with
->   cancel_delayed_work_sync() before clearing fail_cont_count and
->   pending_recovery.
-> - add SDIO Test-on tag.
-> 
-> To: Jeff Johnson <jjohnson@kernel.org>
-> To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-> To: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
-> Cc: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-> Cc: linux-wireless@vger.kernel.org
-> Cc: ath10k@lists.infradead.org
-> Cc: linux-kernel@vger.kernel.org
-> Signed-off-by: Kang Yang <kang.yang@oss.qualcomm.com>
-> 
-> ---
-> Kang Yang (12):
->       wifi: ath10k: fix SDIO aux workqueue starvation in recovery detection
->       wifi: ath10k: replace the recovery failure count with a single deadline
->       wifi: ath10k: shorten the recovery timeout to 10 seconds
->       wifi: ath10k: wake blocked waiters when entering WEDGED state
->       wifi: ath10k: also wake remaining blocked waiters
->       wifi: ath10k: hard-block the radio when entering WEDGED state
->       wifi: ath10k: remove now-unused driver_recovery completion
->       wifi: ath10k: trigger recovery on PCIe MMIO wake-up failures
->       wifi: ath10k: trigger recovery on corrupted HTC bundle lookahead
->       wifi: ath10k: reject scan requests while the device is not running
->       wifi: ath10k: move sdio irqs_disabled completion off the stack
->       wifi: ath10k: drop async writes and sleep timer across power cycles
-> 
->  drivers/net/wireless/ath/ath10k/core.c | 111 ++++++++++++++++++---------------
->  drivers/net/wireless/ath/ath10k/core.h |   9 +--
->  drivers/net/wireless/ath/ath10k/mac.c  |  37 +++++++----
->  drivers/net/wireless/ath/ath10k/pci.c  |  24 +++++++
->  drivers/net/wireless/ath/ath10k/sdio.c |  85 +++++++++++++++++--------
->  drivers/net/wireless/ath/ath10k/sdio.h |   1 +
->  drivers/net/wireless/ath/ath10k/snoc.c |   8 +--
->  7 files changed, 178 insertions(+), 97 deletions(-)
-> ---
-> base-commit: 1983b40acfcb3c3464b291c85977290a785bcfdc
-> change-id: 20261119-recovery-v4-de5f5df13e9f
-> 
-> Best regards,
-> --  
-> Kang Yang <kang.yang@oss.qualcomm.com>
-> 
+No functional change for existing users, partitions without a matching
+device tree node simply get a NULL fwnode.
 
-Reviewed-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Ulf Hansson <ulfh@kernel.org>
+Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+---
+ block/partitions/check.h |  1 +
+ block/partitions/core.c  | 20 +++++++++++++++++---
+ block/partitions/of.c    |  3 +++
+ 3 files changed, 21 insertions(+), 3 deletions(-)
+
+diff --git a/block/partitions/check.h b/block/partitions/check.h
+index b0997467b61a54a8a621b9c155c8329289649460..326081499d9a6be730dbd659c110449cfa06921f 100644
+--- a/block/partitions/check.h
++++ b/block/partitions/check.h
+@@ -17,6 +17,7 @@ struct parsed_partitions {
+ 		int flags;
+ 		bool has_info;
+ 		struct partition_meta_info info;
++		struct fwnode_handle *fwnode;
+ 	} *parts;
+ 	int next;
+ 	int limit;
+diff --git a/block/partitions/core.c b/block/partitions/core.c
+index b5c59b79ca7cbb28d4d93478ee1c80908f76ee9f..eee954df1ac6ef7dd4f02ad5c9d49aed778bf015 100644
+--- a/block/partitions/core.c
++++ b/block/partitions/core.c
+@@ -11,6 +11,7 @@
+ #include <linux/sysfs.h>
+ #include <linux/ctype.h>
+ #include <linux/vmalloc.h>
++#include <linux/property.h>
+ #include <linux/raid/detect.h>
+ #include "check.h"
+ 
+@@ -110,8 +111,17 @@ static struct parsed_partitions *allocate_partitions(struct gendisk *hd)
+ 	return state;
+ }
+ 
++static void drop_partitions_fwnodes(struct parsed_partitions *state)
++{
++	for (int i = 0; i < state->limit; i++) {
++		fwnode_handle_put(state->parts[i].fwnode);
++		state->parts[i].fwnode = NULL;
++	}
++}
++
+ static void free_partitions(struct parsed_partitions *state)
+ {
++	drop_partitions_fwnodes(state);
+ 	vfree(state->parts);
+ 	kfree(state);
+ }
+@@ -139,6 +149,7 @@ static struct parsed_partitions *check_partition(struct gendisk *hd)
+ 
+ 	i = res = err = 0;
+ 	while (!res && check_part[i]) {
++		drop_partitions_fwnodes(state);
+ 		memset(state->parts, 0, state->limit * sizeof(state->parts[0]));
+ 		res = check_part[i++](state);
+ 		if (res < 0) {
+@@ -247,6 +258,7 @@ static const struct attribute_group *part_attr_groups[] = {
+ 
+ static void part_release(struct device *dev)
+ {
++	fwnode_handle_put(dev_fwnode(dev));
+ 	put_disk(dev_to_bdev(dev)->bd_disk);
+ 	bdev_drop(dev_to_bdev(dev));
+ }
+@@ -294,7 +306,8 @@ static const DEVICE_ATTR(whole_disk, 0444, whole_disk_show, NULL);
+  */
+ static struct block_device *add_partition(struct gendisk *disk, int partno,
+ 				sector_t start, sector_t len, int flags,
+-				struct partition_meta_info *info)
++				struct partition_meta_info *info,
++				struct fwnode_handle *fwnode)
+ {
+ 	dev_t devt = MKDEV(0, 0);
+ 	struct device *ddev = disk_to_dev(disk);
+@@ -343,6 +356,7 @@ static struct block_device *add_partition(struct gendisk *disk, int partno,
+ 	pdev->class = &block_class;
+ 	pdev->type = &part_type;
+ 	pdev->parent = ddev;
++	device_set_node(pdev, fwnode_handle_get(fwnode));
+ 
+ 	/* in consecutive minor range? */
+ 	if (bdev_partno(bdev) < disk->minors) {
+@@ -449,7 +463,7 @@ int bdev_add_partition(struct gendisk *disk, int partno, sector_t start,
+ 	}
+ 
+ 	part = add_partition(disk, partno, start, length,
+-			ADDPART_FLAG_NONE, NULL);
++			ADDPART_FLAG_NONE, NULL, NULL);
+ 	ret = PTR_ERR_OR_ZERO(part);
+ out:
+ 	mutex_unlock(&disk->open_mutex);
+@@ -564,7 +578,7 @@ static bool blk_add_partition(struct gendisk *disk,
+ 	}
+ 
+ 	part = add_partition(disk, p, from, size, state->parts[p].flags,
+-			     &state->parts[p].info);
++			     &state->parts[p].info, state->parts[p].fwnode);
+ 	if (IS_ERR(part)) {
+ 		if (PTR_ERR(part) != -ENXIO) {
+ 			printk(KERN_ERR " %s: p%d could not be added: %pe\n",
+diff --git a/block/partitions/of.c b/block/partitions/of.c
+index 53664ea06b6540e3d1155141adaafac7286f2d21..4fc7c80c407de42b2b31be2c82e0e6bc2a30c9e3 100644
+--- a/block/partitions/of.c
++++ b/block/partitions/of.c
+@@ -3,6 +3,7 @@
+ #include <linux/blkdev.h>
+ #include <linux/major.h>
+ #include <linux/of.h>
++#include <linux/property.h>
+ #include <linux/string.h>
+ #include "check.h"
+ 
+@@ -62,6 +63,8 @@ static void add_of_partition(struct parsed_partitions *state, int slot,
+ 		partname = of_get_property(np, "name", &len);
+ 	strscpy(info->volname, partname, sizeof(info->volname));
+ 
++	state->parts[slot].fwnode = fwnode_handle_get(of_fwnode_handle(np));
++
+ 	seq_buf_printf(&state->pp_buf, "(%s)", info->volname);
+ }
+ 
+
+-- 
+2.34.1
 
 
