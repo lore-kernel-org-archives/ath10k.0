@@ -2,123 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5188606A31D
-	for <ath10k@archiver.kernel.org>; Tue,  8 Dec 2026 17:14:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A31EF606A31D
+	for <ath10k@archiver.kernel.org>; Tue,  8 Dec 2026 18:17:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ugtB0F1t;
-	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=yTSOwXRq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NJQqXyQe;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xjjMlSFL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=H4tyjD1RIKDNI4kDJ0uniETQf3pZsV6F0sPU7tgCCXA=; b=ugtB0F1tpp4bdE
-	DAD/KVJcMVAEf9Ucr4KFhTXrj2OoAmnaoSCxcciZHwm8Xq5ARclsSgW3Rt2SmsAWtpnbvANsNx3dC
-	wRJcvs994/bNBzSG4z5toa/jtSweSrajn6Z0b1gdU7Nr5+U9J2oUaCRJriRobaCx6KAsKvsSendIJ
-	yo2mKEI+bhSkb/gbFxR5O7Ocy22zXc0BCdnDN6FG9yY48jWA8+n0OoapuC5RgxeG/7FobrWrxY880
-	uguZ22iqJ+Tguog739Y3JfDag0a8aQfUEubC7gfs4TNWdx3pfsqhtemBpWguMWPgdTuREDfdrYEY0
-	M56tIL+MJuV6F5Rp/p6w==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=aflKumyiNQcwNRlcGjKQin7JpjUOkUT/08B4zejMK04=; b=NJQqXyQeQDM8RHDEHS+99GcICz
+	6mcAfqPmuwKiW4JV/Xwt9yu+NrCm4EJdC/e6Lcbg9p8NFSCcizdzk2WKjDSu7Hs55KQ8hWuqxBJXa
+	zDJ7d2xRAaiT0bjXhFJCDEHe9QsaH4RtSYd/Cs/yF/7izTYuQ+Kpsl9fauWOmg5DeubKZvt8Ahnl5
+	xe0CajGIxlCp8uPHEZiVmhEFhAU8WL2Shz2wS6ovRKJHY4qYyjPYgmrW7oAP88g3GNvAz92fnhnKw
+	nJ/lLsnRpivgDvE2tO2WffGJfPWlrpP0HIKvPu38I+u854PdN8g+R5bfB7WKhZdpO5PUgOjv/SvK7
+	+BKIxZcQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaylp-00000009n7r-39ly;
-	Tue, 08 Dec 2026 17:14:29 +0000
-Received: from ixit.cz ([84.42.129.46])
+	id 1xazkq-00000009xA0-25Zs;
+	Tue, 08 Dec 2026 18:17:32 +0000
+Received: from mail-lj1-x22e.google.com ([2a00:1450:4864:20::22e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xayla-00000009n0S-2nfm
+	id 1xazko-00000009x9V-15iD
 	for ath10k@lists.infradead.org;
-	Tue, 08 Dec 2026 17:14:26 +0000
-Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 2C740534030F;
-	Tue, 08 Dec 2026 18:13:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1796750033;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=H4tyjD1RIKDNI4kDJ0uniETQf3pZsV6F0sPU7tgCCXA=;
-	b=yTSOwXRqzLXHKuAOzko/9hGC+Seh9fJcNWX2vSUqBQbNZk9GJFc2/apjPdgD6dKfHv78mB
-	CxTkoqAJlZckNrizSl4/6QRpX7plCUhwmkInYkhMhUGE/RM8Xe4i94yUFTLRXQ38QdO+ys
-	zSWyHVBSYsdufbIstSTu9iBrXOTvFhY=
-Message-ID: <07b8af3b-53f5-4ad1-a9c8-f87ae90ac188@ixit.cz>
-Date: Tue, 8 Dec 2026 18:13:52 +0100
+	Tue, 08 Dec 2026 18:17:31 +0000
+Received: by mail-lj1-x22e.google.com with SMTP id 38308e7fff4ca-3b03b687cbcso9012131fa.2
+        for <ath10k@lists.infradead.org>; Tue, 08 Dec 2026 10:17:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796753848; x=1797358648; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aflKumyiNQcwNRlcGjKQin7JpjUOkUT/08B4zejMK04=;
+        b=xjjMlSFL5WwlvPj6oE1foesZzVG0r9Fnal/KMvht+Wft2gRY5nV1VJMElpuYu6Ozch
+         bcB6zoSLkl2FwdWa7ZYclvsG81CqCnPtZWR8LJzau5NA+km1dABKIpZiOy+eXFgcYDBi
+         a63ZoqYPNb6EKUw8cQWg2NGYlV7Q52INrZWhemp/o6DOvdt6WRee+Eq0/QzQjIQTBi/q
+         JF451jZs7wdCo+h8IjNJ+C+I4GqVWEyl5D562rarJtsUsMNIvCVWBMunxcr19f/kk/yv
+         +DHdB1/fqEgwi/zvTTym9/P+U1TkgLfWGScx/sOAJGXUXFWUCNrwlPAyTTP5aPrKSDR5
+         Rc6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796753848; x=1797358648;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aflKumyiNQcwNRlcGjKQin7JpjUOkUT/08B4zejMK04=;
+        b=XjLBV3NZvrq/nq9/YUfNHsawhVINacNrfsDPIj/4IK1Lj269D+pKWlBkVUhtP53xxm
+         2e45GxWqlnJLcSzET+KcQNWnOTi3yZF46b9g9obz+flmJ2ewqU6XVUgJDfJ32GtNZBWX
+         RFswuIcFNQRkG+McIUof9ic/EZYvlfvXcYA3amm9Of+ac6T1Bri8Yua/b4q7e09rtT0Y
+         /Y4gLYqt+tHoS2agL2n1Xn3vejTDFLkNHoPcBqeeokgCUKB0HPtOJOk3p6RSMWixV/7f
+         S9NBCpEDgUl95xzq2E5Hmw6Z4s9XipbvuieacpAkqjwOM/vFMUP1qOBHrvEXaa7haRWY
+         G1rw==
+X-Forwarded-Encrypted: i=1; AL+hErFlcucsZ/DZ/pLyWNe6V8mXpXjlRQfQvi98WZ7lTML1yhCOVekx0l+PKzhCvyyJSpNLPCAPsJ4=@lists.infradead.org
+X-Gm-Message-State: AB4q+uEaknVrKSmNDzwlcjbAY8r6QmmPSwghK8ph1ziIhfL6oVgNVGjU
+	nzysrKgjOrhS2mCRkSdN4gTZ3avwgnVKDyLSAP1bysdKHP5DBEo84h1BOYA/tkR5
+X-Gm-Gg: AZFdTZfa/STIvbtm5bk4oq1lyIUVX+97QDIkhafKsAOP7DDpRSFFBRubiC2ZO3lE7q/
+	jKngb57WshMy753RROZwuQlweA2Q5COHBbh7ZeVeBO63CJGtOyt/IUrfuydUIWgqoMCVCom/hMT
+	OUhRAWpyjGHJRP776hPL4eAj8exS3pX0+EOl14Lh4iPIEG7uKjlMNo33J5SOBHS99b095iirnrP
+	LMNoIZNVryLyyK6+yQsfIIKIioimAksjkaPwoVa3Mh5AGNEafEys3P9B76md/4SoD1dDW/68rMa
+	yGnS/Fx3FYTIBGvBoVcPplfEQIhlfNnqzSOAe27D7tmR2KCmFe4pq+HnNd2MPXhrLhcunk2yOCi
+	ysH+rbjxlnF9m8LIjjrJANqbV9LYObDmstfl3CNDNsCmrK/2MxVFjBkCbOwh6Gefplj9mKFBQ2n
+	pJ85pX8ra4fBGMMgzuxKd2BhzN6d/yGv328xEiQ/XldzGLg9q74cxOqPa7CwwGou3NpA9rNU5Dl
+	o8CuhIpLJt2eYxgthH6FAdLxV0YMk43GeXZf2GaVFfJEvcJVu51TDiVth5KFw3sOeeLGc7ZDhpk
+	DJvChIxZYpWFmEz0A5FW6fNZ97Om/t4NQGTmNXDhsAjN6Fiv9dk=
+X-Received: by 2002:ac2:4bc9:0:b0:5c3:7ead:ed44 with SMTP id 2adb3069b0e04-5c3b4bc58bcmr42083e87.42.1796753847563;
+        Tue, 08 Dec 2026 10:17:27 -0800 (PST)
+Received: from tach01.nordicsemi.no ([2401:4900:1cb1:854b:e39e:e734:26a6:954b])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b461954dsm72793e87.66.2026.12.08.10.17.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 10:17:27 -0800 (PST)
+From: Chaitanya Tata <chaitanya.mgit@gmail.com>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org,
+	ath10k@lists.infradead.org,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Felix Fietkau <nbd@nbd.name>
+Subject: [PATCH ath-next] wifi: ath10k: disconnect stations on every firmware restart
+Date: Tue,  8 Dec 2026 23:47:17 +0530
+Message-ID: <20261208181717.710199-1-chaitanya.mgit@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH ath-next 1/3] wifi: ath10k: set the PMF peer flag on
- WCN3990
-To: "Nagashima, Shunsuke" <shunsuke@nagashi.ma>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: Conn O'Griofa <connogriofa@gmail.com>, Jeff Johnson
- <jjohnson@kernel.org>, linux-wireless@vger.kernel.org,
- ath10k@lists.infradead.org, linux-kernel@vger.kernel.org,
- Fabricio Akio <fabricioakio@gmail.com>,
- Aleksei Kharlamov <aleksei.kharlamov@gmx.de>
-References: <20261016-ath10k-series-v1-send-v1-0-c847697b3558@nagashi.ma>
- <20261016-ath10k-series-v1-send-v1-1-c847697b3558@nagashi.ma>
- <CAFEp6-2xY_gM=FRUp3R30TZ-NgT=-eYnyz_BPE0vxEenv+202w@mail.gmail.com>
- <CACB3TCKq--tdL6j+uGR_dxGdy-gHxQhY8p0h6xxqi_4Fd3VEOQ@mail.gmail.com>
- <c45bdcae-63da-4552-9e35-59ec6a71621a@gmail.com>
- <CAFEp6-36Fc15uDWSR=v+xCMhERbkhggZOBoEFTF7pAcRLz_vFw@mail.gmail.com>
- <CACB3TC+NVYPbNKeOu9aAnRaCUTTon4PAO+kp_QbLqL6qd37aeA@mail.gmail.com>
- <CAFEp6-0AJ3uGn0pR7y7+PLhjf6AMYb2aBvPpq9J3QFRk9XJv1Q@mail.gmail.com>
- <CACB3TCKw=BCtRpJQ6N=moO+qpVu-Zd+J8LfV6S8pX1JiKS5+7w@mail.gmail.com>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <CACB3TCKw=BCtRpJQ6N=moO+qpVu-Zd+J8LfV6S8pX1JiKS5+7w@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_091415_288994_EC72319E 
-X-CRM114-Status: GOOD (  10.24  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261208_101730_382599_748287FC 
+X-CRM114-Status: GOOD (  14.43  )
+X-Spam-Score: -1.1 (-)
 X-BeenThere: ath10k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -129,38 +100,232 @@ List-Help: <mailto:ath10k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath10k>,
  <mailto:ath10k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath10k" <ath10k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 03/11/2026 17:44, Nagashima, Shunsuke wrote:
-> Hi Loic,
-> 
-> On Tue, Nov 3, 2026 at 2:46 PM Loic Poulain wrote:
->> If Linux-firmware ships 01387, someone will need to confirm that the
->> MFP capability addition works with that specific firmware version. For
->> QCM2290, I can probably test it myself and provide a Tested-by tag if
->> you can describe the expected testing procedure.
->>
->> Yes, to Jeff.
-> 
-> Thanks. Then I'll start with the qcm2290 file only, and leave the
-> shared 01387 file until someone can test it on a db845c or an axolotl.
-> Note that qrb4210/firmware-5.bin is a link to the qcm2290 file, so the
-> change covers both.
+From: Chaitanya Tata <chaitanya@dotstarsystems.com>
 
-Your patchset is applied on sdm845-next [1], in meantime I tested Pixel 3, SHIFT 
-6MQ, OnePlus 6 / 6T. I guess we can assume it's safe to enable across the sdm845 
-grade HW.
+The firmware assigns the 802.11 sequence numbers of the data frames a
+station sends and, outside raw mode, their CCMP/GCMP packet numbers.
+Both start over when the firmware restarts, but the AP still has the
+old values. Its block-ack reorder window drops the frames as out of
+date and its replay check drops them as replays, so the station looks
+connected while no data gets through until it reconnects or the
+pairwise key is rekeyed.
 
-David
+Commit 2c3fc50591ff ("ath10k: Trigger sta disconnect on hardware
+restart") works around this by disconnecting station vdevs after a
+restart, but only on hardware with hw_restart_disconnect set: WCN3990,
+and since commit 13781efe819f ("ath10: set 'hw_restart_disconnect' for
+qca6174 hw3.2") QCA6174 hw3.2. Nothing about the problem is specific
+to those chips, and the PN reset has been confirmed as the cause in the
+discussion of the latter.
 
+Disconnect station vdevs after every successful restart and remove the
+hw_params flag. Other vdev types, AP included, are not affected.
 
-[1] https://codeberg.org/sdm845/linux
+Suggested-by: Linus Torvalds <torvalds@linux-foundation.org>
+Link: https://lore.kernel.org/all/gmail-patch-mxdgikns.j83zarqvktvr@linux-foundation.org/
+Signed-off-by: Chaitanya Tata <chaitanya@dotstarsystems.com>
+---
+Compile-tested only (x86_64, W=1); I don't have ath10k hardware. The
+behaviour on WCN3990 and QCA6174 hw3.2 is unchanged. The problem and
+the AP side (mac80211 reorder window, replay check, block-ack
+renegotiation) are reproduced on mac80211_hwsim here:
+https://github.com/dotstar-systems/wifi-fw-restart-repro
 
-[...]
+Based on ath-next, which doesn't have 13781efe819f yet. With it, the
+QCA6174 hw3.2 hunk in core.c removes "= true" instead of "= false".
+
+ drivers/net/wireless/ath/ath10k/core.c | 17 -----------------
+ drivers/net/wireless/ath/ath10k/hw.h   |  2 --
+ drivers/net/wireless/ath/ath10k/mac.c  | 13 ++++++++-----
+ 3 files changed, 8 insertions(+), 24 deletions(-)
+
+diff --git a/drivers/net/wireless/ath/ath10k/core.c b/drivers/net/wireless/ath/ath10k/core.c
+index 2010790459a3..2a7ca7109c8b 100644
+--- a/drivers/net/wireless/ath/ath10k/core.c
++++ b/drivers/net/wireless/ath/ath10k/core.c
+@@ -100,7 +100,6 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
+ 		.credit_size_workaround = false,
+ 		.tx_stats_over_pktlog = true,
+ 		.dynamic_sar_support = false,
+-		.hw_restart_disconnect = false,
+ 		.use_fw_tx_credits = true,
+ 		.delay_unmap_buffer = false,
+ 		.mcast_frame_registration = false,
+@@ -141,7 +140,6 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
+ 		.credit_size_workaround = false,
+ 		.tx_stats_over_pktlog = true,
+ 		.dynamic_sar_support = false,
+-		.hw_restart_disconnect = false,
+ 		.use_fw_tx_credits = true,
+ 		.delay_unmap_buffer = false,
+ 		.mcast_frame_registration = false,
+@@ -183,7 +181,6 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
+ 		.credit_size_workaround = false,
+ 		.tx_stats_over_pktlog = false,
+ 		.dynamic_sar_support = false,
+-		.hw_restart_disconnect = false,
+ 		.use_fw_tx_credits = true,
+ 		.delay_unmap_buffer = false,
+ 		.mcast_frame_registration = false,
+@@ -220,7 +217,6 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
+ 		.bmi_large_size_download = true,
+ 		.supports_peer_stats_info = true,
+ 		.dynamic_sar_support = true,
+-		.hw_restart_disconnect = false,
+ 		.use_fw_tx_credits = true,
+ 		.delay_unmap_buffer = false,
+ 		.mcast_frame_registration = false,
+@@ -261,7 +257,6 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
+ 		.credit_size_workaround = false,
+ 		.tx_stats_over_pktlog = false,
+ 		.dynamic_sar_support = false,
+-		.hw_restart_disconnect = false,
+ 		.use_fw_tx_credits = true,
+ 		.delay_unmap_buffer = false,
+ 		.mcast_frame_registration = false,
+@@ -302,7 +297,6 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
+ 		.credit_size_workaround = false,
+ 		.tx_stats_over_pktlog = false,
+ 		.dynamic_sar_support = false,
+-		.hw_restart_disconnect = false,
+ 		.use_fw_tx_credits = true,
+ 		.delay_unmap_buffer = false,
+ 		.mcast_frame_registration = false,
+@@ -343,7 +337,6 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
+ 		.credit_size_workaround = false,
+ 		.tx_stats_over_pktlog = false,
+ 		.dynamic_sar_support = false,
+-		.hw_restart_disconnect = false,
+ 		.use_fw_tx_credits = true,
+ 		.delay_unmap_buffer = false,
+ 		.mcast_frame_registration = false,
+@@ -388,7 +381,6 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
+ 		.tx_stats_over_pktlog = false,
+ 		.supports_peer_stats_info = true,
+ 		.dynamic_sar_support = true,
+-		.hw_restart_disconnect = false,
+ 		.use_fw_tx_credits = true,
+ 		.delay_unmap_buffer = false,
+ 		.mcast_frame_registration = true,
+@@ -435,7 +427,6 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
+ 		.credit_size_workaround = false,
+ 		.tx_stats_over_pktlog = false,
+ 		.dynamic_sar_support = false,
+-		.hw_restart_disconnect = false,
+ 		.use_fw_tx_credits = true,
+ 		.delay_unmap_buffer = false,
+ 		.mcast_frame_registration = false,
+@@ -488,7 +479,6 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
+ 		.credit_size_workaround = false,
+ 		.tx_stats_over_pktlog = false,
+ 		.dynamic_sar_support = false,
+-		.hw_restart_disconnect = false,
+ 		.use_fw_tx_credits = true,
+ 		.delay_unmap_buffer = false,
+ 		.mcast_frame_registration = false,
+@@ -539,7 +529,6 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
+ 		.credit_size_workaround = false,
+ 		.tx_stats_over_pktlog = false,
+ 		.dynamic_sar_support = false,
+-		.hw_restart_disconnect = false,
+ 		.use_fw_tx_credits = true,
+ 		.delay_unmap_buffer = false,
+ 		.mcast_frame_registration = false,
+@@ -580,7 +569,6 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
+ 		.credit_size_workaround = false,
+ 		.tx_stats_over_pktlog = false,
+ 		.dynamic_sar_support = false,
+-		.hw_restart_disconnect = false,
+ 		.use_fw_tx_credits = true,
+ 		.delay_unmap_buffer = false,
+ 		.mcast_frame_registration = false,
+@@ -623,7 +611,6 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
+ 		.credit_size_workaround = false,
+ 		.tx_stats_over_pktlog = false,
+ 		.dynamic_sar_support = false,
+-		.hw_restart_disconnect = false,
+ 		.use_fw_tx_credits = true,
+ 		.delay_unmap_buffer = false,
+ 		.mcast_frame_registration = false,
+@@ -665,7 +652,6 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
+ 		.credit_size_workaround = false,
+ 		.tx_stats_over_pktlog = false,
+ 		.dynamic_sar_support = false,
+-		.hw_restart_disconnect = false,
+ 		.use_fw_tx_credits = true,
+ 		.delay_unmap_buffer = false,
+ 		.mcast_frame_registration = false,
+@@ -699,7 +685,6 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
+ 		.uart_pin_workaround = true,
+ 		.credit_size_workaround = true,
+ 		.dynamic_sar_support = false,
+-		.hw_restart_disconnect = false,
+ 		.use_fw_tx_credits = true,
+ 		.delay_unmap_buffer = false,
+ 		.mcast_frame_registration = false,
+@@ -747,7 +732,6 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
+ 		.credit_size_workaround = false,
+ 		.tx_stats_over_pktlog = false,
+ 		.dynamic_sar_support = false,
+-		.hw_restart_disconnect = false,
+ 		.use_fw_tx_credits = true,
+ 		.delay_unmap_buffer = false,
+ 		.mcast_frame_registration = false,
+@@ -784,7 +768,6 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
+ 		.credit_size_workaround = false,
+ 		.tx_stats_over_pktlog = false,
+ 		.dynamic_sar_support = true,
+-		.hw_restart_disconnect = true,
+ 		.use_fw_tx_credits = false,
+ 		.delay_unmap_buffer = true,
+ 		.mcast_frame_registration = false,
+diff --git a/drivers/net/wireless/ath/ath10k/hw.h b/drivers/net/wireless/ath/ath10k/hw.h
+index cd468b24bd33..91adb8bcdfa5 100644
+--- a/drivers/net/wireless/ath/ath10k/hw.h
++++ b/drivers/net/wireless/ath/ath10k/hw.h
+@@ -630,8 +630,6 @@ struct ath10k_hw_params {
+ 
+ 	bool dynamic_sar_support;
+ 
+-	bool hw_restart_disconnect;
+-
+ 	bool use_fw_tx_credits;
+ 
+ 	bool delay_unmap_buffer;
+diff --git a/drivers/net/wireless/ath/ath10k/mac.c b/drivers/net/wireless/ath/ath10k/mac.c
+index 249d12216983..9501aa15fcea 100644
+--- a/drivers/net/wireless/ath/ath10k/mac.c
++++ b/drivers/net/wireless/ath/ath10k/mac.c
+@@ -8173,11 +8173,14 @@ static void ath10k_reconfig_complete(struct ieee80211_hw *hw,
+ 		atomic_set(&ar->fail_cont_count, 0);
+ 		atomic_set(&ar->pending_recovery, 0);
+ 
+-		if (ar->hw_params.hw_restart_disconnect) {
+-			list_for_each_entry(arvif, &ar->arvifs, list) {
+-				if (arvif->is_up && arvif->vdev_type == WMI_VDEV_TYPE_STA)
+-					ieee80211_hw_restart_disconnect(arvif->vif);
+-				}
++		/* The firmware sets the sequence numbers and, outside raw
++		 * mode, the PN of the data frames it sends, and both start
++		 * over when it restarts. The AP then drops those frames as
++		 * old or replayed, so make every connected station reconnect.
++		 */
++		list_for_each_entry(arvif, &ar->arvifs, list) {
++			if (arvif->is_up && arvif->vdev_type == WMI_VDEV_TYPE_STA)
++				ieee80211_hw_restart_disconnect(arvif->vif);
+ 		}
+ 	}
+ 
+-- 
+2.43.0
+
 
