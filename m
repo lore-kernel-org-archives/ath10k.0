@@ -2,87 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4345606A681
-	for <ath10k@archiver.kernel.org>; Wed,  9 Dec 2026 11:34:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4651606A339
+	for <ath10k@archiver.kernel.org>; Wed,  9 Dec 2026 11:34:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gFgyr23u;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hp2iPRTW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ftYNuFjr;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RA4C4+5F
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=nnlyy2kdPj3dqlowx/ZW04Th8h0Xra2lJTwVIGx1/IY=; b=gFgyr23uAfzTwGnISePqCzS5Z+
-	3upl0damZYA1OzX0+7hyotKDWRJrYFC9NKBtrKe3xqIZqq9rbobkMEWEahuv0UetBt9q7go2hIkjC
-	Z9HNeJtINggItMlnbqv0hdAJcL5fDGVRTDSs97QU27G85xY4O8pK2Iib6So8OpQIfuikDYjv92JeN
-	10fI+VLZb3wSoQwE3sUHKuAGkk/mwczRnXL6+6EimZGc41ojbJzYk/FuOu1HAwEybv7RyoUFG9UKR
-	ucYPBCferk9uZMJHHADlzWVIF4J8kEzsT/nYPx21v5xcm3mdTc0VRhHfg7ZPdwxb7EhfAhViBKATz
-	cJFNussw==;
+	bh=xxt5h+LI4nlrktON/Hm6x5E0OfYUVoj6oIOhr1po0w4=; b=ftYNuFjrEKEB4bVrrda8hcetYx
+	La9uf5pJc7UFl4vZrR6HazlJNqSFBl4n0CZnOfDO0Xaq4F3WF6hwA8o4/+r7D8yPZRO33WBr7PhJw
+	lE7TYBED+buzLhiiboPgFAvGXpO9SC3gkaBiJlcL/8O3SDoxFAFQE8v5r9NA0A12WsIRRlqckj4GP
+	8Th/2AYw5fKRkLp++Cejp0l31XxjPNW8DYhCqAwVbqXpa6KYP5HjfCjRxLONtv11zsZhWuQnE5KTc
+	J+Rns/ryjgmiFOLbou55Al/dphKvaTVlqsZ/UqXAgErBKoLRwks4ByuHqrQ6qSTC4294cPDsuPPzT
+	DvODw7vg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbFwF-0000000BrmO-34hl;
+	id 1xbFwF-0000000BrmI-2gtC;
 	Wed, 09 Dec 2026 11:34:23 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbFwD-0000000BrlO-4BJP
+	id 1xbFwD-0000000Brl9-2Z7H
 	for ath10k@lists.infradead.org;
-	Wed, 09 Dec 2026 11:34:22 +0000
+	Wed, 09 Dec 2026 11:34:21 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 718E461DEF;
-	Wed,  9 Dec 2026 11:34:21 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id B45FA6222A;
+	Wed,  9 Dec 2026 11:34:20 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796816061;
-	b=KBlRuMrJ+hCGIQPs0wRE4jeTLcURZ7Lb2lxgvwZLPuHxbxeFuEbCltuwMD15vtSbuYl3
-	 jUVQ7+opem1AuoT7XSc+XVRPAhRdoChbAH6FV5AnPdWXSlYG3A8L7jgoveBzae1pF150D
-	 dPzVUV33J/c4qg07mNa9peh9CXgjAM6Uh38O+OgpEZJK8UqTpYtIeL2LJyMMoDk0qMWtp
-	 P2w5S7j+AcaoV3vVoqG+5HC3bx5jJLRGK+uJmLupERHw6WPNgcHBViTrDJqTFIfFuMy0B
-	 9wqyboSEGiU9S3Hu0rHKnhBt7hsm02MzZsMfvbzd+UarN7sWf8yS7a5htGP/jFBtksQ==
+	t=1796816060;
+	b=eYdNxC5nkgvcTHLzYoq4EZDcAq9ec6Wz4Svc3iOieO320oDbrYc1be2GV3UIg2qaApXP
+	 tHSLZBRnNjbzphkgJ/nRBRql3DGTfk0Uq/kbeLXt21A2gNvn9q2hLaOeUA3HoycSwGye6
+	 xE9oafNo2LvnzKbUfG1VceHicHYXEPADwQ4I3OPfegAdJRmAeEehmyHbOeSyqOD20S8ou
+	 1vRyHDtYtTCdkRcSeAs/nEawsrZDCJjhZh4NhuFn7lCz7VLGWR9BGdD6MR2V+Lor6ZOlc
+	 UQ+NYNcaTn4BnbV9iHmdq9Fb7hY8qaDp3aySsTYsFXnSug7zQGdHhNGbATt3sN1Vz4w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796816061;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nnlyy2kdPj3dqlowx/ZW04Th8h0Xra2lJTwVIGx1/IY=;
-	b=qgQ8ke8E9H7ezeYpW9cwYceApUVEsrsZ+XXkGFo+TyI3UFLuBcY61ihQmwtR2sZOb44F
-	 zom+1j7BDl82mKEW0NsFK6p40NfRsiw3FAwXqbF37//oYNZwO+fKnsGvPjQWyGg+a7dNZ
-	 J4MRAo88Z8c3dj/RXkQjytPMXB3TfnU5kR0lvB9uoklwaeNzu94dhiS4FFq/n43Oc2VcI
-	 cVYPNnU0fYtVNZLhP2Ju140zxoOm/A9yerhJmB2kJxOs8u3FfYaDNcaoVM5/grTQufaD4
-	 Bvwlyv3bz4K/draTO6Kt4JuRmFloteZbRDsN4lu9BeZqPLy5km2TVHExPHcb4TdSV4g==
+	c=relaxed/relaxed; t=1796816060;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=xxt5h+LI4nlrktON/Hm6x5E0OfYUVoj6oIOhr1po0w4=;
+	b=M+Qrs2S8qGkIwoTrB5PMmb1r5rWPYw4dVFQ2WtjAZSgKtsBBMMYm0ubWIivAVscvjtPj
+	 F+yU6GSby65DEwrxyvH6S3xbhFnZZYhEKF+b1kSRjoQd0KRYCWtJvBypZFrpxaYwOoHtQ
+	 6HCQy73DOQz26rkZHG6OXYigCixmpr6006VAIjujyXvjmR1Or3yfOGYSKphZ7O1cYBq5a
+	 RY95T4RJfHyDZLifGPp1rjuai1XKchdY0l1NXXLrSylEGDwuE3tFQmkqoV7mD6B2mj8k+
+	 zecGQUTGPZV3jFwe2/uUfUxrBsB6uMNiI20x0gOT0rpHf2KxoHpd3fHBXgm4qukfbXQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 80B3F1F00A06;
-	Wed,  9 Dec 2026 11:34:20 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id CD0961F0092B;
+	Wed,  9 Dec 2026 11:34:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796816061;
-	bh=nnlyy2kdPj3dqlowx/ZW04Th8h0Xra2lJTwVIGx1/IY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hp2iPRTWQEU8s4/CXkI2NOPLgGrWkE5LHV0By+S7E6nE+YF0lhs/84FwAEHQeujW1
-	 qVnGFkbKxxURVjkdzc8PqkFN4AMivTeKpJpJvMVd/FCPTaQmAZPezY+V65mPNlEQz1
-	 EsymIZfMGwMluEkdbCfe9WwZFfDwZHZLJH1QDVuLUXNxAUi3DbtuQzQBGO86G1QquL
-	 7kGEhZmQrcaSPTf8gAhjgcpIeJfBH+u82rRw8azR2xZZjU0ZhIpT9wWiz0s3oDmGFR
-	 mIeGawYXvQoRRfn2i142DqtRWI4osSrTx9pZ07RNLb/zLyAkQc/tGXkoT1SrnAOHnb
-	 /GHEKX4k47geQ==
+	s=k20260515; t=1796816060;
+	bh=xxt5h+LI4nlrktON/Hm6x5E0OfYUVoj6oIOhr1po0w4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=RA4C4+5FP5aZMi0abrTh0OUYREbBKiaE22IDyN5V7xu30BFQYFQyySScfpHzyoVm5
+	 kFgXEc34c6aNLUECmiI9h7kc4CMGl7YKAhhSOjv7yPcVBa70TV+zRUzM4hV80wmovG
+	 Gkn8ZcLQJF3xD+eajmzTVf0+fDW1I+cJKbQysiBiY3Z9ZJXpknSrA09CGduDTmcT++
+	 ljy8m7Ql/cpxA1qya+/37DPPPo2UmGodHaKOtrlElMPK+HK5p20F9Ys883dIYZU44U
+	 PZXC+uYTEpyqVI/1eehz0mrcR8vgCH8m/3Sd2du6eH62hRwc3Q0GpW9JlmD5ToN0Jd
+	 /J1FrnptZR5GQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 10F0651886;
-	Wed,  9 Dec 2026 11:34:20 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 5C17751896;
+	Wed,  9 Dec 2026 11:34:19 +0000 (UTC)
 From: Shunsuke Nagashima via B4 Relay <devnull+shunsuke.nagashi.ma@kernel.org>
-Date: Wed, 09 Dec 2026 20:34:05 +0900
-Subject: [PATCH ath-next v2 1/2] wifi: ath10k: skip disassociation down for
- a station vdev that is not up
+Subject: [PATCH ath-next v2 0/2] wifi: ath10k: WCN3990 station fixes for
+ failed connections
+Date: Wed, 09 Dec 2026 20:34:04 +0900
+Message-Id: <20261209-ath10k-series-v1-send-v2-0-d46cc978b62e@nagashi.ma>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-ath10k-series-v1-send-v2-1-d46cc978b62e@nagashi.ma>
-References: <20261209-ath10k-series-v1-send-v2-0-d46cc978b62e@nagashi.ma>
-In-Reply-To: <20261209-ath10k-series-v1-send-v2-0-d46cc978b62e@nagashi.ma>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/4WOTQ6CMBCFr0JmbU1/oAVX3sOwKLTS0VhMWwmGc
+ HcLHMDVvJeZ771ZINqANsKlWCDYCSOOPht+KqB32g+WoMkeOOWSUSaJTo7RJzkwMrGsvCFKSca
+ bshbCGMjsO9g7znvuDTJCvJ0TtMcmfrqH7dMWu906jGkM3/2Fie3En7Y8KenrUslGdaKq6qvXg
+ 44Ozy8N7bquPxiDiOPXAAAA
+X-Change-ID: 20261016-ath10k-series-v1-send-7761294833dd
 To: Jeff Johnson <jjohnson@kernel.org>, 
  Loic Poulain <loic.poulain@oss.qualcomm.com>
 Cc: linux-wireless@vger.kernel.org, ath10k@lists.infradead.org, 
@@ -92,17 +96,16 @@ Cc: linux-wireless@vger.kernel.org, ath10k@lists.infradead.org,
  Fabricio Akio <fabricioakio@gmail.com>, Orel Fichman <orelmz@gmail.com>, 
  Shunsuke Nagashima <shunsuke@nagashi.ma>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796816058; l=4541;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796816058; l=3185;
  i=shunsuke@nagashi.ma; s=20260927; h=from:subject:message-id;
- bh=Lv5z//cJo5HQ6MgR6EpCjicOoEUz9XW7PSU5XaEpiSA=;
- b=GJLyT1jxKOA4W/dh2ar04eVn3rXMSaMdmm6ZDnh7lOmUIXMlcGL1/LtcTGV5CORe5zgburar1
- Gm0RcPlvfpKCldRjfTG8+0dyqSxz+FhBhjA1tskcQ6SpzWjIiYdKa8L
+ bh=Em4vJs1b7KrnUypbgQd7f+dyl3eFqze9p59vOUIuIYk=;
+ b=a0uRZpTzqcrgEW+ED3Y3cpNZ4qNimQLCkgjFlTMbYJTwhQi8WTSnhLBpUlSu9BPKrzJK9yDXZ
+ F+OsYUdhjndD1FTp4dKlWu7djKBTxZM5NpuHfLWHPCjC9XrZCu6hCuC
 X-Developer-Key: i=shunsuke@nagashi.ma; a=ed25519;
  pk=5WP8Bzifiy3DFoCeQ1lLy2osPmlNAkq71Un7ly9lbpk=
 X-Endpoint-Received: by B4 Relay for shunsuke@nagashi.ma/20260927 with
  auth_id=1069
 X-Original-From: Shunsuke Nagashima <shunsuke@nagashi.ma>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: ath10k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,116 +117,77 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath10k>,
  <mailto:ath10k-request@lists.infradead.org?subject=subscribe>
 Reply-To: shunsuke@nagashi.ma
 Sender: "ath10k" <ath10k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Shunsuke Nagashima <shunsuke@nagashi.ma>
+These two patches fix the station vdev teardown after a connection
+attempt that failed before the vdev came up. ath10k stops the vdev but
+does not bring it down, and WCN3990 firmware WLAN.HL.2.0.c10-00459 then
+holds the Auth frames of the next attempt on that vdev for about 20 s.
+Patch 2 sends the down after the stop. Patch 1 makes
+ath10k_bss_disassoc() skip its down for a vdev that is not up, so that
+the down is not sent while the peer still exists.
 
-ath10k_bss_disassoc() sends WMI_VDEV_DOWN whether or not the vdev was
-brought up. When mac80211 replays the station state during
-reconfiguration, it can call it for a station whose connection attempt
-is still pending: the vdev is started but not up, and the AP peer
-exists. On WCN3990 firmware WLAN.HL.2.0.c10-00459, a VDEV_DOWN while
-the peer still exists makes the firmware assert.
-
-Send VDEV_DOWN from ath10k_bss_disassoc() only when arvif->is_up is
-true, and log when it is skipped. The next patch brings down a station
-vdev that never came up after the stop in
-ath10k_mac_op_unassign_vif_chanctx().
-
-Normal disconnects are not changed. With this patch and the next one,
-in a CONFIG_ATH10K_DEBUG build, no DOWN was skipped in 5 WPA3 cycles
-(4 of them with an association rejection with status 30 first) and
-5 WPA2 cycles, and each normal disconnect sent exactly one VDEV_DOWN
-from ath10k_bss_disassoc(). The change is not specific to WCN3990, but
-only WCN3990 was tested.
-
-Tested-on: WCN3990 hw1.0 SNOC WLAN.HL.2.0.c10-00459-QCAHLSWMTPLZ-1
-
-Tested-by: Michael Auer <mick@yoxcu.de> # OnePlus 6 (WCN3990)
-Signed-off-by: Shunsuke Nagashima <shunsuke@nagashi.ma>
----
-Notes:
-
-- This patch was run on the device only together with the next patch.
-  The path it changes was run in a CONFIG_ATH10K_DEBUG build: a hardware
-  restart through debugfs while an association was pending (waiting
-  after a status 30 rejection). With only the next patch (the same code
-  as in this series), the firmware asserted in the VDEV_DOWN from
-  ath10k_bss_disassoc() 29 of 29 times. With this patch added, it did
-  not assert (0 of 5), and the down was skipped each time. The debugfs
-  restart path itself gives SMMU fault and IRQ warnings, with or without
-  this patch.
-
-- v2: rebased on ath-next after commit 0517d60096ee ("wifi: ath10k:
-  reset TXBF before taking the vdev down on disassoc"), which moved the
-  TXBF reset in front of the down. The lines this patch adds and
-  removes did not change, only their context. For a vdev that is not
-  up, the driver now sends the TXBF reset and no down: the same WMI
-  commands as with v1, where the reset came after the skipped down.
-  The device results above are from v1 on the test kernel below, which
-  does not have 0517d60096ee. v2 was only build-tested.
-
-- I tested only WCN3990 (hw1.0 SNOC, WLAN.HL.2.0.c10-00459). Michael
-  Auer tested v1 of this patch and the next one on a OnePlus 6
-  (WCN3990, WLAN.HL.2.0.c8-00050) with a 7.1-rc1 based kernel. TDLS,
-  P2P client and multiple vifs were not tested.
-
-- Test kernel: a v7.2-based kernel on a comma four (SDM845) that also
-  carries three out-of-tree ath10k patches (MAC address, in-order rx
-  A-MSDU, SET_KEY wait).
+My results come from device runs of v1 on a comma four (SDM845, WCN3990
+hw1.0 SNOC, WLAN.HL.2.0.c10-00459), on a v7.2-based kernel that also
+carries three out-of-tree ath10k patches (MAC address, in-order rx
+A-MSDU, SET_KEY wait). Michael Auer tested v1 of both patches on a
+OnePlus 6 (WCN3990, WLAN.HL.2.0.c8-00050). v2 has not run on a device:
+it is rebased on current ath-next and only build-tested.
 
 AI-assistance disclosure:
 
 I worked on this with Claude (mainly claude-opus-5-5 and
 claude-fable-5-1) and Codex (gpt-6-astra). They helped go through the
 logs and sniffer captures, draft the code changes and the debug builds,
-and write the English of the commit messages. I reviewed the code. All
-device tests ran on my own comma four, and the results above come from
-those runs. For v2, Claude (claude-opus-5-5) also did the rebase onto
-ath-next and the build checks.
+and write the English of the commit messages and this letter. For v2,
+Claude (claude-opus-5-5) also did the rebase onto ath-next and the
+build checks. I reviewed the code. All device tests ran on my own comma
+four, and the results come from those runs.
+
 ---
- drivers/net/wireless/ath/ath10k/mac.c | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+Changes in v2:
+- Dropped v1 patch 1 ("wifi: ath10k: set the PMF peer flag on
+  WCN3990"). As Loic suggested, the MFP capability belongs in
+  firmware-5.bin, so I sent a qcm2290 firmware-5.bin with the
+  mfp-support bit to the ath10k list instead [1]. The other two patches
+  do not depend on it. v1 patches 2 and 3 are now patches 1 and 2.
+- Rebased on ath-next after commit 0517d60096ee ("wifi: ath10k: reset
+  TXBF before taking the vdev down on disassoc"). In patch 1 the TXBF
+  reset now comes before the down, as that commit put it, and the down
+  is still skipped for a vdev that is not up. The lines the patch adds
+  and removes are the same as in v1. Patch 2's code applied unchanged.
+- Patch 2: no code change. The commit message no longer calls the PMF
+  peer flag change "the first patch of this series". No numbers
+  changed.
+- Added Michael Auer's Tested-by (given on v1) to both patches. Their
+  code is unchanged; patch 1 only got new context.
+- Removed the Assisted-by trailers. The AI note is now only in this
+  letter and below the "---" line of each patch.
+- Link to v1: https://patch.msgid.link/20261016-ath10k-series-v1-send-v1-0-c847697b3558@nagashi.ma
 
-diff --git a/drivers/net/wireless/ath/ath10k/mac.c b/drivers/net/wireless/ath/ath10k/mac.c
-index 249d12216983..c10587b1a377 100644
---- a/drivers/net/wireless/ath/ath10k/mac.c
-+++ b/drivers/net/wireless/ath/ath10k/mac.c
-@@ -3203,10 +3203,21 @@ static void ath10k_bss_disassoc(struct ieee80211_hw *hw,
- 		ath10k_warn(ar, "failed to recalc txbf for vdev %i: %d\n",
- 			    arvif->vdev_id, ret);
- 
--	ret = ath10k_wmi_vdev_down(ar, arvif->vdev_id);
--	if (ret)
--		ath10k_warn(ar, "failed to down vdev %i: %d\n",
--			    arvif->vdev_id, ret);
-+	/* During hw restart reconfiguration, mac80211 replays disassociation
-+	 * for a station with a pending connection attempt. The vdev is started
-+	 * but not up, and the AP peer exists. A down then asserts at least
-+	 * WCN3990 firmware.
-+	 */
-+	if (arvif->is_up) {
-+		ret = ath10k_wmi_vdev_down(ar, arvif->vdev_id);
-+		if (ret)
-+			ath10k_warn(ar, "failed to down vdev %i: %d\n",
-+				    arvif->vdev_id, ret);
-+	} else {
-+		ath10k_dbg(ar, ATH10K_DBG_MAC,
-+			   "mac vdev %i disassoc bssid %pM skip down (not up)\n",
-+			   arvif->vdev_id, arvif->bssid);
-+	}
- 
- 	arvif->def_wep_key_idx = -1;
- 
+[1] https://lists.infradead.org/pipermail/ath10k/2026-November/017492.html
 
--- 
-Git-157)
+---
+Shunsuke Nagashima (2):
+      wifi: ath10k: skip disassociation down for a station vdev that is not up
+      wifi: ath10k: bring down a station vdev that never came up
+
+ drivers/net/wireless/ath/ath10k/core.h |  2 ++
+ drivers/net/wireless/ath/ath10k/mac.c  | 40 ++++++++++++++++++++++++++++++----
+ 2 files changed, 38 insertions(+), 4 deletions(-)
+---
+base-commit: 3a63af4482e09a10b0084e6b0d974f3767247e61
+change-id: 20261016-ath10k-series-v1-send-7761294833dd
+
+Best regards,
+--  
+Shunsuke Nagashima <shunsuke@nagashi.ma>
 
 
 
