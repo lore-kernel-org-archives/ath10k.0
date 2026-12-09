@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C1AA606A335
-	for <ath10k@archiver.kernel.org>; Wed,  9 Dec 2026 11:24:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CD14606A32D
+	for <ath10k@archiver.kernel.org>; Wed,  9 Dec 2026 11:26:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ntqIl6XL;
-	dkim=pass (2048-bit key) header.d=nagashi.ma header.i=@nagashi.ma header.a=rsa-sha256 header.s=ggle-ngsma header.b=NF1GLLAA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K8Pw5wvb;
+	dkim=pass (2048-bit key) header.d=nagashi.ma header.i=@nagashi.ma header.a=rsa-sha256 header.s=ggle-ngsma header.b=N4bM+yCM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
@@ -14,82 +14,82 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cQ5y+Y58EMz8g9wxh21KuZ2YbEgwLhyz3lDu/ihXVoU=; b=ntqIl6XLU2ZBKpHRmg2cBZvpE/
-	6cORAtguwDh2IqeJBcukDsFWep2acNz3TNqXt7UqHsm1elyYv6jM0JT/1wSVmpnRWL57w4c60UPpE
-	z0cDqxdqFCIGBFk8wsgmPwr6hwBkgYvl77VzK7F3o503Ygk+c3AOPfVoyvIO4J29HioqrSmP/qEj3
-	vk3JLz87aShPraY0t8ayKk1NsryF6NqrrYEKFqK9T0kHtpXjUyaggU7UBOuEy1BZ0aCTNEHLhgEA5
-	3Yxs3O8+oEetSBDgFGH9YBPbBbZGEmiR1sSpcOWhh9fw48o8Cu/S89EaOWcbKNR4ko4LUeq+kKFrr
-	xn6X3eiQ==;
+	bh=hFhuL/N4egKIAGAFkNTRkmPf+vIiDvy/voQbbF6n5wY=; b=K8Pw5wvbkapdKLTWeM5zRbcyG6
+	AOxfrlG5ya23EIBqSrG5MHDdQzczEYXwnGkXRPH8h8RqQJTmiUC6d1h9pshmvxlTjVGNIyBbjYn4Y
+	xmMmMErSHEnkgqzvN65JmJrfghBYsGSQbGXVxBDFFX0+SMsryojovATigpP8kCBOHk0p7fZXNEIAE
+	OFvJNgaDZCvL66oHahHvHdd56wmSp2hYxCFQymrGwdq0sE/xn/eFgivcg6kT0++VXHvTLloq/NnIv
+	6wYUjP1pX36DwA4mRhUrnC83c3cTnfY3rfzjHJy7j6q68UIiQg3Tpo0BGNdgLdmXYJ4D1Lr7/ey78
+	x+G1LnVA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbFmW-0000000Bmsm-3viH;
-	Wed, 09 Dec 2026 11:24:20 +0000
-Received: from mail-ej1-x62a.google.com ([2a00:1450:4864:20::62a])
+	id 1xbFoc-0000000Bnul-1DYI;
+	Wed, 09 Dec 2026 11:26:30 +0000
+Received: from mail-ej1-x634.google.com ([2a00:1450:4864:20::634])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbFmO-0000000Bmn5-0hV0
+	id 1xbFoZ-0000000Bnrp-1JYZ
 	for ath10k@lists.infradead.org;
-	Wed, 09 Dec 2026 11:24:19 +0000
-Received: by mail-ej1-x62a.google.com with SMTP id a640c23a62f3a-c525b413cceso116624466b.1
-        for <ath10k@lists.infradead.org>; Wed, 09 Dec 2026 03:24:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796815448; cv=none;
+	Wed, 09 Dec 2026 11:26:28 +0000
+Received: by mail-ej1-x634.google.com with SMTP id a640c23a62f3a-c5336a723adso91338366b.2
+        for <ath10k@lists.infradead.org>; Wed, 09 Dec 2026 03:26:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796815584; cv=none;
         d=google.com; s=arc-20260327;
-        b=XY8+V+yu6RE66RHhJd8SIFdLPYVoDchh77zbLiJwQoJGEAGpVduhTK4/3kMWtFyHI8
-         MYOCpK8bMSJNa41sKZINcgfjNKMoMuhYAwAMHnXum6u972Kywi/Ld/+81YQTR6x8JXtW
-         DPekr7z7GxOB3t0PwgT4WtAF0MmgSGVJHAxwiOZvwbRX86/uAg/CG2+RSVAfrHms07MU
-         dd0jpNAx9PRzf/C9813lb9dbBusmFTUjksUWZ+PijLwnOSe9Nztv265bHBLF3BOa+nHW
-         YpkQu0nU8rZ49DScaMBp/uJZHRLV/n0QaKa1iwx7+mgonV08a5woja2mQ+I/4nYeepls
-         eOIw==
+        b=GiVThMAaEoQcNSREykidD+Qxlmux2cXM66jfLij/UcS9IirGLPGxPjWab9A+vqW2zB
+         dUAltlQ/wT2HbRJiiXHMyxTxSpeFwOytquZ0SPBzLEZXw6/YXfgyi3xEX+VolDE3Q2eV
+         uS9SR6LIGvr6Jw6hF3MGnrm3aYKwrT++XW7I6HkFW+0KcUPlEY9dOwDGd8jtzubiAN2k
+         BbqmufmGMpseyTof+9PeD2FkrSpi/s97k2w7bfGfgEnWnwl5yzpkfzfc0m4IEMD0ZDIe
+         5UUrHUSrwrJDdGNwx11xi7Ra56+FbNUvhpnYJHnIY6Tbd8EEVKEqpq1Qu7xXQ22CfYj5
+         gx2g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=cQ5y+Y58EMz8g9wxh21KuZ2YbEgwLhyz3lDu/ihXVoU=;
-        fh=i2UgnlErR5b+S/YBEAWLPLHPc1Q4Bk8b5Wong99TG1M=;
-        b=SmVMk4a8ZI7LNnXwPcWt28Qf+qmbz5S1Mot0yHU/8s4+K49xH7c8DQT6d6L5qeXcXU
-         Js5wP4Hgv7kboU49VVSXUcIZo4wRk1Gbs9E8EKgAsAGJpq9FS0g6zg2hgI3RaJTViw4e
-         P1XUyX8/GhIr7gQEp3oYEd/Syk6HyEAfPOLCF2pbJ6x8/FgnZh0/0Q0Od4msURUEkYGL
-         Lm5g43lcj5/XkzpsS7ntHq3ab67Ftm/ORWOrdgtErduU3BVvdZVmUqK+vMO2sF2lW9OJ
-         8ovWlqbSNO/Y4E7b81WEfZffL0wplRMHC8AzEub5h6xNOr5RsBMYKAjlGE9RZwKgyJ5/
-         KeaQ==;
+        bh=hFhuL/N4egKIAGAFkNTRkmPf+vIiDvy/voQbbF6n5wY=;
+        fh=RJliRN1qCMb3NyqHRZJMOcifYRJdDA4yU/bw1ZM39ns=;
+        b=QOjLK/+f+OYFPdtCmQWGUJk9Ml6YCAeDzquSL41ZwBIATEY5M0whIVnyizC/fXbkIp
+         8Snytwyp1Qh7fCeY0zjFoz8KMKXX7SoY6UAxuoUDGCq/4nRpG43sFKhMbFtfaG0DiJWK
+         c2xC6AE6TwDk+CGIK6f8mkcAvK1gd+M2585PzqaTnq9Ti4imavXRMzsTFSIDhnzh6xU4
+         fqTIaxfxFS/CvR31RSRhrcPdLH3EA9JP6ckzNvE1VcgiL97zWDqfU5YyHcariprDrQ42
+         2mSgOhedYPidLT/gEyvV3JrGDjRbJI5FjI5FurC+7wUpacBsOkTO88aoJJVLFKJLLDmF
+         ngxA==;
         darn=lists.infradead.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=nagashi.ma; s=ggle-ngsma; t=1796815448; x=1797420248; darn=lists.infradead.org;
+        d=nagashi.ma; s=ggle-ngsma; t=1796815584; x=1797420384; darn=lists.infradead.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cQ5y+Y58EMz8g9wxh21KuZ2YbEgwLhyz3lDu/ihXVoU=;
-        b=NF1GLLAAoGfqVAGdLJtR3tJ7glNpdFIQ1gjRZEKdTvZaiepzS5ktdyx2eE2+DY/GZl
-         7lpBCt4AvFcuwXx7uBmztfP58xbR33z0vmCoW/uk74EwekZ70+PMGd7S+JC8JBWAMs3Q
-         zr0WRJqJSguF4McwOR+I3VLcDeWZCQMqK7T1924LtR0HvkFv8zk7AHVCUkoUYleutIQl
-         rwOXjNqo8J4tGtX786tci9kmu2DitoRkJfv8Ry+8cdrU9GpiJP1UYq2iMz0LvWKjI2Bg
-         h03rJJhHobXv82GB1onJsxSzPG0a4qbhn3bLEcAUJmVqnVZAy7r55SIUD7DRfQiujBEe
-         0ebw==
+        bh=hFhuL/N4egKIAGAFkNTRkmPf+vIiDvy/voQbbF6n5wY=;
+        b=N4bM+yCMks3TzHqyBi8GCWbaELTvIIq2Uv8twDE03LGd/WjfgGwAmCYOoAVF26b1mi
+         LI5Fl7unN6atPpbpE75azZnXRa4+lm73nC4le1xO5p1XYrfdVwxI2+d9JqASR4wZqM5Y
+         7csm7uV3RGZV0SDPt9rUOPNSkdWrp4XQihc2ikuTVhQjL+ar+6GpQI4fhk1zSixYeGoH
+         gg2yZWUwCcCEXrwuzGGTuNE4+qBIbhGtGEBGqDgRg81odeQPqZNgVtNvC5lOsemY7Pd+
+         Cupxj6yi4Wi1G0XRmiChhFNIU2EOdDbHlqoZOZPzH3Vu+l3c0IKnw8BEs+EtJg9tSgvl
+         zIgw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796815448; x=1797420248;
+        d=1e100.net; s=20260707; t=1796815584; x=1797420384;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=cQ5y+Y58EMz8g9wxh21KuZ2YbEgwLhyz3lDu/ihXVoU=;
-        b=ZFJgOpDvOJzcmC7CiVSoeM3Jq/Ic1iy8N4KYXNobkDFYIhhgnp4ldIjbvKv47a3BPP
-         OP1OKSduxGsDNBcW48on4haMjog7dQdzkBM6IFJvMT2iZHhmj1jRmaeLi7/BOnCwUZ5A
-         B5vrY4lis0jqjTzrlTgFkstPg5zNeDpsxI74mAixMKGS31qhys5pq3TSG/MtgRcM892m
-         ASGCmIHJOKTmGmQb796UMu8926+rjFja+XsNcq1NBV1P+HUl5ncvEY+p7uCsA1QwKNb5
-         PugRTFr70aM5O/jsl4rmt36u/N6jTsf8TKgDaMETR4rPLnbexleT/Afd65bCWe7vYDVo
-         1Nsw==
-X-Forwarded-Encrypted: i=1; AL+hErGz2RBk2nN1tTQkua1ymehRznxqtcy5BlBZmCNJWO72N1gB1WV588EDuWzAKfnrFCqnz5wpIxA=@lists.infradead.org
-X-Gm-Message-State: AB4q+uFSrGwrHHPULPkLLA+wtAjzTQ9++kS7rseHIBd2ah3YgSwS0ZEs
-	7YhduAXFCCvKo8QDTCeiKNMn3GCc0zI21byZUZ8kUAhxflh5b00GGFj51SGJ2GGw4zHrWSvXOFg
-	NSjUeJ3o+GqfSIwlrdaTc0MA+sNwboDnL8+cx0BzA
-X-Gm-Gg: AZFdTZfmmSkUL3ORESd/NQJVXDmQQbLdvXUhj9uAqrjb8jktxPmJqozy3bYKWWnwLrF
-	1BBCmaYDaW7eET4rgzcMBAFF3Rf+AbsvB05l42M/oGmgxQu6P3GX8u1sgiT8tpowsKGHQIpfnco
-	67NTtYozZrdoZeW5W63vBr17q0mkovhNQKrAAN98TQSzkvcborhzP+o/0JsbfXnmuSToTkd8tpU
-	K9Yj7OZuFvKvA38+oM4fMRmm9DRsbGMdcUNQfOehBKeG6vvOk5TMzeTbW89oACRs5SFx96PP3eh
-	LffGVic+xql98cxiZJjzkqUBeM8jMzVTjx49IQpg5flC4daInaTlk2r93J78iHcsvaTll3eHfLK
-	y+6DuO+TnaOfAYL0tl8aR2oqRcgOim+9BN4Cvgq1E43jLqspb2QGMytQAQhQQdFqkWSWepGNHsO
-	VyhyC9Pj6uE/fx2LHPrRO9SRjQwm7Cp4nptyUMD24JascCzvkK6UlqEw==
-X-Received: by 2002:a17:906:9949:b0:c55:53cc:a873 with SMTP id
- a640c23a62f3a-c55965f799emr138285366b.38.1796815447707; Wed, 09 Dec 2026
- 03:24:07 -0800 (PST)
+        bh=hFhuL/N4egKIAGAFkNTRkmPf+vIiDvy/voQbbF6n5wY=;
+        b=THaqHiJgHPT1MK37E0ItB+bs/GXP9TUFFfr3YagBnHxMAcUVSZXXO/LpsmsmoKnda1
+         V3Fpmwp5F4MMvEzPWW3FbDOh+C1lXLeuKJhcTu7BGFd2a6Q3w50qFEvRrQQZv5O/1NOM
+         lqiDXJfcDaJ9WuUXNXXZIgjM/DO4ppgiQKbrIz7hmUvwQMP2VN8p0qWz8fh0bKRw/8Ao
+         F76ZYnQksDrGhUBs39oAiBpkKQb55Bu1PF890ryANt9lBYIXg/Fo+5HQAiGsKiSkAfJI
+         UdN1SNkM+6pjU0awRCi0FpEb5l0JcBTWLqAY/qtZPazeP4Jh6rRAtRimXyvZwtZydna8
+         qNng==
+X-Forwarded-Encrypted: i=1; AL+hErH5r8BUjFLZkS4s3DeRGOVe+RFSrnxTsWhbyuDnmygt7v5TPPOVO+hHWzx9fHDZ1y19HFzxRvU=@lists.infradead.org
+X-Gm-Message-State: AB4q+uG4bPTfUop/+hxF0lfWXZeqfsQFkvLL2kecPp8b+udl3cg2bQBm
+	atRGENKrvPjXwaGzvMV2NfxrUG7BpDumYHt8jI1j1u4NfKFcBN/KoL0nnzn3BMVKFLf5+CPZTzx
+	N5QJw30kjWm+Azf5tJfnTVE7jo8EG4Qh8Bbgr9Z4y
+X-Gm-Gg: AZFdTZcTpB0EzAb8+5TXSV43DCBaGjpMYrrNiUj6Vbu5geIKEVCFN4Tb3JA2FYMipSN
+	fh15ojeSDSNqy/e6UICTy/H49u+fL/fSV0Uo6g3wjzPFfBjC1ZWEsjCWLYilwBeBfd4uDsJhx9s
+	OusMNG8drR8kppOgsECmAj+mRzEpEBNNIJKcxqq6A5mvPEhCJSbBJEDjW5zyA3tNTGMG7suTPrz
+	I69+pSkoQ2m9FnhW5s2ybuQEljoGtYGAZMgf54c3lTpgOjqU7zL2uyG1CY9vnkwg6YjesOr7YqN
+	fcT1YtfLp/eZL4qIghY3fpgujk/RZdlXXnb0ofnlDrLfsoe8qbyaXPFTqGybL5t5sZIpG7uc+Xy
+	bfjMLhCu043HSqKmwV0Sm3hjgNXzxqacbCqy/fyXngZDqYDHfiEVNE/cGxI5UyeHsAaaUFFHLFp
+	9p635e3B1LyDbnn5gnjZ/v55iPw/fufplLs0dJPzmgdVJCA0a41Mbg8w==
+X-Received: by 2002:a17:906:1710:b0:c54:cfb7:892d with SMTP id
+ a640c23a62f3a-c55965c3f85mr161029866b.32.1796815583698; Wed, 09 Dec 2026
+ 03:26:23 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261016-ath10k-series-v1-send-v1-0-c847697b3558@nagashi.ma>
@@ -99,22 +99,22 @@ References: <20261016-ath10k-series-v1-send-v1-0-c847697b3558@nagashi.ma>
  <c45bdcae-63da-4552-9e35-59ec6a71621a@gmail.com> <CAFEp6-36Fc15uDWSR=v+xCMhERbkhggZOBoEFTF7pAcRLz_vFw@mail.gmail.com>
  <CACB3TC+NVYPbNKeOu9aAnRaCUTTon4PAO+kp_QbLqL6qd37aeA@mail.gmail.com>
  <CAFEp6-0AJ3uGn0pR7y7+PLhjf6AMYb2aBvPpq9J3QFRk9XJv1Q@mail.gmail.com>
- <CACB3TCKw=BCtRpJQ6N=moO+qpVu-Zd+J8LfV6S8pX1JiKS5+7w@mail.gmail.com> <07b8af3b-53f5-4ad1-a9c8-f87ae90ac188@ixit.cz>
-In-Reply-To: <07b8af3b-53f5-4ad1-a9c8-f87ae90ac188@ixit.cz>
+ <CACB3TCKw=BCtRpJQ6N=moO+qpVu-Zd+J8LfV6S8pX1JiKS5+7w@mail.gmail.com> <20261113205533.3021-1-_@tawheed.cc>
+In-Reply-To: <20261113205533.3021-1-_@tawheed.cc>
 From: "Nagashima, Shunsuke" <shunsuke@nagashi.ma>
-Date: Wed, 9 Dec 2026 20:23:39 +0900
-X-Gm-Features: Aa3M54qBhFDtUF56hTUDCkbIL5-IBZpZ7-L9JJVNj4cZTIyaUQkhIqkGDM-PuG0
-Message-ID: <CACB3TCJJUMYsy=npEtv6ZHb43YpwRtSWVUVesDHN91ZK3GJXtQ@mail.gmail.com>
+Date: Wed, 9 Dec 2026 20:25:57 +0900
+X-Gm-Features: Aa3M54qZ2M9z2-ipzq6hc3yz8rgEuyxaAWA1GMnTfuv5CqjSDDyiSS3N7DsGK4U
+Message-ID: <CACB3TCLn+S9G77Vj03KzVw48rrFh77R5fTACaaZGhav+Y-zmDg@mail.gmail.com>
 Subject: Re: [PATCH ath-next 1/3] wifi: ath10k: set the PMF peer flag on WCN3990
-To: David Heidelberg <david@ixit.cz>
+To: Tawheed Makhdoomi <_@tawheed.cc>
 Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, "Conn O'Griofa" <connogriofa@gmail.com>, 
-	Jeff Johnson <jjohnson@kernel.org>, linux-wireless@vger.kernel.org, 
-	ath10k@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Fabricio Akio <fabricioakio@gmail.com>
+	Jeff Johnson <jjohnson@kernel.org>, David Heidelberg <david@ixit.cz>, 
+	Fabricio Akio <fabricioakio@gmail.com>, linux-wireless@vger.kernel.org, 
+	ath10k@lists.infradead.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_032412_274249_88DC1AB0 
-X-CRM114-Status: GOOD (  10.89  )
+X-CRM114-CacheID: sfid-20261209_032627_403885_C7BDEB0B 
+X-CRM114-Status: GOOD (  10.99  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath10k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -133,55 +133,44 @@ X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi David,
+Hi Tawheed,
 
-On Tue, Dec 8, 2026 at 6:13 PM David Heidelberg wrote:
-> Your patchset is applied on sdm845-next [1], in meantime I tested
-> Pixel 3, SHIFT 6MQ, OnePlus 6 / 6T. I guess we can assume it's safe
-> to enable across the sdm845 grade HW.
->
-> [1] https://codeberg.org/sdm845/linux
+On Fri, Nov 13, 2026 at 3:55 PM Tawheed Makhdoomi wrote:
+> So on WLAN.HL.3.2.0.c8 the shared hw1.0 file works with mfp-support
+> added. I have two of these machines and can test a proposed update of
+> that file, and give a Tested-by for it, if that helps it along.
 
-Thank you for testing on all four phones.
+Thank you for the detailed data, and sorry for the late reply. Yes,
+please.
 
-As in [2], I withdrew this patch (1/3): as Loic suggested, the PMF fix
-goes into firmware-5.bin as the mfp-support bit instead, and the
-qcm2290 file is on the ath10k list [3]. v2 of 2/3 and 3/3 will not
-include 1/3, so once sdm845-next moves to v2, PMF needs the bit.
+Loic's condition for changing the shared file is a test with
+WLAN.HL.2.0-01387, the wlanmdsp linux-firmware ships with it [1].
+Your WLAN.HL.3.2.0.c8 result supports the change, but does not meet
+that condition by itself.
 
-For the shared hw1.0 firmware-5.bin, Loic asked for a test with
-WLAN.HL.2.0-01387, the wlanmdsp linux-firmware ships with it [4].
-So, a few questions:
+Could you run the remaining steps of the test procedure [2] with the
+shared file plus the bit: iperf3 up and down (-R) on the WPA3-SAE AP
+with PMF, and on WPA2 (or your non-PMF node); about 10 reconnects to
+the WPA3 AP, with the time each one takes; and a check of dmesg for
+"firmware crashed". Please use this exact file, so that your
+Tested-by covers the one I would send:
 
-- Which WLAN.HL firmware does each phone run? dmesg shows it in the
-  "qmi fw_version ... fw_build_id QC_IMAGE_VERSION_STRING=WLAN.HL..."
-  line.
-- sdm845-next carries 1/3, so I guess PMF was on through the driver
-  flag. Or did the phones also load a firmware-5.bin with the bit
-  ("mfp" in the dmesg features line)?
-- WHENCE links the SHIFT axolotl wlanmdsp to 01387. If your SHIFT 6MQ
-  runs it, could you test the shared file with the bit, on a kernel
-  without 1/3? Steps 1, 3 and 4 of my test procedure [5] apply, with
-  ath10k/WCN3990/hw1.0/firmware-5.bin in place of the qcm2290 file.
-  The file is your 4 November change with the stock timestamp kept:
+  cp firmware-5.bin firmware-5.mfp.bin
+  ath10k-fwencoder --modify --timestamp=1539237028 \
+      --features=wowlan,mgmt-tx-by-ref,non-bmi,mfp-support \
+      firmware-5.mfp.bin
 
-    ath10k-fwencoder --modify --timestamp=1539237028 \
-        --features=wowlan,mgmt-tx-by-ref,non-bmi,mfp-support \
-        firmware-5.bin
+It changes the same byte as your edit (40 00 0c -> 40 10 0c) and
+keeps the stock timestamp. md5sum: 7218bcced78fedb354472ea6c6510539.
+If your edited file already has this md5sum, it is the same file, and
+your earlier numbers count for it too; then only the remaining steps
+are needed.
 
-  md5sum 7218bcced78fedb354472ea6c6510539. With the stock file, dmesg
-  shows (crc32 b3d4b790):
+I'll send the update to the ath10k list with your Tested-by once there
+is also an 01387 result, or once Jeff and Loic say that is enough.
 
-    features wowlan,mgmt-tx-by-reference,non-bmi
-
-  and with this file (crc32 eda01cc5):
-
-    features wowlan,mfp,mgmt-tx-by-reference,non-bmi
-
-[2] https://lists.infradead.org/pipermail/ath10k/2026-November/017439.html
-[3] https://lists.infradead.org/pipermail/ath10k/2026-November/017492.html
-[4] https://lists.infradead.org/pipermail/ath10k/2026-November/017445.html
-[5] https://lists.infradead.org/pipermail/ath10k/2026-November/017446.html
+[1] https://lists.infradead.org/pipermail/ath10k/2026-November/017445.html
+[2] https://lists.infradead.org/pipermail/ath10k/2026-November/017446.html
 
 I worked this out with Claude (AI), and AI helped me write the English.
 
