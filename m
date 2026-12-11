@@ -2,83 +2,175 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2683A606A685
-	for <ath10k@archiver.kernel.org>; Fri, 11 Dec 2026 12:49:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7617560A2624
+	for <ath10k@archiver.kernel.org>; Fri, 11 Dec 2026 15:37:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xhURYJaO;
-	dkim=pass (2048-bit key) header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=TbkBaaiR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3F27IYhz;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=n7I/er+l;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=C7hM2j50
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=K2iW22JU8ZlT27r2KGke5TBOm2iMOxz6rspqdldI4D0=; b=xhURYJaOG8vDKu
-	cxEO1fyrvgOWa/KhvOHSUas30riyd7Ui/PxYFEV5jF4QKqtn15JJjWbdqtZPQJ4Qkypc/eAkuXoD1
-	CBvXMC4jaIfurpIuwUs3o+iBkAzjFx4yvrlDUm6geAdXcKJh4BLX9e8xBM+z+a8SDjN7kP8cshyWV
-	R+VW1qiCcz13XVeBCFcxH07tx72zVijK/pJh5qZnm+cP1nQ+Pgs4nnTf27mW5ASufRta7wrqPAYvS
-	fsYHfM53QhCmcjw9wjYCfPC/LttYtpOr94hSZtQX4pdUIVYvMNj+OxXkJljHN9mrvp5hZbshp95/6
-	ITbvcOHqXDLOXUwW30jQ==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=QQXGnH5gLUjBp2ICSQShFdQ070sUHoE2KtTz753TFIE=; b=3F27IYhzxLnFXtZ8yE05nEQ7s7
+	URqqdxbigrOYZoYEjmhIhZOwEEH8wfK8RX1qpGWRtx+5yVI1o4hS/cqra2vE35MNM4LtQa8Hdalp6
+	OR+sAXPjetvihz597RZ/jgvl2I4rZ1r5k2I2p8LC7izZYsSHaRqfGV8cEFW+4qngQXtbH0JX9qAgY
+	BtiCUBFwSpw57aMpciHeTpc6qnLf9dG8tMS3cMh0RcW4Oxswpa/xCNgNCrkqMfTjxwiNcZvpl1cNN
+	Avu7bguPfq55/Gbx/RLN6sTO8X+afwtZhqKhj58NY1hoa871CbmUTD1HQqDDO5elR4qa9+mdBRQjf
+	iGrSb3Fg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc04B-00000000jNX-3TW6;
-	Fri, 11 Dec 2026 12:49:39 +0000
-Received: from mail.simonwunderlich.de ([23.88.38.48])
+	id 1xc2gs-00000001BYn-2ESR;
+	Fri, 11 Dec 2026 15:37:46 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc044-00000000jDm-0eQw;
-	Fri, 11 Dec 2026 12:49:35 +0000
-Received: by mail.simonwunderlich.de (Postfix) id 34158FA0E4;
-	Fri, 11 Dec 2026 13:49:26 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=simonwunderlich.de;
-	s=09092022; t=1796993366;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=K2iW22JU8ZlT27r2KGke5TBOm2iMOxz6rspqdldI4D0=;
-	b=TbkBaaiRqqEa8XY7qdLiYP2f+il/FoqiskGDj9xWsLstheBo62nqkN5KsLPMgQrfylmzaF
-	Oqkf0cYa8Zob2SyNne80dgoAvtwU47eR+AbXhIZDOFu0rUOY1GES1xO/AZHRQIirR75ZDh
-	8aw70ah2YkQG8ZqIm4qe7zzZSgepVwCiWsbObL1Cj0X8AG8K3flNFdPKUqkWCrIYji9Cpu
-	VXc6btZNHskwOrQ2wMh49t9sVeOxWMRsTER91sdzDIxw3R9fg3SHTguyET0WYTA5ggJldF
-	Y38GkDGmTLFmlwsznTOGSc1JTRNEx2H1JpGz7645vfHjnoU8wq9n+zcmenlwIw==
-From: Benjamin Koerner <bk@simonwunderlich.de>
-Date: Fri, 11 Dec 2026 13:49:05 +0100
-Subject: [PATCH RFC mt76-next v2 2/2] wifi: mt76: mt7996: implement
- spectrum scan / IQ capture support
+	id 1xc2gp-00000001BX1-3HjN
+	for ath10k@lists.infradead.org;
+	Fri, 11 Dec 2026 15:37:45 +0000
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBEwL3d1724602
+	for <ath10k@lists.infradead.org>; Fri, 11 Dec 2026 15:37:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=QQXGnH5gLUjBp2ICSQShFd
+	Q070sUHoE2KtTz753TFIE=; b=n7I/er+ls5kkGccePTsFn79/sw6PN3eFfBMxko
+	UPk+B7XfyccUIYH1CRHRbapXENRujlfUcobgH8Q2jxaMo3+JevTXi9esxFbDUTqO
+	9MSzvCYMLDs9NdaWvVVPt3GR6mpmVqIujO+BoQ4QFruHvzX8n7sarq/bTlXc7TRt
+	J15HU2u1Nn6rpwifaeiYrRVE9UcVzqMqzhBsYEX2xAKsOCwLHKRsqxnSM8t8FIL2
+	MNxAW4q0vLhsXkTkicwOduCib2G7fpxIqi9QDXBHBPBTREkEGBd66RgAWF9xgCoB
+	qeN/HhFx0g+48C7yr8YBU1yLQ0MACo645tr6Ab5jEcSdfXIw==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6bpb29q-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <ath10k@lists.infradead.org>; Fri, 11 Dec 2026 15:37:42 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55d2c5f10ddso21168371cf.0
+        for <ath10k@lists.infradead.org>; Fri, 11 Dec 2026 07:37:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797003462; x=1797608262; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=QQXGnH5gLUjBp2ICSQShFdQ070sUHoE2KtTz753TFIE=;
+        b=C7hM2j50GnpZjZpW75c7G5xWpGCZuKlGVEIETVSdcXmNrx4khC9nSzvyiQ/VDZgbqd
+         wLCpP6o6FCX7SAxsli1xMhZ3rEuECl+PgPlXDJ9N1vPJcvvGs1wgd8ArOgTQ7TUBDSdI
+         Cuniv4QS14NvTUmLVYIeDvMe7gBr4zYZyEcGx67QMZE/p30elvJDsolohNBnGHHkD6C0
+         1MiQAvQiMufekseFyVMDWO/+P1aKwW/RyLwu5lAfDVJuHLLOR0QbOuUTSWL+qTNPhRQi
+         nnzc4AHFcLaCeZAx2vdKkwQI9S7PpIaG2AbVYUheAj28qLE6PVjgwXMlja/QcPLwKUsS
+         Odzg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797003462; x=1797608262;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=QQXGnH5gLUjBp2ICSQShFdQ070sUHoE2KtTz753TFIE=;
+        b=LJQ6mxtaTmNnZwO9/CFKdk7DhibPoCOICfBfk09AW47ij9CTw+WWxakJYW5iC+Z4zw
+         hhxLVZEf56MNWdUwlZmkH76NtSL0OhF4xQKf73/Av5GK6XzL9j8IS62GmD0TbyCSZB7n
+         VnMdROeltma5dvB+AkRa6ubmmReXEsUSiAKvXVs5AIYuXLn2JDeOMt+NkDT4QX+AEEZ/
+         XdGiw7CTX78U5E8bXFWO1li0v5d+cKE6KytvRJchra/aUWbVKworhcmi7+V8RMnFM8i8
+         lrtdX+OB9+PiYche2TQdDo9du7vPNHs5PXii5unhTZiNKXVKfRsjqtKBAwDBV9waonxe
+         T+Vg==
+X-Forwarded-Encrypted: i=1; AL+hErHZREiS6fvMJm+o3g8ex8CzFfYLewEW22u1dBKNLXwYfhbTbxaZfN5vBCPAN68jpMXNCrpiHsc=@lists.infradead.org
+X-Gm-Message-State: APuU4Z9f7YqVrLQ+4nG1cxMmdmPiZY97Zcq4kMBZxQqZYV0Ew6uMaLTI
+	dq14Lk4qbCtxZwNSR/Uo8fGY/KMGgTAIMRoYOVgLOJP+vh9GPSmA55xtJZNWGgxm5SBm0k5HUEM
+	wFRXLyZxg6kzEuN1T8e4D8zjvvkZMgas/1xBPL+OkiwnUfb54I/0ryWzobfWl17wk
+X-Gm-Gg: AZFdTZf+Sh3lxXc0Rfqgmr1svr7flBVyAOwuqhXiHX5C209CR5gC5gF/+jCk6Q+6R1h
+	XS9C+yOrCy6rVmZ9KPwPU+YgiJnjdZ7TGDqs2Zs4KBtQXreMGGM+n85h4PhXs5tBQqrO9YnW+JX
+	ZinPmf+el6eRnCgrpXnyOcJB5xFXnJxKUTGLf1607IfwPp+d5A84vlA6U+towNYQ2t/oTi4ONo3
+	wB+upHdTs4Usp9+aE3jiWFhVR3AxZFFpXEKZd/ORrl335VuSumFyYc06C8riv081uUDcMWosibt
+	6pSDpvcB31CUdUSlJ/dj+2mmABtK5+DhUL7nO4XhRRmV+1gaesfzUdypQ+hJg9LJ7U6BGc0lnMK
+	jp6tEUGi+SbqJVL0H0iS8cgbmQd+6liGmpfbqcOSt2XBbnMLqHmPvtQg9Qf3s1zxWl+ByWm/cB5
+	aRUb/vuTvziFjAQlNy3KvKIbj5N22DOgEdbZmpycepdImBavcswLiCdEVqF2uM01ZEE7TdDDOJX
+	WcBbEoiYOf6+yamVifMbvpFJEFpD1bcKVzQbTE=
+X-Received: by 2002:ac8:5a47:0:b0:535:2314:6280 with SMTP id d75a77b69052e-55e990e16dcmr50599981cf.17.1797003461609;
+        Fri, 11 Dec 2026 07:37:41 -0800 (PST)
+X-Received: by 2002:ac8:5a47:0:b0:535:2314:6280 with SMTP id d75a77b69052e-55e990e16dcmr50599511cf.17.1797003460918;
+        Fri, 11 Dec 2026 07:37:40 -0800 (PST)
+Received: from QCOM-eG0v1AUPpu.na.qualcomm.com ([2a01:e0a:830:450:34e1:94a5:f7e3:6faa])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d06564c1sm95410366b.3.2026.12.11.07.37.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 07:37:40 -0800 (PST)
+From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Subject: [PATCH v17 0/2] Support for block device NVMEM providers
+Date: Fri, 11 Dec 2026 16:37:36 +0100
+Message-Id: <20261211-block-as-nvmem-v17-0-ffddcc5eeb74@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-spectrum-scan-v2-2-7026ec84466e@simonwunderlich.de>
-References: <20261211-spectrum-scan-v2-0-7026ec84466e@simonwunderlich.de>
-In-Reply-To: <20261211-spectrum-scan-v2-0-7026ec84466e@simonwunderlich.de>
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>, 
- Sean Wang <sean.wang@mediatek.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Jeff Johnson <jjohnson@kernel.org>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>, 
- Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- ath10k@lists.infradead.org, ath11k@lists.infradead.org, 
- sw@simonwunderlich.de, se@simonwunderlich.de, 
- Harshal Gohel <hg@simonwunderlich.de>, 
- Benjamin Koerner <bk@simonwunderlich.de>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796993345; l=44400;
- i=bk@simonwunderlich.de; s=20261103; h=from:subject:message-id;
- bh=MVAG5NQ6LU0/yEBAbpQj9g+Ot3vJtMeuhmlIIaiVEiQ=;
- b=1BjTFo1HfkDrKS595QHXq53qgqje8PauPdEG2XA1OIlTVB7hhj5vlkIztvZh7svBOUWFrn35r
- wABWEmvtC6EDVV1F3L2Yh6WUY8Wh/WjruhrnV/hZZm0AI6ipVzvE9d/
-X-Developer-Key: i=bk@simonwunderlich.de; a=ed25519;
- pk=Dd/DPZ82OeVumY2cEyhZKmp8gPSUlDQq4ZNsviCZcss=
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAMAYHGsC/33UzW6cMBDA8VeJOJdoZvydU94j6sHGMw1qdmmXB
+ DWK9t1j7wUkr3tBAokfePyHr2Hly8zr8PTwNVx4m9d5OZcTdD8ehuk1nn/xOOdyYSAgC5r8mN6
+ W6fcY1/G8nfg06qTAs085hjiUm/5cWOZ/N/HlZzl/ndf35fJ5e8CG9WqX2nCE0cZMip3BAPF5W
+ dfHvx/xbVpOp8dyGKq40a4YcI1CRUmCjnM2qDR3FLUrFtp3UUXxZD2KgRiV6Sj6qIRG0UXRxiG
+ xTUST7SjmoCA1iilKMAxl1CISoKPYg0Ltu9iiCFCZSZ6ytrmjuF1xgI3iiqKEPYFhgeg7ij8qq
+ lF8XZGPrCjJpENvp8NBUdAooa7IUVDGo8tJOgrCzniwbXZQi2ETfKJoyvB6zp4vAprWqf2KL+F
+ OTot3vQnjHjAitNuNtWDRkWLJD/7jqIND7ZCxNhysCJeIg1LUc/aIke5sOdaKVQQnWoS0nXqOO
+ Trth4m1Y5U4JgIBCb1vCu3RaUPGWnL535isxRnGew1er9dv/j7zCtwEAAA=
+X-Change-ID: 20260428-block-as-nvmem-4b308e8bda9a
+To: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+        Johannes Berg <johannes@sipsolutions.net>,
+        Jeff Johnson <jjohnson@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Marcel Holtmann <marcel@holtmann.org>,
+        Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+        Balakrishna Godavarthi <quic_bgodavar@quicinc.com>,
+        Rocky Liao <quic_rjliao@quicinc.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+        Simon Horman <horms@kernel.org>,
+        Srinivas Kandagatla <srini@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
+        Heiner Kallweit <hkallweit1@gmail.com>,
+        Russell King <linux@armlinux.org.uk>,
+        Saravana Kannan <saravanak@kernel.org>,
+        Christian Marangi <ansuelsmth@gmail.com>,
+        Eric Dumazet <edumazet@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Eric Dumazet <edumazet@kernel.org>
+Cc: linux-mmc@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-block@vger.kernel.org, linux-wireless@vger.kernel.org,
+        ath10k@lists.infradead.org, linux-bluetooth@vger.kernel.org,
+        netdev@vger.kernel.org, daniel@makrotopia.org,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Christoph Hellwig <hch@lst.de>
+X-Mailer: b4 0.14.2
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA2MiBTYWx0ZWRfX3uR++fyewhnu
+ G0lJs2L/8OVT/6MjmH0Hfo/Cpf+ezUd6d5tZlaGIgtgwQVBAY4+TKRRolHmXLkzAcywn/UmC5Sr
+ qLxXrnh9Z26WB1+bCcE8MDsHp+F0knc=
+X-Proofpoint-GUID: qCczf9FJddQmg-3sQdib-CKL7I0QRDZZ
+X-Proofpoint-ORIG-GUID: qCczf9FJddQmg-3sQdib-CKL7I0QRDZZ
+X-Authority-Analysis: v=2.4 cv=f7Tdl+yM c=1 sm=1 tr=0 ts=6b1c18c6 cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=VwQbUJbxAAAA:8
+ a=VT4XjZGOAAAA:8 a=EUspDBNiAAAA:8 a=VRkJMNUitmP5O9H-TA4A:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=kacYvNCVWA4VmyqE58fU:22 a=6CpsfURP9XNmmWg3j1mJ:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA2MiBTYWx0ZWRfX60O91lVhThaq
+ XiNW5noUPl51evbssVQdkZiOiRvxSxFzJ8dkL0DN3xu7NfLZ1DywJ/LulLCiMISEXbuVrzgn8Jp
+ 4jDFIUtPIDgRB3cBTPcWuTEKd0I+DQRlgikP6X8xNrPk2DLavJpWRPtoCUXC/1sJSJIgdQBH3mj
+ I39n1Xda3OdBlbBcIX8v1mQDsKG7s4Q/Njgkj/1m+MsG0tIzL2KMSvOithzD13O/RBNteu7vExn
+ 0DWdkSPjkz35DNkoAKLO+iqcw/fIsCKKfMXqi6B0Hi/jb8hLKtSqqD3GfjCiq9+qDggZtmmtfjU
+ 35jZvub4+7MR5U+QEM4OVqhzbpo6nHsUR3t28pi2pWlnRtoKgfazvuRfcXuQa7M+gtDhqWsgVkw
+ rrPsjwBwspPTvpsnO8Z73jnesBa1yUY1AbhHekGQrgkloWN4Y35WqAlky38T6KA/hViYgUm1ayN
+ BS7fUF/HE+paD0F5+0w==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-11_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 spamscore=0 suspectscore=0 bulkscore=0 impostorscore=0
+ malwarescore=0 phishscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110062
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_044932_714992_46AF6E75 
-X-CRM114-Status: GOOD (  25.96  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261211_073743_937508_811DC8D6 
+X-CRM114-Status: GOOD (  26.88  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: ath10k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,1530 +189,212 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The firmware for mt7996 wifi chips can capture baseband IQ samples using
-the SPECTRUM UNI command (0x30). The mt7996 driver doesn't make use of
-it yet.
+On embedded devices, it is common for factory provisioning to store
+device-specific information, such as Ethernet or WiFi MAC addresses,
+in a dedicated area of an eMMC partition. This avoids the need for
+and additional EEPROM/OTP and leverages the persistence of eMMC.
 
-Similar information is exported by ath wlan driver family through their
-spectral scan feature. Unlike mt7996, the ath firmware doesn't provide
-IQ samples but already the result of an FFT.
+One example is the Arduino UNO-Q, where the WiFi MAC address and the
+Bluetooth Device address are stored in the eMMC Boot1 partition.
 
-Expose the SPECTRUM command through the mt76 debugfs allowing a user to
-request IQ samples from the chip. Either a specific number of captures
-can be requested or continuously running background capture.
+Until now, accessing this information required a custom bootloader
+to read the data and inject it into the Device Tree before handing
+control over to the kernel. This approach is fragile and leads to
+device-specific workarounds.
 
-The following debugfs files can be used:
+Rather than adding a new NVMEM provider specifically to the eMMC
+subsystem, the new support operates at the block layer, allowing any
+block device to behave like other non-volatile memories such as EEPROM
+or OTP.
 
-- spectrum_samples:     requested number of IQ samples in each capture
-                        (def `256`, max `2048`)
-- spectrum_available_gains:     space-separated list of gain dB values
-- spectrum_gain:        selected gain dB value (def: max value)
-- spectrum_band:        `2` (def), `5`, `6` GHz
-- spectrum_bandwidth:   `20` (def), `40`, `80`, `160`, `320` MHz, `auto`
-- spectrum_repeat:      number of captures (def `1`) each manual trigger
-- spectrum_trigger:     `disable` (def), `manual`, `background`
-- spectrum_data0:       relay channel with captured data
+This series builds on earlier work by Daniel Golle that enables block
+devices to act as NVMEM providers:
+https://lore.kernel.org/all/6061aa4201030b9bb2f8d03ef32a564fdb786ed1.1709667858.git.daniel@makrotopia.org/
 
-The spectrum_data0 channel gets created at the first write of `manual`
-or `background` to spectrum_trigger. Writing `manual` while having set
-spectrum_repeat to 0 allows for creating the relay channel without
-publishing any data yet. While reading from the relay channel only
-`disable` may be written to spectrum_trigger to stop captures and flush
-the channel because `manual` or `background` resets the relay channel
-(discarding any unread data).
+Note that this is currently limited to MMC-backed block devices, as
+only the MMC core associates a firmware node with the block device
+(add_disk_fwnode). This can be easily extended in the future to
+support additional block drivers.
 
-If the relay channel is not read from fast enough, fewer captures than
-requested may arrive with sequence number gaps.
-
-For a user, a typical scan involves:
-
-    cd /sys/kernel/debug/ieee80211/phy0/mt76
-    echo 2 > spectrum_band          # 2.4 GHz band
-    echo 20 > spectrum_bandwidth    # 20 MHz bandwidth
-    echo 256 > spectrum_samples     # decrease if whole scan does not
-                                    # fit in channel buffer or read
-                                    # continuously from channel
-    echo background > spectrum_trigger
-    iw dev phy0.0-ap0 scan passive
-    echo disable > spectrum_trigger
-    cat spectrum_data0 > /tmp/spectrum_data
-
-The captured data are raw I/Q values. To get actual spectrum data, an
-FFT can be performed in userspace.
-
-The ABI format in drivers/net/wireless/mediatek/mt76/mt7996/spectrum.h
-is compatible with ath family wlan drivers' TLV-based sample format.
-
-Tested-on: MT7996 rev 79900000 PCI hw/sw version 0x8a108a10 20250904203308a
-
-Co-developed-by: Harshal Gohel <hg@simonwunderlich.de>
-Signed-off-by: Harshal Gohel <hg@simonwunderlich.de>
-Signed-off-by: Benjamin Koerner <bk@simonwunderlich.de>
+Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 ---
- .../net/wireless/mediatek/mt76/mt76_connac_mcu.h   |   2 +
- drivers/net/wireless/mediatek/mt76/mt7996/Makefile |   2 +-
- drivers/net/wireless/mediatek/mt76/mt7996/init.c   |   4 +
- drivers/net/wireless/mediatek/mt76/mt7996/mcu.c    | 351 +++++++++++
- drivers/net/wireless/mediatek/mt76/mt7996/mcu.h    |  95 +++
- drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h | 119 ++++
- .../net/wireless/mediatek/mt76/mt7996/spectrum.c   | 666 +++++++++++++++++++++
- .../net/wireless/mediatek/mt76/mt7996/spectrum.h   |  76 +++
- include/net/spectrum.h                             |   1 +
- 9 files changed, 1315 insertions(+), 1 deletion(-)
+Changes in v17:
+- block/partitions: refuse to resize a partition that provides NVMEM,
+  the size of the NVMEM device is fixed when it is registered (sashiko)
+- Rebase on next
+- Link to v16: https://lore.kernel.org/r/20261209-block-as-nvmem-v16-0-da95d4f75e18@oss.qualcomm.com
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h b/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
-index df48d84c0923..fdddc98a1568 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
-@@ -1105,6 +1105,7 @@ enum {
- 	MCU_UNI_EVENT_MBMC = 0x28,
- 	MCU_UNI_EVENT_BSS_IS_ABSENCE = 0x29,
- 	MCU_UNI_EVENT_TX_DONE = 0x2d,
-+	MCU_UNI_EVENT_SPECTRUM = 0x30,
- 	MCU_UNI_EVENT_THERMAL = 0x35,
- 	MCU_UNI_EVENT_RSSI_MONITOR = 0x41,
- 	MCU_UNI_EVENT_NIC_CAPAB = 0x43,
-@@ -1346,6 +1347,7 @@ enum {
- 	MCU_UNI_CMD_SET_POWER_LIMIT = 0x2c,
- 	MCU_UNI_CMD_EFUSE_CTRL = 0x2d,
- 	MCU_UNI_CMD_RA = 0x2f,
-+	MCU_UNI_CMD_SPECTRUM = 0x30,
- 	MCU_UNI_CMD_MURU = 0x31,
- 	MCU_UNI_CMD_TESTMODE_RX_STAT = 0x32,
- 	MCU_UNI_CMD_BF = 0x33,
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/Makefile b/drivers/net/wireless/mediatek/mt76/mt7996/Makefile
-index 69d2d4bb9e69..358a17e5c4ab 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/Makefile
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/Makefile
-@@ -3,7 +3,7 @@
- obj-$(CONFIG_MT7996E) += mt7996e.o
- 
- mt7996e-y := pci.o init.o dma.o eeprom.o main.o mcu.o mac.o \
--	     debugfs.o mmio.o
-+	     debugfs.o mmio.o spectrum.o
- 
- mt7996e-$(CONFIG_MT7996_NPU) += npu.o
- mt7996e-$(CONFIG_DEV_COREDUMP) += coredump.o
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/init.c b/drivers/net/wireless/mediatek/mt76/mt7996/init.c
-index 8962d4dab678..79f32bbdfb8d 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/init.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/init.c
-@@ -1302,6 +1302,7 @@ static int mt7996_init_hardware(struct mt7996_dev *dev)
- 	for (i = 0; i < ARRAY_SIZE(dev->wed_rro.page_map); i++)
- 		INIT_LIST_HEAD(&dev->wed_rro.page_map[i]);
- 	spin_lock_init(&dev->wed_rro.lock);
-+	spin_lock_init(&dev->spectrum.lock);
- 
- 	ret = mt7996_variant_type_init(dev);
- 	if (ret)
-@@ -1832,6 +1833,8 @@ int mt7996_register_device(struct mt7996_dev *dev)
- 	if (ret)
- 		goto unregister;
- 
-+	mt7996_spectrum_init(dev);
-+
- 	return 0;
- 
- unregister:
-@@ -1851,6 +1854,7 @@ int mt7996_register_device(struct mt7996_dev *dev)
- void mt7996_unregister_device(struct mt7996_dev *dev)
- {
- 	mt7996_set_hw_init_done(dev, false);
-+	mt7996_spectrum_free(dev);
- 	cancel_work_sync(&dev->dump_work);
- 	cancel_work_sync(&dev->wed_rro.work);
- 	cancel_work_sync(&dev->reset_work);
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
-index 65f2563d856a..b235490fb4d1 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
-@@ -1039,6 +1039,109 @@ mt7996_mcu_rx_ps_sync(struct mt7996_dev *dev, struct sk_buff *skb)
- 	}
- }
- 
-+static void
-+mt7996_spectrum_copy_samples(struct mt7996_dev *dev,
-+			     struct mt7996_mcu_spectrum_data_event *event)
-+	__must_hold(&dev->spectrum.lock)
-+{
-+	u32 data_len, pkt_num, base, end;
-+
-+	data_len = le32_to_cpu(event->data_len);
-+	pkt_num = le32_to_cpu(event->pkt_num);
-+
-+	if (check_mul_overflow(pkt_num, MT7996_SPECTRUM_EVENT_DATA_LEN, &base) ||
-+	    check_add_overflow(base, data_len, &end) ||
-+	    end > dev->spectrum.rx.expected) {
-+		dev->spectrum.rx.invalid_event = true;
-+		return;
-+	}
-+
-+	static_assert(MT7996_SPECTRUM_MAX_SAMPLES * 2 <=
-+		      MT7996_SPECTRUM_EVENT_DATA_LEN * BITS_PER_TYPE(u32));
-+	if (dev->spectrum.rx.pkt_mask & BIT(pkt_num)) {
-+		dev->spectrum.rx.invalid_event = true;
-+		return;
-+	}
-+
-+	dev->spectrum.rx.pkt_mask |= BIT(pkt_num);
-+	dev->spectrum.rx.received += data_len;
-+
-+	memcpy(&dev->spectrum.capture->data[base], &event->data,
-+	       array_size(data_len, sizeof(event->data[0])));
-+}
-+
-+static void
-+mt7996_mcu_rx_spectrum_data_event(struct mt7996_dev *dev,
-+				  struct mt7996_mcu_spectrum_data_event *event)
-+{
-+	u32 data_len = le32_to_cpu(event->data_len);
-+
-+	/* Data events have to be checked to have occurred while the mutex is
-+	 * held while mt7996_mcu_spectrum_get_data() is waiting for events. This
-+	 * is facilitated by the spinlock, data_requested flag and
-+	 * all_data_arrived completion.
-+	 */
-+	spin_lock(&dev->spectrum.lock);
-+	if (!dev->spectrum.rx.data_requested)
-+		goto out;
-+
-+	/* MT7996_SPECTRUM_EVENT_DATA_LEN __le32 values (alternating I and Q)
-+	 * per event. data_len == 0 marks end of dump.
-+	 */
-+	if (data_len) {
-+		mt7996_spectrum_copy_samples(dev, event);
-+	} else {
-+		dev->spectrum.rx.data_requested = false;
-+		complete(&dev->spectrum.all_data_arrived);
-+	}
-+
-+out:
-+	spin_unlock(&dev->spectrum.lock);
-+}
-+
-+static void
-+mt7996_mcu_rx_spectrum_data_event_check(struct mt7996_dev *dev,
-+					struct sk_buff *skb)
-+{
-+	const size_t header_size = offsetof(struct mt7996_mcu_spectrum_data_event, data);
-+	struct mt7996_mcu_spectrum_data_event *e;
-+	u32 avail_len, data_len;
-+
-+	if (skb->len < header_size)
-+		return;
-+
-+	e = (struct mt7996_mcu_spectrum_data_event *)skb->data;
-+
-+	data_len = le32_to_cpu(e->data_len);
-+	avail_len = (skb->len - header_size) / sizeof(__le32);
-+	if (data_len > avail_len || data_len > MT7996_SPECTRUM_EVENT_DATA_LEN)
-+		return;
-+
-+	mt7996_mcu_rx_spectrum_data_event(dev, e);
-+}
-+
-+static void
-+mt7996_mcu_rx_spectrum_event(struct mt7996_dev *dev, struct sk_buff *skb)
-+{
-+	struct mt7996_mcu_spectrum_event *event;
-+	u16 tag;
-+
-+	skb_pull(skb, sizeof(struct mt7996_mcu_rxd));
-+	if (skb->len < sizeof(struct mt7996_mcu_spectrum_event))
-+		return;
-+
-+	event = (struct mt7996_mcu_spectrum_event *)skb->data;
-+	tag = le16_to_cpu(event->tag);
-+
-+	switch (tag) {
-+	case UNI_EVENT_SPECTRUM_DATA:
-+		mt7996_mcu_rx_spectrum_data_event_check(dev, skb);
-+		break;
-+	default:
-+		break;
-+	}
-+}
-+
- static void
- mt7996_mcu_uni_rx_unsolicited_event(struct mt7996_dev *dev, struct sk_buff *skb)
- {
-@@ -1063,6 +1166,9 @@ mt7996_mcu_uni_rx_unsolicited_event(struct mt7996_dev *dev, struct sk_buff *skb)
- 	case MCU_UNI_EVENT_PS_SYNC:
- 		mt7996_mcu_rx_ps_sync(dev, skb);
- 		break;
-+	case MCU_UNI_EVENT_SPECTRUM:
-+		mt7996_mcu_rx_spectrum_event(dev, skb);
-+		break;
- 	default:
- 		break;
- 	}
-@@ -6064,3 +6170,248 @@ int mt7996_mcu_set_dup_wtbl(struct mt7996_dev *dev)
- 	return mt76_mcu_send_msg(&dev->mt76, MCU_WM_UNI_CMD(CHIP_CONFIG), &req,
- 				 sizeof(req), true);
- }
-+
-+static int mt7996_spectrum_chan_bw(struct cfg80211_chan_def *chandef,
-+				   enum mt7996_spectrum_bw *bw)
-+{
-+	u8 chan_bw = mt76_connac_chan_bw(chandef);
-+
-+	switch (chan_bw) {
-+	case CMD_CBW_20MHZ:
-+		*bw = MT7996_SPECTRUM_BW_20;
-+		break;
-+	case CMD_CBW_40MHZ:
-+		*bw = MT7996_SPECTRUM_BW_40;
-+		break;
-+	case CMD_CBW_80MHZ:
-+		*bw = MT7996_SPECTRUM_BW_80;
-+		break;
-+	case CMD_CBW_160MHZ:
-+		*bw = MT7996_SPECTRUM_BW_160;
-+		break;
-+	case CMD_CBW_320MHZ:
-+		*bw = MT7996_SPECTRUM_BW_320;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
-+static int mt7996_spectrum_prepare_params(struct mt7996_dev *dev)
-+	__must_hold(&dev->mt76.mutex)
-+	__must_hold(&dev->spectrum.mutex)
-+{
-+	enum mt7996_spectrum_bw bw, chandef_bw;
-+	enum nl80211_band band;
-+	struct mt7996_phy *phy;
-+	u32 samples;
-+	int ret = 0;
-+	u8 gain;
-+
-+	samples = READ_ONCE(dev->spectrum.user.samples);
-+	band = READ_ONCE(dev->spectrum.user.band);
-+	bw = READ_ONCE(dev->spectrum.user.bw);
-+	gain = READ_ONCE(dev->spectrum.user.gain);
-+
-+	phy = mt7996_band_phy(dev, band);
-+	if (!phy)
-+		return -EINVAL;
-+
-+	if (!test_bit(MT76_STATE_RUNNING, &phy->mt76->state))
-+		return -ENETDOWN;
-+
-+	/* setting the capture bandwidth higher than the bandwidth the
-+	 * channel is configured with results in invalid data (every
-+	 * sample duplicated)
-+	 */
-+
-+	ret = mt7996_spectrum_chan_bw(&phy->mt76->chandef, &chandef_bw);
-+	if (ret)
-+		return ret;
-+
-+	if (bw == MT7996_SPECTRUM_BW_AUTO)
-+		bw = chandef_bw;
-+	else if (bw > chandef_bw)
-+		return -EINVAL;
-+
-+	dev->spectrum.curr.timestamp    = ktime_get_boottime_ns();
-+	dev->spectrum.curr.capture_node = MT7996_SPECTRUM_CAP_NODE_WF0;
-+	dev->spectrum.curr.center_freq  = phy->mt76->chandef.center_freq1;
-+	dev->spectrum.curr.samples      = min(samples,
-+					      MT7996_SPECTRUM_MAX_SAMPLES);
-+	dev->spectrum.curr.band         = band;
-+	dev->spectrum.curr.bw           = bw;
-+	dev->spectrum.curr.gain         = gain;
-+	dev->spectrum.curr.band_idx     = phy->mt76->band_idx;
-+
-+	spin_lock_bh(&dev->spectrum.lock);
-+	dev->spectrum.rx.expected = dev->spectrum.curr.samples * 2;
-+	spin_unlock_bh(&dev->spectrum.lock);
-+
-+	return ret;
-+}
-+
-+/**
-+ * mt7996_mcu_spectrum_set_param() - request and execute a spectrum capture
-+ * @dev: mt7996 device
-+ *
-+ * This waits on the MCU to finish the capture. On success, the MCU filled its
-+ * internal capture buffer.
-+ *
-+ * If called consecutively without reading the buffer, the unread data gets
-+ * lost.
-+ *
-+ * Context: Takes and releases @dev->mt76.mutex.
-+ *
-+ * Return: %0 on success, %-Exxx on error
-+ */
-+static int mt7996_mcu_spectrum_set_param(struct mt7996_dev *dev)
-+	__must_hold(&dev->spectrum.mutex)
-+{
-+	struct mt7996_mcu_spectrum_status_event *event;
-+	struct mt7996_mcu_spectrum_set_param req = {
-+		.tag = cpu_to_le16(UNI_CMD_SPECTRUM_SET_PARAM),
-+		.len = cpu_to_le16(sizeof(req) - 4),
-+
-+		.trigger = cpu_to_le32(1),
-+		.en_bit_width = cpu_to_le32(MT7996_SPECTRUM_CAP_96_BIT),
-+		.architech = cpu_to_le32(MT7996_SPECTRUM_CAP_ON_CHIP),
-+	};
-+	struct sk_buff *skb;
-+	int ret;
-+
-+	/* channel must not switch between preparing the parameters and
-+	 * executing the capture command
-+	 */
-+
-+	mutex_lock(&dev->mt76.mutex);
-+
-+	ret = mt7996_spectrum_prepare_params(dev);
-+	if (ret)
-+		goto out;
-+
-+	req.capture_node = cpu_to_le32(dev->spectrum.curr.capture_node);
-+	req.capture_len = cpu_to_le32(dev->spectrum.curr.samples);
-+	/* because of DBDC: firmware wants 0 in band_idx, actual band in phy_idx */
-+	req.band_idx = cpu_to_le32(0);
-+	req.phy_idx = cpu_to_le32(dev->spectrum.curr.band_idx);
-+	req.bw = cpu_to_le32(dev->spectrum.curr.bw);
-+	req.fix_rx_gain = cpu_to_le32(dev->spectrum.curr.gain);
-+
-+	ret = mt76_mcu_send_and_get_msg(&dev->mt76, MCU_WM_UNI_CMD(SPECTRUM),
-+					&req, sizeof(req), true, &skb);
-+	if (ret)
-+		goto out_print;
-+
-+	if (skb->len < sizeof(struct mt7996_mcu_spectrum_status_event)) {
-+		ret = -EPROTO;
-+		goto out_free_skb;
-+	}
-+
-+	event = (struct mt7996_mcu_spectrum_status_event *)skb->data;
-+	if (!le32_to_cpu(event->cap_done)) {
-+		ret = -EIO;
-+		goto out_free_skb;
-+	}
-+
-+out_free_skb:
-+	dev_kfree_skb(skb);
-+
-+out_print:
-+	dev_dbg(dev->mt76.dev,
-+		"spectrum: SET_PARAM(node = %u, len = %u, band = %u, bw = %u, gain = %u) -> %d\n",
-+		dev->spectrum.curr.capture_node, dev->spectrum.curr.samples,
-+		dev->spectrum.curr.band_idx, dev->spectrum.curr.bw,
-+		dev->spectrum.curr.gain, ret);
-+
-+out:
-+	mutex_unlock(&dev->mt76.mutex);
-+	return ret;
-+}
-+
-+/**
-+ * mt7996_mcu_spectrum_get_data() - process latest capture data
-+ * @dev: mt7996 device
-+ *
-+ * Return: %0 on success, %-EAGAIN on invalid/incomplete response,
-+ *         %-Exxx on error
-+ */
-+static int mt7996_mcu_spectrum_get_data(struct mt7996_dev *dev)
-+	__must_hold(&dev->spectrum.mutex)
-+{
-+	struct mt7996_mcu_spectrum_get_data req = {
-+		.tag = cpu_to_le16(UNI_CMD_SPECTRUM_GET_DATA),
-+		.len = cpu_to_le16(sizeof(req) - 4),
-+	};
-+	unsigned long completed = 0;
-+	int ret;
-+
-+	reinit_completion(&dev->spectrum.all_data_arrived);
-+
-+	spin_lock_bh(&dev->spectrum.lock);
-+	memset(dev->spectrum.capture, 0,
-+	       struct_size(dev->spectrum.capture, data, MT7996_SPECTRUM_MAX_SAMPLES));
-+	dev->spectrum.rx.data_requested = true;
-+	dev->spectrum.rx.invalid_event = false;
-+	dev->spectrum.rx.pkt_mask = 0;
-+	dev->spectrum.rx.received = 0;
-+	spin_unlock_bh(&dev->spectrum.lock);
-+
-+	ret = mt76_mcu_send_msg(&dev->mt76, MCU_WM_UNI_CMD(SPECTRUM),
-+				&req, sizeof(req), false);
-+	if (ret)
-+		goto out;
-+
-+	completed = wait_for_completion_timeout(&dev->spectrum.all_data_arrived,
-+						msecs_to_jiffies(100));
-+
-+out:
-+	spin_lock_bh(&dev->spectrum.lock);
-+	dev->spectrum.rx.data_requested = false;
-+	/* Not every corner case of invalid data events can ever be handled
-+	 * because there is no identifier from GET_DATA preserved in the data
-+	 * events. After having checked most invalid states, arriving events
-+	 * have to be assumed to be valid. Invalid firmware behavior regarding
-+	 * spectrum data events hasn't been observed yet.
-+	 */
-+	if (!ret && (!completed ||
-+		     dev->spectrum.rx.invalid_event ||
-+		     dev->spectrum.rx.received != dev->spectrum.curr.samples * 2))
-+		ret = -EAGAIN;
-+	spin_unlock_bh(&dev->spectrum.lock);
-+
-+	dev_dbg(dev->mt76.dev, "spectrum: GET_DATA -> %d\n", ret);
-+	return ret;
-+}
-+
-+/**
-+ * mt7996_mcu_spectrum_capture() - do a spectrum capture
-+ * @dev: mt7996 device
-+ *
-+ * Captures spectrum data and waits until all data has been received and
-+ * processed.
-+ *
-+ * Context: Sleeps. Must hold @dev->spectrum.mutex.
-+ *
-+ * Return: %0 on success, %-EAGAIN on invalid/incomplete response,
-+ *         %-Exxx on error
-+ *
-+ * After an %-EAGAIN error, before calling mt7996_mcu_spectrum_capture() again,
-+ * caller should wait some time to make %-EAGAIN reappearing less likely.
-+ * %-EAGAIN may be returned indefinitely.
-+ */
-+int mt7996_mcu_spectrum_capture(struct mt7996_dev *dev)
-+	__must_hold(&dev->spectrum.mutex)
-+{
-+	int ret;
-+
-+	ret = mt7996_mcu_spectrum_set_param(dev);
-+	if (ret)
-+		return ret;
-+
-+	ret = mt7996_mcu_spectrum_get_data(dev);
-+
-+	return ret;
-+}
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.h b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.h
-index a39ed2dc9e65..bd04ff7ea020 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.h
-@@ -1198,4 +1198,99 @@ struct fixed_rate_table_ctrl {
- 	u8 _rsv2;
- } __packed;
- 
-+enum {
-+	UNI_CMD_SPECTRUM_SET_PARAM,
-+	UNI_CMD_SPECTRUM_GET_STATUS,
-+	UNI_CMD_SPECTRUM_GET_DATA,
-+};
-+
-+enum {
-+	UNI_EVENT_SPECTRUM_STATUS,
-+	UNI_EVENT_SPECTRUM_DATA,
-+};
-+
-+#define MT7996_SPECTRUM_CAP_NODE_WF0	0x10504000	/* available on all chips */
-+#define MT7996_SPECTRUM_CAP_96_BIT	1
-+#define MT7996_SPECTRUM_CAP_ON_CHIP	0
-+
-+struct mt7996_mcu_spectrum_set_param {
-+	u8 _rsv[4];
-+
-+	__le16 tag;
-+	__le16 len;
-+
-+	__le32 trigger;
-+	__le32 ring_cap_en;
-+	__le32 trigger_event;
-+	__le32 capture_node;
-+	__le32 capture_len;
-+	__le32 cap_stop_cycle;
-+	__le32 mac_trigger_event;
-+	__le32 source_addr_lsb;
-+	__le32 source_addr_msb;
-+	__le32 band_idx;
-+	__le32 bw;
-+	__le32 en_bit_width;
-+	__le32 architech;
-+	__le32 phy_idx;
-+	__le32 emi_start_addr;
-+	__le32 emi_end_addr;
-+	__le32 emi_msb_addr;
-+	__le32 cap_source;
-+	__le32 wifi_path;
-+	__le32 fix_rx_gain;
-+	__le32 rsv[2];
-+} __packed;
-+
-+struct mt7996_mcu_spectrum_get_data {
-+	u8 _rsv[4];
-+
-+	__le16 tag;
-+	__le16 len;
-+
-+	__le32 addr;
-+	__le32 addr_offset;
-+	__le32 bank;
-+	__le32 bank_size;
-+	__le32 wf_num;
-+	__le32 iq_type;
-+	__le32 rsv[6];
-+} __packed;
-+
-+struct mt7996_mcu_spectrum_event {
-+	u8 _rsv[4];
-+
-+	__le16 tag;
-+	__le16 len;
-+} __packed;
-+
-+struct mt7996_mcu_spectrum_status_event {
-+	u8 _rsv[4];
-+
-+	__le16 tag;
-+	__le16 len;
-+
-+	__le32 func_index;
-+	__le32 cap_done;
-+	__le32 _rsv2[15];
-+} __packed;
-+
-+#define MT7996_SPECTRUM_EVENT_DATA_LEN	256
-+
-+struct mt7996_mcu_spectrum_data_event {
-+	u8 _rsv[4];
-+
-+	__le16 tag;
-+	__le16 len;
-+
-+	__le32 func_index;
-+	__le32 pkt_num;
-+	__le32 bank;
-+	__le32 data_len;	/* 2 * number of samples */
-+	__le32 wf_cnt;
-+	__le32 samp_cnt;	/* not the sample count, despite the name */
-+	__le32 _rsv2[6];
-+	__le32 data[MT7996_SPECTRUM_EVENT_DATA_LEN];
-+} __packed;
-+
- #endif
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h b/drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h
-index fda43d2ae620..e98d376df6a9 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h
-@@ -8,8 +8,10 @@
- 
- #include <linux/interrupt.h>
- #include <linux/ktime.h>
-+#include <linux/completion.h>
- #include "../mt76_connac.h"
- #include "regs.h"
-+#include "spectrum.h"
- 
- #define MT7996_MAX_RADIOS		3
- #define MT7996_MAX_INTERFACES		19	/* per-band */
-@@ -546,6 +548,120 @@ struct mt7996_dev {
- 		u8 type:4;
- 		u8 fem:4;
- 	} var;
-+
-+	struct {
-+		/** @mutex: must be hold throughout a complete capture */
-+		struct mutex mutex;
-+
-+		/** @rearm_work: captures and emits data */
-+		struct delayed_work rearm_work;
-+
-+		/** @relay: capture data output */
-+		struct rchan *relay __guarded_by(&mutex);
-+
-+		/** @relay_full: set to %true if relay had become full.
-+		 *               reset to %false manually.
-+		 */
-+		bool relay_full __guarded_by(&mutex);
-+
-+		/** @dead: %true if setting trigger is deactivated */
-+		bool dead __guarded_by(&mutex);
-+
-+		/**
-+		 * @trigger: current trigger state which controls the behavior
-+		 *           of @rearm_work
-+		 */
-+		enum mt7996_spectrum_trigger trigger __guarded_by(&mutex);
-+
-+		/** @lock: serializes spectrum event handling */
-+		spinlock_t lock;
-+
-+		/**
-+		 * @capture: relay channel staging area for stitching together a
-+		 *           single capture (header and received data events)
-+		 */
-+		struct mt7996_spectrum_capture *capture __pt_guarded_by(&lock);
-+
-+		/**
-+		 * @all_data_arrived: completes after receiving the
-+		 *                    finishing spectrum data event
-+		 */
-+		struct completion all_data_arrived;
-+
-+		/** @run: state of the current run */
-+		struct {
-+			/**
-+			 * @seq: sequence number of the current capture since
-+			 *       the last restart of @rearm_work
-+			 */
-+			u32 seq;
-+
-+			/**
-+			 * @retries: consecutive failed attempts before stopping
-+			 */
-+			u32 retries;
-+		} run __guarded_by(&mutex);
-+
-+		/**
-+		 * @rx: state of the current spectrum data request and its
-+		 *      spectrum data event responses
-+		 */
-+		struct {
-+			/**
-+			 * @data_requested: %true if spectrum data events are
-+			 *                  currently expected to arrive. While
-+			 *                  %false, all spectrum data events
-+			 *                  will be ignored.
-+			 */
-+			bool data_requested:1;
-+
-+			/** @invalid_event: unreconcilably invalid data event */
-+			bool invalid_event:1;
-+
-+			/**
-+			 * @pkt_mask: data events (by pkt_num) seen for this
-+			 *            request
-+			 */
-+			u32 pkt_mask;
-+
-+			/**
-+			 * @received: number of I/Q values copied for this
-+			 *            request
-+			 */
-+			u32 received;
-+
-+			/**
-+			 * @expected: number of I/Q values expected to be
-+			 *            received for this request
-+			 */
-+			u32 expected;
-+		} rx __guarded_by(&lock);
-+
-+		/** @curr: committed parameters of the current request */
-+		struct {
-+			u64 timestamp;
-+			u32 capture_node;
-+			u32 center_freq;
-+			u32 samples;
-+			enum nl80211_band band;
-+			enum mt76_band_id band_idx;
-+			enum mt7996_spectrum_bw bw;
-+			u8 gain;
-+		} curr __guarded_by(&mutex);
-+
-+		/**
-+		 * @user: parameters exposed through debugfs
-+		 *
-+		 * Must be accessed through READ_ONCE()/WRITE_ONCE().
-+		 */
-+		struct {
-+			u32 repeat;
-+			u32 samples;
-+			enum nl80211_band band;
-+			enum mt7996_spectrum_bw bw;
-+			u8 gain;
-+		} user;
-+	} spectrum;
- };
- 
- enum {
-@@ -985,6 +1101,9 @@ int mt7996_dfs_init_radar_detector(struct mt7996_phy *phy);
- void mt7996_set_stream_he_eht_caps(struct mt7996_phy *phy);
- void mt7996_set_stream_vht_txbf_caps(struct mt7996_phy *phy);
- void mt7996_update_channel(struct mt76_phy *mphy);
-+int mt7996_mcu_spectrum_capture(struct mt7996_dev *dev) __must_hold(&dev->spectrum.mutex);
-+void mt7996_spectrum_init(struct mt7996_dev *dev);
-+void mt7996_spectrum_free(struct mt7996_dev *dev);
- int mt7996_init_debugfs(struct mt7996_dev *dev);
- void mt7996_debugfs_rx_fw_monitor(struct mt7996_dev *dev, const void *data, int len);
- bool mt7996_debugfs_rx_log(struct mt7996_dev *dev, const void *data, int len);
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.c b/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.c
-new file mode 100644
-index 000000000000..4e5d5fe3df68
---- /dev/null
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.c
-@@ -0,0 +1,666 @@
-+// SPDX-License-Identifier: BSD-3-Clause-Clear
-+
-+#include <linux/relay.h>
-+#include <linux/debugfs.h>
-+#include <linux/completion.h>
-+#include "mt7996.h"
-+
-+#define MT7996_SPECTRUM_DEFAULT_DELAY_MS	10
-+#define MT7996_SPECTRUM_CHANNEL_FULL_DELAY_MS	50
-+#define MT7996_SPECTRUM_RETRY_DELAY_MS		500
-+#define MT7996_SPECTRUM_MAX_RETRIES		3
-+#define MT7996_SPECTRUM_ADC_BITS		14
-+#define MT7996_SPECTRUM_OVERSAMPLING		2
-+#define MT7996_SPECTRUM_MAX_SAMPLERATE		320
-+
-+static int mt7996_spectrum_repeat_get(void *data, u64 *val)
-+{
-+	struct mt7996_dev *dev = data;
-+
-+	*val = READ_ONCE(dev->spectrum.user.repeat);
-+
-+	return 0;
-+}
-+
-+static int mt7996_spectrum_repeat_set(void *data, u64 val)
-+{
-+	struct mt7996_dev *dev = data;
-+
-+	if (val > U32_MAX)
-+		return -EINVAL;
-+
-+	WRITE_ONCE(dev->spectrum.user.repeat, val);
-+
-+	return 0;
-+}
-+
-+DEFINE_DEBUGFS_ATTRIBUTE(fops_spectrum_repeat, mt7996_spectrum_repeat_get,
-+			 mt7996_spectrum_repeat_set, "%llu\n");
-+
-+static int mt7996_spectrum_samples_get(void *data, u64 *val)
-+{
-+	struct mt7996_dev *dev = data;
-+
-+	*val = READ_ONCE(dev->spectrum.user.samples);
-+
-+	return 0;
-+}
-+
-+static int mt7996_spectrum_samples_set(void *data, u64 val)
-+{
-+	struct mt7996_dev *dev = data;
-+
-+	if (val < 1 || val > MT7996_SPECTRUM_MAX_SAMPLES)
-+		return -EINVAL;
-+
-+	WRITE_ONCE(dev->spectrum.user.samples, val);
-+
-+	return 0;
-+}
-+
-+DEFINE_DEBUGFS_ATTRIBUTE(fops_spectrum_samples,
-+			 mt7996_spectrum_samples_get,
-+			 mt7996_spectrum_samples_set, "%llu\n");
-+
-+static ssize_t
-+mt7996_spectrum_band_read(struct file *file, char __user *user_buf,
-+			  size_t count, loff_t *ppos)
-+{
-+	struct mt7996_dev *dev = file->private_data;
-+	enum nl80211_band band;
-+	const char *string;
-+	size_t len;
-+
-+	band = READ_ONCE(dev->spectrum.user.band);
-+
-+	switch (band) {
-+	case NL80211_BAND_2GHZ:
-+		string = "2\n";
-+		break;
-+	case NL80211_BAND_5GHZ:
-+		string = "5\n";
-+		break;
-+	case NL80211_BAND_6GHZ:
-+		string = "6\n";
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	len = strlen(string);
-+	return simple_read_from_buffer(user_buf, count, ppos, string, len);
-+}
-+
-+static ssize_t
-+mt7996_spectrum_band_write(struct file *file, const char __user *user_buf,
-+			   size_t count, loff_t *ppos)
-+{
-+	struct mt7996_dev *dev = file->private_data;
-+	enum nl80211_band band;
-+	char buf[32];
-+
-+	if (count > sizeof(buf) - 1)
-+		return -EINVAL;
-+
-+	if (copy_from_user(buf, user_buf, count))
-+		return -EFAULT;
-+
-+	buf[count] = '\0';
-+
-+	if (sysfs_streq(buf, "2"))
-+		band = NL80211_BAND_2GHZ;
-+	else if (sysfs_streq(buf, "5"))
-+		band = NL80211_BAND_5GHZ;
-+	else if (sysfs_streq(buf, "6"))
-+		band = NL80211_BAND_6GHZ;
-+	else
-+		return -EINVAL;
-+
-+	WRITE_ONCE(dev->spectrum.user.band, band);
-+
-+	return count;
-+}
-+
-+static const struct file_operations fops_spectrum_band = {
-+	.read = mt7996_spectrum_band_read,
-+	.write = mt7996_spectrum_band_write,
-+	.open = simple_open,
-+	.owner = THIS_MODULE,
-+	.llseek = default_llseek,
-+};
-+
-+static ssize_t
-+mt7996_spectrum_bw_read(struct file *file, char __user *user_buf,
-+			size_t count, loff_t *ppos)
-+{
-+	struct mt7996_dev *dev = file->private_data;
-+	enum mt7996_spectrum_bw bw;
-+	const char *string;
-+	size_t len;
-+
-+	bw = READ_ONCE(dev->spectrum.user.bw);
-+
-+	switch (bw) {
-+	case MT7996_SPECTRUM_BW_20:
-+		string = "20\n";
-+		break;
-+	case MT7996_SPECTRUM_BW_40:
-+		string = "40\n";
-+		break;
-+	case MT7996_SPECTRUM_BW_80:
-+		string = "80\n";
-+		break;
-+	case MT7996_SPECTRUM_BW_160:
-+		string = "160\n";
-+		break;
-+	case MT7996_SPECTRUM_BW_320:
-+		string = "320\n";
-+		break;
-+	case MT7996_SPECTRUM_BW_AUTO:
-+		string = "auto\n";
-+		break;
-+	}
-+
-+	len = strlen(string);
-+	return simple_read_from_buffer(user_buf, count, ppos, string, len);
-+}
-+
-+static ssize_t
-+mt7996_spectrum_bw_write(struct file *file, const char __user *user_buf,
-+			 size_t count, loff_t *ppos)
-+{
-+	struct mt7996_dev *dev = file->private_data;
-+	enum mt7996_spectrum_bw bw;
-+	char buf[32];
-+
-+	if (count > sizeof(buf) - 1)
-+		return -EINVAL;
-+
-+	if (copy_from_user(buf, user_buf, count))
-+		return -EFAULT;
-+
-+	buf[count] = '\0';
-+
-+	if (sysfs_streq(buf, "20"))
-+		bw = MT7996_SPECTRUM_BW_20;
-+	else if (sysfs_streq(buf, "40"))
-+		bw = MT7996_SPECTRUM_BW_40;
-+	else if (sysfs_streq(buf, "80"))
-+		bw = MT7996_SPECTRUM_BW_80;
-+	else if (sysfs_streq(buf, "160"))
-+		bw = MT7996_SPECTRUM_BW_160;
-+	else if (sysfs_streq(buf, "320"))
-+		bw = MT7996_SPECTRUM_BW_320;
-+	else if (sysfs_streq(buf, "auto"))
-+		bw = MT7996_SPECTRUM_BW_AUTO;
-+	else
-+		return -EINVAL;
-+
-+	WRITE_ONCE(dev->spectrum.user.bw, bw);
-+
-+	return count;
-+}
-+
-+static const struct file_operations fops_spectrum_bw = {
-+	.read = mt7996_spectrum_bw_read,
-+	.write = mt7996_spectrum_bw_write,
-+	.open = simple_open,
-+	.owner = THIS_MODULE,
-+	.llseek = default_llseek,
-+};
-+
-+static const s8 mt7996_spectrum_gain_db[] = {
-+	-1, /* invalid: auto gain has no usable dB value */
-+
-+	55, 47, 39, 31, 23, 15, 5,
-+};
-+
-+static u16 mt7996_spectrum_band_gain_db(enum nl80211_band band)
-+{
-+	return band == NL80211_BAND_2GHZ ? 46 : 44;
-+}
-+
-+static int mt7996_spectrum_gain_get(void *data, u64 *val)
-+{
-+	struct mt7996_dev *dev = data;
-+	u8 gain_idx;
-+
-+	gain_idx = READ_ONCE(dev->spectrum.user.gain);
-+	*val = mt7996_spectrum_gain_db[gain_idx];
-+
-+	return 0;
-+}
-+
-+static int mt7996_spectrum_gain_set(void *data, u64 val)
-+{
-+	struct mt7996_dev *dev = data;
-+	u8 i;
-+
-+	for (i = 0; i < ARRAY_SIZE(mt7996_spectrum_gain_db); i++) {
-+		if (mt7996_spectrum_gain_db[i] < 0)
-+			continue;
-+
-+		if (mt7996_spectrum_gain_db[i] == val) {
-+			WRITE_ONCE(dev->spectrum.user.gain, i);
-+			return 0;
-+		}
-+	}
-+
-+	return -EINVAL;
-+}
-+
-+DEFINE_DEBUGFS_ATTRIBUTE(fops_spectrum_gain,
-+			 mt7996_spectrum_gain_get,
-+			 mt7996_spectrum_gain_set, "%llu\n");
-+
-+static ssize_t
-+mt7996_spectrum_available_gains_read(struct file *file, char __user *user_buf,
-+				     size_t count, loff_t *ppos)
-+{
-+	/* each item needs at most 3 digits + 1 separator */
-+	char buf[ARRAY_SIZE(mt7996_spectrum_gain_db) * 4];
-+	size_t off = 0;
-+	s8 gain_db;
-+	size_t i;
-+
-+	for (i = 0; i < ARRAY_SIZE(mt7996_spectrum_gain_db); i++) {
-+		gain_db = mt7996_spectrum_gain_db[i];
-+		if (gain_db < 0)
-+			continue;
-+		off += scnprintf(buf + off, sizeof(buf) - off, "%u ", gain_db);
-+	}
-+
-+	buf[off - 1] = '\n';
-+
-+	return simple_read_from_buffer(user_buf, count, ppos, buf, off);
-+}
-+
-+static const struct file_operations fops_spectrum_available_gains = {
-+	.read = mt7996_spectrum_available_gains_read,
-+	.open = simple_open,
-+	.owner = THIS_MODULE,
-+	.llseek = default_llseek,
-+};
-+
-+static int mt7996_spectrum_subbuf_start(struct rchan_buf *buf, void *subbuf,
-+					void *prev_subbuf)
-+{
-+	struct mt7996_dev *dev = buf->chan->private_data;
-+
-+	if (relay_buf_full(buf)) {
-+		/* All operations which could call the subbuf_start callback on
-+		 * dev->spectrum.relay are guarded by dev->spectrum.mutex. Thus
-+		 * when mt7996_spectrum_subbuf_start() is called,
-+		 * dev->spectrum.relay_mutex is always held.
-+		 */
-+		context_unsafe(dev->spectrum.relay_full = true);
-+		dev_warn_ratelimited(dev->mt76.dev,
-+				     "spectrum: relay full, dropped capture\n");
-+		return 0;
-+	}
-+
-+	return 1;
-+}
-+
-+static struct dentry *
-+mt7996_spectrum_create_buf_file(const char *filename, struct dentry *parent,
-+				umode_t mode, struct rchan_buf *buf,
-+				int *is_global)
-+{
-+	*is_global = 1;
-+
-+	return debugfs_create_file(filename, mode, parent, buf,
-+				   &relay_file_operations);
-+}
-+
-+static int mt7996_spectrum_remove_buf_file(struct dentry *f)
-+{
-+	debugfs_remove(f);
-+
-+	return 0;
-+}
-+
-+static int mt7996_spectrum_relay_open(struct mt7996_dev *dev)
-+	__must_hold(&dev->spectrum.mutex)
-+{
-+	static const struct rchan_callbacks relay_cb = {
-+		.subbuf_start = mt7996_spectrum_subbuf_start,
-+		.create_buf_file = mt7996_spectrum_create_buf_file,
-+		.remove_buf_file = mt7996_spectrum_remove_buf_file,
-+	};
-+
-+	dev->spectrum.relay = relay_open("spectrum_data", dev->debugfs_dir,
-+					 MT7996_SPECTRUM_SUBBUF_SIZE,
-+					 MT7996_SPECTRUM_SUBBUFS,
-+					 &relay_cb, dev);
-+	if (!dev->spectrum.relay)
-+		return -ENOMEM;
-+
-+	return 0;
-+}
-+
-+static void mt7996_spectrum_relay_close(struct mt7996_dev *dev)
-+	__must_hold(&dev->spectrum.mutex)
-+{
-+	if (!dev->spectrum.relay)
-+		return;
-+
-+	relay_close(dev->spectrum.relay);
-+	dev->spectrum.relay = NULL;
-+}
-+
-+static int mt7996_spectrum_alloc(struct mt7996_dev *dev)
-+	__must_hold(&dev->spectrum.mutex)
-+{
-+	struct mt7996_spectrum_capture *capture;
-+	int ret;
-+
-+	if (dev->spectrum.capture)
-+		return 0;
-+
-+	capture = devm_kzalloc(dev->mt76.dev,
-+			       struct_size(capture, data, MT7996_SPECTRUM_MAX_SAMPLES),
-+			       GFP_KERNEL);
-+	if (!capture) {
-+		ret = -ENOMEM;
-+		goto err;
-+	}
-+
-+	/* relay always NULL at this point, if buf was NULL */
-+
-+	ret = mt7996_spectrum_relay_open(dev);
-+	if (ret)
-+		goto err_free;
-+
-+	dev->spectrum.capture = capture;
-+
-+	return 0;
-+
-+err_free:
-+	devm_kfree(dev->mt76.dev, capture);
-+err:
-+	dev_warn_once(dev->mt76.dev,
-+		      "spectrum: error while allocating buffers\n");
-+	return ret;
-+}
-+
-+static int mt7996_spectrum_trigger_set(struct mt7996_dev *dev,
-+				       enum mt7996_spectrum_trigger trigger)
-+{
-+	int ret = 0;
-+
-+	cancel_delayed_work_sync(&dev->spectrum.rearm_work);
-+
-+	mutex_lock(&dev->spectrum.mutex);
-+
-+	if (dev->spectrum.dead) {
-+		ret = -ENODEV;
-+		goto out;
-+	}
-+
-+	if (trigger == MT7996_SPECTRUM_TRIGGER_DISABLE) {
-+		if (dev->spectrum.relay)
-+			relay_flush(dev->spectrum.relay);
-+		dev->spectrum.trigger = trigger;
-+		goto out;
-+	}
-+
-+	ret = mt7996_spectrum_alloc(dev);
-+	if (ret)
-+		goto out;
-+
-+	relay_reset(dev->spectrum.relay);
-+
-+	dev->spectrum.trigger = trigger;
-+	dev->spectrum.run.seq = 0;
-+	dev->spectrum.run.retries = 0;
-+	queue_delayed_work(system_dfl_wq, &dev->spectrum.rearm_work, 0);
-+
-+out:
-+	mutex_unlock(&dev->spectrum.mutex);
-+	return ret;
-+}
-+
-+static ssize_t
-+mt7996_spectrum_trigger_write(struct file *file, const char __user *user_buf,
-+			      size_t count, loff_t *ppos)
-+{
-+	struct mt7996_dev *dev = file->private_data;
-+	enum mt7996_spectrum_trigger trigger;
-+	char buf[32];
-+	int ret;
-+
-+	if (count > sizeof(buf) - 1)
-+		return -EINVAL;
-+
-+	if (copy_from_user(buf, user_buf, count))
-+		return -EFAULT;
-+
-+	buf[count] = '\0';
-+
-+	if (sysfs_streq(buf, "disable"))
-+		trigger = MT7996_SPECTRUM_TRIGGER_DISABLE;
-+	else if (sysfs_streq(buf, "manual"))
-+		trigger = MT7996_SPECTRUM_TRIGGER_MANUAL;
-+	else if (sysfs_streq(buf, "background"))
-+		trigger = MT7996_SPECTRUM_TRIGGER_BACKGROUND;
-+	else
-+		return -EINVAL;
-+
-+	ret = mt7996_spectrum_trigger_set(dev, trigger);
-+	if (ret)
-+		return ret;
-+
-+	return count;
-+}
-+
-+static ssize_t
-+mt7996_spectrum_trigger_read(struct file *file, char __user *user_buf,
-+			     size_t count, loff_t *ppos)
-+{
-+	struct mt7996_dev *dev = file->private_data;
-+	enum mt7996_spectrum_trigger trigger;
-+	const char *string;
-+	size_t len;
-+
-+	if (mutex_lock_interruptible(&dev->spectrum.mutex))
-+		return -ERESTARTSYS;
-+
-+	trigger = dev->spectrum.trigger;
-+	mutex_unlock(&dev->spectrum.mutex);
-+
-+	switch (trigger) {
-+	case MT7996_SPECTRUM_TRIGGER_DISABLE:
-+		string = "disable\n";
-+		break;
-+	case MT7996_SPECTRUM_TRIGGER_MANUAL:
-+		string = "manual\n";
-+		break;
-+	case MT7996_SPECTRUM_TRIGGER_BACKGROUND:
-+		string = "background\n";
-+		break;
-+	}
-+
-+	len = strlen(string);
-+	return simple_read_from_buffer(user_buf, count, ppos, string, len);
-+}
-+
-+static const struct file_operations fops_spectrum_trigger = {
-+	.read = mt7996_spectrum_trigger_read,
-+	.write = mt7996_spectrum_trigger_write,
-+	.open = simple_open,
-+	.owner = THIS_MODULE,
-+	.llseek = default_llseek,
-+};
-+
-+static int mt7996_spectrum_bw_to_mhz(enum mt7996_spectrum_bw bw, u16 *mhz)
-+{
-+	switch (bw) {
-+	case MT7996_SPECTRUM_BW_20:
-+		*mhz = 20;
-+		break;
-+	case MT7996_SPECTRUM_BW_40:
-+		*mhz = 40;
-+		break;
-+	case MT7996_SPECTRUM_BW_80:
-+		*mhz = 80;
-+		break;
-+	case MT7996_SPECTRUM_BW_160:
-+		*mhz = 160;
-+		break;
-+	case MT7996_SPECTRUM_BW_320:
-+		*mhz = 320;
-+		break;
-+	default:
-+		return -1;
-+	}
-+
-+	return 0;
-+}
-+
-+static int mt7996_spectrum_relay_emit(struct mt7996_dev *dev)
-+	__must_hold(&dev->spectrum.mutex)
-+{
-+	struct mt7996_spectrum_capture *capture = dev->spectrum.capture;
-+	u32 samples = dev->spectrum.curr.samples;
-+	u16 samplerate;
-+	u16 gain_mb;
-+	u16 bw_mhz;
-+
-+	if (WARN(mt7996_spectrum_bw_to_mhz(dev->spectrum.curr.bw, &bw_mhz),
-+		 "%s encountered unresolved bandwidth", __func__)) {
-+		return -EINVAL;
-+	}
-+
-+	samplerate = min(bw_mhz * MT7996_SPECTRUM_OVERSAMPLING,
-+			 MT7996_SPECTRUM_MAX_SAMPLERATE);
-+
-+	gain_mb = 100 * (mt7996_spectrum_band_gain_db(dev->spectrum.curr.band) +
-+			 mt7996_spectrum_gain_db[dev->spectrum.curr.gain]);
-+
-+	spin_lock_bh(&dev->spectrum.lock);
-+
-+	capture->tlv.type = MT7996_SPECTRUM_CAPTURE_TYPE;
-+	capture->tlv.length = cpu_to_be16(struct_size(capture, data, samples) -
-+					  sizeof(capture->tlv));
-+	capture->adc_bits = MT7996_SPECTRUM_ADC_BITS;
-+	capture->seq = cpu_to_le32(dev->spectrum.run.seq);
-+	capture->timestamp = cpu_to_le64(dev->spectrum.curr.timestamp);
-+	capture->capture_node = cpu_to_le32(dev->spectrum.curr.capture_node);
-+	capture->center_freq_mhz = cpu_to_le32(dev->spectrum.curr.center_freq);
-+	capture->bandwidth_mhz = cpu_to_le16(bw_mhz);
-+	capture->samplerate_mhz = cpu_to_le16(samplerate);
-+	capture->gain_mb = cpu_to_le16(gain_mb);
-+	capture->band = dev->spectrum.curr.band;
-+
-+	relay_write(dev->spectrum.relay, capture,
-+		    struct_size(capture, data, samples));
-+
-+	spin_unlock_bh(&dev->spectrum.lock);
-+
-+	return 0;
-+}
-+
-+static void mt7996_spectrum_rearm_work(struct work_struct *work)
-+{
-+	struct mt7996_dev *dev = container_of(work, struct mt7996_dev,
-+					      spectrum.rearm_work.work);
-+	unsigned long delay;
-+	u32 repeat;
-+	int ret;
-+
-+	delay = msecs_to_jiffies(MT7996_SPECTRUM_DEFAULT_DELAY_MS);
-+
-+	mutex_lock(&dev->spectrum.mutex);
-+
-+	if (dev->spectrum.trigger == MT7996_SPECTRUM_TRIGGER_DISABLE)
-+		goto out;
-+
-+	if (WARN_ON(!dev->spectrum.capture)) {
-+		dev->spectrum.trigger = MT7996_SPECTRUM_TRIGGER_DISABLE;
-+		goto out;
-+	}
-+
-+	repeat = READ_ONCE(dev->spectrum.user.repeat);
-+	if (dev->spectrum.run.seq >= repeat &&
-+	    dev->spectrum.trigger != MT7996_SPECTRUM_TRIGGER_BACKGROUND)
-+		goto err_flush_disable;
-+
-+	/* Optimistically check if capture would stop on MCU reset. */
-+	if (test_bit(MT76_MCU_RESET, &dev->mphy.state))
-+		goto err_flush_disable;
-+
-+	ret = mt7996_mcu_spectrum_capture(dev);
-+	if (ret) {
-+		delay = msecs_to_jiffies(MT7996_SPECTRUM_RETRY_DELAY_MS);
-+		dev->spectrum.run.retries++;
-+		if (ret != -EAGAIN ||
-+		    dev->spectrum.run.retries > MT7996_SPECTRUM_MAX_RETRIES) {
-+			dev_warn(dev->mt76.dev,
-+				 "spectrum: capture failed (%d), stopping after %d tries\n",
-+				 ret, dev->spectrum.run.retries);
-+			goto err_flush_disable;
-+		}
-+		goto requeue;
-+	}
-+
-+	dev->spectrum.relay_full = false;
-+	mt7996_spectrum_relay_emit(dev);
-+	if (dev->spectrum.relay_full)
-+		delay = msecs_to_jiffies(MT7996_SPECTRUM_CHANNEL_FULL_DELAY_MS);
-+
-+	dev->spectrum.run.seq++;
-+	dev->spectrum.run.retries = 0;
-+
-+requeue:
-+	queue_delayed_work(system_dfl_wq, &dev->spectrum.rearm_work, delay);
-+	goto out;
-+
-+err_flush_disable:
-+	relay_flush(dev->spectrum.relay);
-+	dev->spectrum.trigger = MT7996_SPECTRUM_TRIGGER_DISABLE;
-+
-+out:
-+	mutex_unlock(&dev->spectrum.mutex);
-+}
-+
-+void mt7996_spectrum_init(struct mt7996_dev *dev)
-+	__context_unsafe(init)
-+{
-+	struct dentry *dir = dev->debugfs_dir;
-+
-+	mutex_init(&dev->spectrum.mutex);
-+	init_completion(&dev->spectrum.all_data_arrived);
-+	INIT_DELAYED_WORK(&dev->spectrum.rearm_work,
-+			  mt7996_spectrum_rearm_work);
-+
-+	WRITE_ONCE(dev->spectrum.user.repeat, 1);
-+	WRITE_ONCE(dev->spectrum.user.samples, 256);
-+	WRITE_ONCE(dev->spectrum.user.band, 0);
-+	WRITE_ONCE(dev->spectrum.user.bw, MT7996_SPECTRUM_BW_20);
-+	WRITE_ONCE(dev->spectrum.user.gain, 1);
-+
-+	debugfs_create_file_unsafe("spectrum_repeat", 0600, dir, dev,
-+				   &fops_spectrum_repeat);
-+	debugfs_create_file_unsafe("spectrum_samples", 0600, dir, dev,
-+				   &fops_spectrum_samples);
-+	debugfs_create_file_unsafe("spectrum_gain", 0600, dir, dev,
-+				   &fops_spectrum_gain);
-+	debugfs_create_file("spectrum_available_gains", 0600, dir, dev,
-+			    &fops_spectrum_available_gains);
-+	debugfs_create_file("spectrum_band", 0600, dir, dev,
-+			    &fops_spectrum_band);
-+	debugfs_create_file("spectrum_bandwidth", 0600, dir, dev,
-+			    &fops_spectrum_bw);
-+	debugfs_create_file("spectrum_trigger", 0600, dir, dev,
-+			    &fops_spectrum_trigger);
-+}
-+
-+void mt7996_spectrum_free(struct mt7996_dev *dev)
-+{
-+	disable_delayed_work_sync(&dev->spectrum.rearm_work);
-+	mutex_lock(&dev->spectrum.mutex);
-+	dev->spectrum.dead = true;
-+	mt7996_spectrum_relay_close(dev);
-+	mutex_unlock(&dev->spectrum.mutex);
-+}
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.h b/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.h
-new file mode 100644
-index 000000000000..eaa5d5b5afdd
---- /dev/null
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.h
-@@ -0,0 +1,76 @@
-+/* SPDX-License-Identifier: BSD-3-Clause-Clear */
-+
-+#ifndef __MT7996_SPECTRUM_H
-+#define __MT7996_SPECTRUM_H
-+
-+#include <net/spectrum.h>
-+
-+#define MT7996_SPECTRUM_SUBBUF_SIZE	(17 * 1024)
-+#define MT7996_SPECTRUM_SUBBUFS		32
-+
-+enum mt7996_spectrum_bw {
-+	MT7996_SPECTRUM_BW_20 = 0,
-+	MT7996_SPECTRUM_BW_40,
-+	MT7996_SPECTRUM_BW_80,
-+	MT7996_SPECTRUM_BW_160,
-+	MT7996_SPECTRUM_BW_320,
-+	MT7996_SPECTRUM_BW_AUTO,
-+};
-+
-+enum mt7996_spectrum_trigger {
-+	MT7996_SPECTRUM_TRIGGER_DISABLE = 0,
-+	MT7996_SPECTRUM_TRIGGER_MANUAL,
-+	MT7996_SPECTRUM_TRIGGER_BACKGROUND,
-+};
-+
-+/**
-+ * MT7996_SPECTRUM_MAX_SAMPLES - maximum number of samples in a single capture
-+ */
-+#define MT7996_SPECTRUM_MAX_SAMPLES	2048
-+
-+/**
-+ * struct mt7996_spectrum_capture - spectrum data format
-+ * @tlv:                with @tlv.type being %MT7996_SPECTRUM_TYPE
-+ * @adc_bits:           number of bits of a full scale data value
-+ * @seq:                sequence number, %0 on first capture after
-+ *                      (re)triggering
-+ * @timestamp:          time since boot in nanoseconds
-+ * @capture_node:       data origin along the internal signal path
-+ * @center_freq_mhz:    frequency (MHz) the radio was tuned to
-+ * @bandwidth_mhz:      bandwidth (MHz) for which the capture was requested
-+ * @samplerate_mhz:     samplerate (MHz) of the capture
-+ * @gain_mb:            gain in mB applied before analog-digital conversion
-+ * @band:               band, one of &enum nl80211_band
-+ * @data:               raw I/Q values (signed)
-+ *
-+ * The number of I/Q pairs in @data is
-+ * ``(tlv.length -
-+ *    (sizeof(struct mt7996_spectrum_capture) -
-+ *     sizeof(struct mt7996_spectrum_tlv))) / (2 * sizeof(__le32))``.
-+ *
-+ * @seq increases on each successful capture. A gap in the sequence numbers
-+ * indicates that some captures have been dropped because the relay channel was
-+ * full due to not being read from.
-+ */
-+struct mt7996_spectrum_capture {
-+	struct spectrum_capture_tlv tlv;
-+
-+	u8 adc_bits;
-+	__le32 seq;
-+	__le64 timestamp;
-+	__le32 capture_node;
-+	__le32 center_freq_mhz;
-+	__le16 bandwidth_mhz;
-+	__le16 samplerate_mhz;
-+	__le16 gain_mb;
-+	u8 band;
-+	/* private: padding */
-+	u8 _rsv;
-+	/* public: */
-+
-+	struct {
-+		__le32 i, q;
-+	} data[];
-+} __packed;
-+
-+#endif /* __MT7996_SPECTRUM_H */
-diff --git a/include/net/spectrum.h b/include/net/spectrum.h
-index 0ef47d9aa119..04d1921837ef 100644
---- a/include/net/spectrum.h
-+++ b/include/net/spectrum.h
-@@ -15,6 +15,7 @@ enum spectrum_capture_type {
- 	ATH_FFT_SAMPLE_HT20_40,
- 	ATH_FFT_SAMPLE_ATH10K,
- 	ATH_FFT_SAMPLE_ATH11K,
-+	MT7996_SPECTRUM_CAPTURE_TYPE,
- };
- 
- struct spectrum_capture_tlv {
+Changes in v16:
+- block/blk-nvmem: read with bdev_rw_virt() instead of through the page
+  cache, which needs locks and a stable block size we cannot guarantee
+  (sashiko)
+- block/blk-nvmem: refuse a block device whose start or size is not
+  aligned to its logical block size
+- block/bdev: bdev_is_nvmem() becomes bdev_overlaps_nvmem(), an NVMEM on
+  a partition now also blocks an exclusive claim on the disk (sashiko)
+- block/bdev: test the overlap again after the get in bdev_open(), the
+  partition table may have been rescanned in between (sashiko)
+- block/blk-nvmem: refuse to register when the disk is already claimed
+  exclusively (sashiko)
+- block/genhd: register the whole disk NVMEM before bdev_add() instead of
+  taking disk->open_mutex, which could deadlock add_disk() (sashiko)
+- block/genhd, block/partitions: attach only the device tree node, not
+  the firmware node, so that the layout device can claim it (sashiko)
+- Link to v15: https://lore.kernel.org/r/20261207-block-as-nvmem-v15-0-3beab20f0f95@oss.qualcomm.com
 
+Changes in v15:
+- block/blk-nvmem: initialize the block size of the block device before
+  reading through its page cache. A block device that was never opened
+  still has the block size its inode was created with, which does not
+  necessarily divide the size of the device, and the read of the last
+  block failed with -EIO after running past the end of it (sashiko)
+- block/genhd: unregister the NVMEM device of the whole disk once the
+  disk is marked dead, instead of before the freeze. nvmem_unregister()
+  could otherwise wait for a reader that is itself waiting for an
+  unfreeze that only happens after disk->open_mutex is released (sashiko)
+- block/bdev: test bd_nvmem under disk->open_mutex, the lock it is
+  published under, rather than before claiming the block device, so that
+  an exclusive opener cannot race the NVMEM registration. bd_nvmem is now
+  only ever accessed under that mutex, so the READ_ONCE()/WRITE_ONCE()
+  pairs are gone (sashiko)
+- block/blk-nvmem: flag the firmware node of the block device as
+  initialized without a driver while it provides NVMEM cells. The block
+  device owns that node but never binds a driver to it, which left
+  fw_devlink waiting for one on behalf of the cell consumers (sashiko)
+- Link to v14: https://lore.kernel.org/r/20261201-block-as-nvmem-v14-0-3a07f4ff246c@oss.qualcomm.com
+
+Changes in v14:
+- block/blk-nvmem: read through the block device page cache instead of
+  opening the device, so that a read never takes disk->open_mutex. This
+  also drops the per-read BLK_OPEN_EXCL open, whose only purpose was to
+  keep other exclusive openers away (moved to bdev_open).
+- block/blk-nvmem: with that out of the way, register and unregister the
+  NVMEM device synchronously again. The v13 ordered workqueue is gone,
+  and so is the window in which the NVMEM device outlived the block
+  device it is a child of (sashiko)
+- block/bdev: refuse exclusive openers of a block device that provides
+  NVMEM cells, which is what the per-read exclusive open was really
+  meant to achieve. Plain openers are unaffected (Christoph)
+- Link to v13: https://lore.kernel.org/r/20261123-block-as-nvmem-v13-0-96ffe1f59332@oss.qualcomm.com
+
+Changes in v13:
+- block/blk-nvmem: defer the NVMEM registration and removal to an ordered
+  workqueue, fixing the self-deadlock on disk->open_mutex when a layout
+  driver reads the device from nvmem_register(), and the ABBA deadlock
+  between disk->open_mutex and nvmem->srcu in nvmem_unregister() (sashiko)
+- block/blk-nvmem: use bdev_fput() to yield the exclusive claim
+  synchronously instead of deferring it through fput() (sashiko)
+- block/blk-nvmem: sample the block device size when queuing the
+  registration, so that the validated value is the one handed to the
+  NVMEM core
+- Link to v12: https://lore.kernel.org/r/20261102-block-as-nvmem-v12-0-f4a2a681087d@oss.qualcomm.com
+
+Changes in v12:
+- Simplify the series and remove consumer changes (BT/Net) that will be
+  submitted separately.
+- Link to v11: https://lore.kernel.org/r/20261015-block-as-nvmem-v11-0-f890ac74f87d@oss.qualcomm.com
+
+Changes in v11:
+- Rebase on linux-next + resend
+- Link to v10: https://lore.kernel.org/r/20260806-block-as-nvmem-v10-0-be598b2a5606@oss.qualcomm.com
+
+Changes in v10:
+- block/blk-nvmem: simplify read error handling (Christoph)
+- block/blk-nvmem: verify dev_t wasn't reassigned before reading (sashiko)
+- block/blk-nvmem: drop __free() cleanup for explicit of_node_put() (Christoph)
+- block/blk-nvmem: init static nvmem_config fields at declaration (Christoph)
+- block/partitions/of: fix fwnode ref leak on skip/abort/error paths (sashiko)
+- Link to v9: https://lore.kernel.org/r/20260730-block-as-nvmem-v9-0-f72935817dbf@oss.qualcomm.com
+
+Changes in v9:
+- Add nvmem support for partition blocks, not only disk (Christoph)
+- Prevent concurrent exclusive access to the block device on read (Christoph)
+- Add comment about nvmem being a side channel for block device access (Christoph)
+- Link to v8: https://lore.kernel.org/r/20260703-block-as-nvmem-v8-0-98ae32bfc49a@oss.qualcomm.com
+
+Changes in v8:
+- block: Fix bdev->bd_nvmem on registering failure (sashiko)
+- net: of_net: of_get_nvmem_eui48() now also rejects all-ones cells (sashiko)
+- Bluetooth: mgmt: account for HCI_QUIRK_USE_BDADDR_NVMEM in
+  is_configured() and get_missing_options() (sashiko)
+- Reword blk-nvmem KCONFIG help text to satisfy checkpatch
+- Link to v7: https://lore.kernel.org/r/20260701-block-as-nvmem-v7-0-3fe8205ef0a8@oss.qualcomm.com
+
+Changes in v7:
+- Rework bindings/dts so that the eMMC boot partition can be a nvmem fixed-layout
+  and not a child of fixed-partition. (Rob)
+- Add Support for fixed-layout as the nvmem device node itself
+- Remove "block: partitions: of: Skip child nodes without reg property"
+  This is no more required in this series and will be submitted separately (Rob)
+- Add missing linux/cleanup.h and linux/device.h includes (Bartosz)
+- simplify nvmem_register() error path using dev_err_probe() (Bartosz)
+- nvmem_device forward declaration to blk_types.h (Bartosz)
+- Add hci_dev_get_bd_addr_from_nvmem() kernel-doc for return value (Piotr)
+- Link to v6: https://lore.kernel.org/r/20260629-block-as-nvmem-v6-0-f02513dcd46d@oss.qualcomm.com
+
+Changes in v6:
+- blk_nvmem_add() returns int, error properly propagated (Bartosz)
+- Redundant if (bdev->bd_nvmem) guard removed in blk_nvmem_del() (Bartosz)
+- Size guard changed from UINT_MAX → INT_MAX to avoid signed overflow in config.size (sashiko)
+- BLK_OPEN_RESTRICT_WRITES removed from blk_nvmem_reg_read() (sashiko)
+- Link to v5: https://lore.kernel.org/r/20260612-block-as-nvmem-v5-0-95e0b30fff90@oss.qualcomm.com
+
+Changes in v5:
+- Fixed ath10k binding issue + extended commit message (Krzysztof)
+- Moved blk-nvmem handling to block core instead of a class_interface
+  This allows correct/robust integration with block device life cycle (Bartosz).
+- block: partitions: of: Skip child nodes without reg property (sashiko)
+- Link to v4: https://lore.kernel.org/r/20260609-block-as-nvmem-v4-0-45712e6b22c6@oss.qualcomm.com
+
+Changes in v4:
+- Fix squash issue (dts commit incorrectly squashed) (Konrad)
+- Use devres for nvmem resources (Bartosz)
+- use __free() destructor helper when possible (Bartosz)
+- Fix value return checking for bdev_file_open_by_dev
+- Link to v3: https://lore.kernel.org/r/20260608-block-as-nvmem-v3-0-82681f50aa35@oss.qualcomm.com
+
+Changes in v3:
+- Fixed missing 'fixed-partitions' compatible in partition (Rob)
+- Fixed clashing nvmem cells, document calibration along mac (Sashiko)
+- Remove workaround to handle dangling nvmem references after
+  unregistering, this is a generic nvmem framework issue handled
+  in Bartosz's series:
+   https://lore.kernel.org/all/20260429-nvmem-unbind-v3-0-2a694f95395b@oss.qualcomm.com/
+- Validate mac (is_valid_ether_addr) before copying to output buffer
+- Link to v2: https://lore.kernel.org/r/20260507-block-as-nvmem-v2-0-bf17edd5134e@oss.qualcomm.com
+
+Changes in v2:
+- Fix example nvmem-layout cells to use compatible = "mac-base"
+- Squash WiFi MAC and Bluetooth BD address consumer patches into the nvmem layout patch
+- Fix possible use-after-free in blk-nvmem: bnv (nvmem priv) linked to nvmem lifetime
+- Simplify nvmem-cell-names from items: - const: to plain const:
+- Factor out common NVMEM EUI-48 retrieval logic
+- Reorder changes
+- Link to v1: https://lore.kernel.org/r/20260428-block-as-nvmem-v1-0-6ad23e75190a@oss.qualcomm.com
+
+---
+Loic Poulain (2):
+      block: partitions: of: Attach partition fwnode to the block device
+      block: implement NVMEM provider
+
+ MAINTAINERS               |   1 +
+ block/Kconfig             |  11 +++
+ block/Makefile            |   1 +
+ block/bdev.c              |  12 ++++
+ block/blk-nvmem.c         | 175 ++++++++++++++++++++++++++++++++++++++++++++++
+ block/blk.h               |  24 +++++++
+ block/genhd.c             |  13 +++-
+ block/partitions/check.h  |   1 +
+ block/partitions/core.c   |  29 +++++++-
+ block/partitions/of.c     |   3 +
+ include/linux/blk_types.h |   4 ++
+ 11 files changed, 268 insertions(+), 6 deletions(-)
+---
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+change-id: 20260428-block-as-nvmem-4b308e8bda9a
+
+Best regards,
 -- 
-2.47.3
+Loic Poulain <loic.poulain@oss.qualcomm.com>
 
 
