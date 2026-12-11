@@ -2,105 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71ECB606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7FA1606A6A9
 	for <ath10k@archiver.kernel.org>; Fri, 11 Dec 2026 15:37:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TAj5xc2b;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=it08dmJe;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YpnHx++M
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j/p0DdA5;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MbHdaM5g;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YINF1Hlm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=J0YX85mcgmHImi69pbmwKpHj4x5QE76TKI3XCEmOAQk=; b=TAj5xc2bM8p+fB
-	U8ejSxNutCTT6jKPLzEUu8IsHOtM5D9X2xItMzNzKVOS9/mGDDL9JfgtRgrX8W4MnM1CSW9SlVJfJ
-	SisVHN0Psw3QKBKY9jQIzzEe0RMy8qjtKj236y99JF9xLuhgBxbvAKA7Ea/ssISLmFRdAzmFIZuv0
-	K4sJ8gzxp5l7JlHkOnAZAKugPH0U7qInvlEp26NcmP12Ep9RDwBXZYcx7Qu8sEh396a8y8o9leN1+
-	3RLOujMVw6krOWsP8z7AMuVQgRGRGvkoJXMBpgR/73fKSRyqKTKib5eLMxiYZ9HGXBO9C1oVdNP0/
-	XN7fuHxCPO4DTj1OFLtA==;
+	List-Owner; bh=ZGCrCFsqFt4/+qrbDWunk4J8Up4V5Mi0PBrK0eCXlSA=; b=j/p0DdA5i8o34S
+	JGSk9A48cB8pBLuBqTke+V4Ac5z+IxRwC8hCdxBAEr3yA/tpenJBtzg4bo/TzfDAF8qsx4rEdPFkv
+	AFwj5iN9hhvgY628nZ14rB1evqjkZiHpdYmfhYP/3AlyNkDMU77jR6AEg+D/OnxfXysAEMAd8dj4N
+	r5oeMOSdmhTcl1fw76P3b07Crp+d1XoQNAJ6xMuqk9j0iN3e7BoZdvtd7OR9CCa65t62Ko8ISyK6d
+	+uMAtXnE5yIi+U7FWKPOsBPLHGu7jZqSmGIwZuwCNEwwJIxFS8DLRgX19t0We3nEJs4iAea+wk+UK
+	ToMxlZZ9Ksir3KXq9mYw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc2gx-00000001BcF-0Rcn;
-	Fri, 11 Dec 2026 15:37:51 +0000
+	id 1xc2gt-00000001BZN-3wO0;
+	Fri, 11 Dec 2026 15:37:47 +0000
 Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc2gu-00000001BZO-1NDP
+	id 1xc2gr-00000001BXk-14dL
 	for ath10k@lists.infradead.org;
-	Fri, 11 Dec 2026 15:37:50 +0000
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBEvaAB140978
-	for <ath10k@lists.infradead.org>; Fri, 11 Dec 2026 15:37:47 GMT
+	Fri, 11 Dec 2026 15:37:46 +0000
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBEvUmH3775333
+	for <ath10k@lists.infradead.org>; Fri, 11 Dec 2026 15:37:44 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	J0YX85mcgmHImi69pbmwKpHj4x5QE76TKI3XCEmOAQk=; b=it08dmJeRbiLDOcc
-	bTQGQeG1w1gHUle1SgDjbBnEmfFRNE8R97GtobWNZOOVdufGuk+qeDLbnxXCOrty
-	ZrIn5gYKiGcY2C5qYwVoKqiiHhlvxA5FmVlziLomV8nCKxqswRjGf6oUlfldTZzZ
-	JGNOozQSMo1nktf1nDx/mJQ5jafkpKk8AgYiaFhdghL+fU/BRvafgol9J989Wlr6
-	Vcwv3Cp4QHOOKPEfs5cNWHplRIB605JDb7rz18eCNeNFUhyusfwSXWGz1T1x5bMa
-	x/gFbLahwh5b08AlHGJoG3JbCTQ7ygIRWjMGzcrVub4W1HJ70hl5UjPx4hTTfAYG
-	HVKj+Q==
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg2hdbwh3-1
+	ZGCrCFsqFt4/+qrbDWunk4J8Up4V5Mi0PBrK0eCXlSA=; b=MbHdaM5g71ai+EAM
+	of0EjHhXC9/xEjHDWlHviU4a7/IYpPT+Xy0fXog1u70crYvkmu3/WM5UVgzICYDe
+	QPLKSbCeS3F1q4x5XsxdL1zOO1yAwGVAa2DJBxPcGjIt4/e+PKwtB5h6FMMsYmn0
+	L7T13+owGAxjpq2Z4lZdvQuBFgcgKRNA80EgXuNssreZcaBvxSIdrmi54XH2yDzj
+	n0kXeiGyrkuVx4F5gHXF0r5aFT7LgBnEXNQhG9JM/wHyzHQaoE1OkME81YuLN8Le
+	fbFo4Kf13bMneMAdt13wSz3vNhA2nzsU2I/nkw827loTxwzwPVrVJk1Leqvnbeiv
+	0aEcqA==
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg3hw3m36-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <ath10k@lists.infradead.org>; Fri, 11 Dec 2026 15:37:46 +0000 (GMT)
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55d2bde4c78so17397951cf.1
-        for <ath10k@lists.infradead.org>; Fri, 11 Dec 2026 07:37:46 -0800 (PST)
+	for <ath10k@lists.infradead.org>; Fri, 11 Dec 2026 15:37:44 +0000 (GMT)
+Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-9212d968d19so17991886d6.3
+        for <ath10k@lists.infradead.org>; Fri, 11 Dec 2026 07:37:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797003466; x=1797608266; darn=lists.infradead.org;
+        d=oss.qualcomm.com; s=google; t=1797003464; x=1797608264; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=J0YX85mcgmHImi69pbmwKpHj4x5QE76TKI3XCEmOAQk=;
-        b=YpnHx++MkjK98BUyeYveL/lE1Y4j+rXtzI78+p0cpJq2QKlkM7QNwSUJv6c044APGb
-         M0rwab0UNS6SX3KPlFG47AIvYk+NdVl2o3qLD3dX1gkpQY3pHveHXJe906O6OcZLTx/q
-         qpPdDZ7Xl3U8vR9FS0638loY/lNmTRyY0w93dhcob+rBblRxE30NKkcVnEXv8WSg/gd2
-         bztJ0xES0tqzDTxX4oAqevRnuKThwlWUdnf5Phwa18Z3QA8UDTyfJ9M4AWseVBrp1h7C
-         mWcJter1TLs3xtsrj9iwqE51geQqvkk5CMiiq05PT7IYAChmA74cwScxykGbZ44pXtj6
-         334g==
+        bh=ZGCrCFsqFt4/+qrbDWunk4J8Up4V5Mi0PBrK0eCXlSA=;
+        b=YINF1HlmkeXyuDHBLRJ6vOl5CjDQb1yR05BmRCovxrF1RuDJBSxfWunCOeKZYHkUAR
+         kUBQwPBzvp4iJcvum37LzOv6Ul2ly+7cua74gJge4waOizy4EkWL8MDio5xE7dgMXySu
+         pQXx98+HgNoiUlp+B3kwxekT4g/WjqvlgMRZyIPemOAYgXLBMCF3LfJMlx4Nfqa4MB8Y
+         o4AE6GSn7A8I7IJAOgsQHskhfZnHgA3VPJRXOWeQ13x4JIL1oyhzRNTLqR55oleLQ7jD
+         fGrt5vPMFss+YI5qdUCfD1ESA+2Xla2HBr8FjuzU4vkuIcRnqeEU5LLLgmMjEYC4cSxw
+         J2Dw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797003466; x=1797608266;
+        d=1e100.net; s=20260707; t=1797003464; x=1797608264;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=J0YX85mcgmHImi69pbmwKpHj4x5QE76TKI3XCEmOAQk=;
-        b=YP2fpQhGtkPS1untXeFVAZT6IDLvI+KrVJTV8w9eldJXksO+6me/Nma04iECBQ5kYc
-         M1ADYp5c+BZjz98NRFOa2+qiFNCswNEBWwUSKIjvD9BogylxrEUshe2WTsH8rgMMlina
-         r0uKp456GpkxoEv/5jJDk4C3NtNqsQjnNF58hDv3egHrpYVGgP4yW6BynWqWuQnZRCch
-         1iMjErg3wiK2YEFvPfqCh8JPo3rEAeMlOmUrnEo378KO2Nyc3VfRcy+YsJwkrUPRZFmN
-         C1mQMjkszy0lxMVTUZ3q9/QxrTLVQotAlQhMo83RKSn5GNhzGZU8bE0AaOnoYuXkc333
-         wc9Q==
-X-Forwarded-Encrypted: i=1; AL+hErEDsVT1grDM03m0fSoXpcAjr8U4ToH5GD/lqGI1ZsyWhLs0yX9Po6Ah5uFpWYSoeuccj3GJh10=@lists.infradead.org
-X-Gm-Message-State: APuU4Z/2Z3WiR3mA/JHymIs90d3ZR8mldcM1fEgnRMMK9EDu6wNefBCT
-	Lk7MjVkEnFwDK1SCPy9fvUYwEvvUAAb65Z38yOOUyNmUikooFLhH/bEWPk5EW6MUqEGQn+DC7he
-	6vOas9H+OdpU/KXh7W66RT60qTm6dSwXB6Gv1WeSsFAbsHEZ1XwDW8ZcUj7PsKarQ
-X-Gm-Gg: AZFdTZcV8tbGBY6CWD6xDKIxS+uxKzTXZ5KhQTf1ueDSVE7dWYGbD2j+YCtupcWwSwd
-	X5Xizy0Czsg/ZiPNhyu64zMf75MlYKLKnACL78IoSkzWDZoX9OnetHGVHcw/AumCS0mC6DETnYh
-	NjghgYFk/8XaXu4NQsaWLc9l+5m29C+CTCmWdb7xiryDqumHTIonuj656GgIJZeWd3JeqmB8rae
-	OoI9ueB3P7+QLvOykQ61jfWSFnTxk7JWR1PT/uO8ixVswJTqaQJoG95UB/+T1FRVL7HWx3j803A
-	M8cz1XxsBFUiqSRKk6sN8Ay51yXM8Xq4XH5NMUgXTxXkrqCpl+CwfKAYPb023j1OSCB6pjROxvi
-	YR67ovUIH3ZEu93mT5kYVbYZzYC+6gygSrudn73PhZO1CMggJcL7eEZalN6cygM2AFPakkfX06k
-	o57nvCWOpcedx7TRUqAa2lDXUXqgbd9YHgDwQ8d5gLUuQeTs+9hPo9xsfYGQS/oA51bVXjeNMYb
-	r1ibS4R+L6WaQ3A09eEX8MWg+zJbLIwB0gNEpI=
-X-Received: by 2002:a05:622a:60a:b0:535:a5fb:645b with SMTP id d75a77b69052e-55e9922351dmr50021181cf.70.1797003465985;
-        Fri, 11 Dec 2026 07:37:45 -0800 (PST)
-X-Received: by 2002:a05:622a:60a:b0:535:a5fb:645b with SMTP id d75a77b69052e-55e9922351dmr50020491cf.70.1797003465312;
-        Fri, 11 Dec 2026 07:37:45 -0800 (PST)
+        bh=ZGCrCFsqFt4/+qrbDWunk4J8Up4V5Mi0PBrK0eCXlSA=;
+        b=VPEal+kvlOIZBPrEFFAlztx5qYGDPFEokjjZgbY94dbdifeHSpMcklKmuW54QCK5Vo
+         FTmkPHW3pRdS/euDWdXqtzEGo3JRLNCYzTz/iPz87oYPS0YsKOdZ31QsZxvTisrAn/Vf
+         in/bXkSgnC2l23C6kj/LHb3ecVxwzsQg8PI2f7lCK70jpYw3F5/5ocYRcziYGaoIa/ln
+         vwPFbfpHvv6SfUvD+Z12QAAp2aRT6cZ7WI6h3+soUYQXI0SLDT3WQBaSYN38M4qVE+kI
+         J8boB1vsb/X/Pjtw3KE7JjTU3cDjy+ElCNdZztfzIg6oVobrebOJjtU43TtE/sPbim7j
+         DrEg==
+X-Forwarded-Encrypted: i=1; AL+hErFehukERW8qjDPFfMnc0y8GqOOEhOO2RlHTM1ci6xkWCbTAmdT7JxTNIuGkM5YCCTHFV2tFZgA=@lists.infradead.org
+X-Gm-Message-State: APuU4Z/UZHJ1ZP/ffaqlPOir88g5kuI5MnER1fcHr3EHUGhLy9ZasMh8
+	DuB8fCvAmtsnduQxp8b7qH0bPgp44WkUIb/E7P+DtrXKYLvrGiTVxMSSz44NYm48RTq21SB3mXc
+	lCQQ26lEOusIz3UcRRi+lcy5LPNc8tp6BI3c+A3v5MLeVfovl7P1HZIvbInZNtRrW
+X-Gm-Gg: AZFdTZfYXoHbKMdfheZlIL51RXM5FnzjwItnIiR24dvki21CW9EGUDlP16bv96vQGb2
+	76y/slACYHgwT2Q6dUCNhaYgZCLBq1H7Fl5sitEcqh8pZz1Ylpru6Lq0eIbBqu05CxLZLOXIZja
+	Nzp4fFQbCiIwZBIl8UAH/2ljv5TeFsXsTwOExNC5M23y3XWymBZzLkqKY65z24NtlAXSHfdVHAR
+	LM7RfFBUbVU0rLQkdLdKlvgOlltxAidT65LjKMWytBdJM97fnF3hnMXleKS6i0iQY+WdItqtT64
+	+CJUuxvDoDsalRbcTbe+d1OUTt8cABaKYuf3nj2el8sLbn/4KFktcFH1YcO+79EZk6aUZoeLz/C
+	knPBCb3IMWSjs7FMKUcDvfHIg3z9NhvfjuBYVHnSJhlL5pKMru2q9ZpeTTmGORlwbaxMvYoreVK
+	MULPjF4KfDLC6hCjLjSxXe8yT6IZNxSkzcoOnTFna6cagodL8UrMpko7VPfeVHdn/QyY8bZmLdt
+	8DR9TYI9VsCPvfna5tXW/Y3++3tdudC5nPiMu8=
+X-Received: by 2002:ac8:5d07:0:b0:55d:3721:873c with SMTP id d75a77b69052e-55e990a6349mr57862011cf.34.1797003463539;
+        Fri, 11 Dec 2026 07:37:43 -0800 (PST)
+X-Received: by 2002:ac8:5d07:0:b0:55d:3721:873c with SMTP id d75a77b69052e-55e990a6349mr57861631cf.34.1797003463081;
+        Fri, 11 Dec 2026 07:37:43 -0800 (PST)
 Received: from QCOM-eG0v1AUPpu.na.qualcomm.com ([2a01:e0a:830:450:34e1:94a5:f7e3:6faa])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d06564c1sm95410366b.3.2026.12.11.07.37.43
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d06564c1sm95410366b.3.2026.12.11.07.37.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 07:37:44 -0800 (PST)
+        Fri, 11 Dec 2026 07:37:42 -0800 (PST)
 From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 16:37:38 +0100
-Subject: [PATCH v17 2/2] block: implement NVMEM provider
+Date: Fri, 11 Dec 2026 16:37:37 +0100
+Subject: [PATCH v17 1/2] block: partitions: of: Attach partition fwnode to
+ the block device
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-block-as-nvmem-v17-2-ffddcc5eeb74@oss.qualcomm.com>
+Message-Id: <20261211-block-as-nvmem-v17-1-ffddcc5eeb74@oss.qualcomm.com>
 References: <20261211-block-as-nvmem-v17-0-ffddcc5eeb74@oss.qualcomm.com>
 In-Reply-To: <20261211-block-as-nvmem-v17-0-ffddcc5eeb74@oss.qualcomm.com>
 To: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
@@ -134,36 +135,36 @@ Cc: linux-mmc@vger.kernel.org, devicetree@vger.kernel.org,
         Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
         Christoph Hellwig <hch@lst.de>
 X-Mailer: b4 0.14.2
-X-Proofpoint-GUID: ig9n1fZ8bwYGZo2l1fVCAVrPCvd8QaYN
-X-Authority-Analysis: v=2.4 cv=RYUFmFtv c=1 sm=1 tr=0 ts=6b1c18cb cx=c_pps
- a=WeENfcodrlLV9YRTxbY/uA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA2MiBTYWx0ZWRfX88avzwMhmUNw
+ WIgg5bZoKRm6an5FbAhgx2QWhW0VtEthZ5mpcXdggn53szDFv6i3jlXGo5yBUpgVNVdv0ZE7kdn
+ mgd0b7lXwQHxjOa+G1l2K2U4yO2qbpWxz+vwhdlik+DN7gPmpjti64AH1Q+e1p/ImBWkroBdDvz
+ UDEx2tW1NCTnDwtlFRL35KoW0yRRUzhQLoWQRqYGXYxA2lqByPeKkVGt81xs8OCJbr3j0ZLXsjg
+ SoTTt5jg90vs3aS41Mfjh2tARH4BI63VdEu0Dg7Ms9DQ5qwyw6mwThPKVioG8BY3Z5BnyEwBgcW
+ ioI0HeqhrEk0+BsBJkbnUXIX4HY080p+ZiBGfj8l8xUDbwkaGSMMSMEG9iA3rGMkcFhn3ISp3ZU
+ W1eQSj8Vqzl8ryEyVHoUSOxu4BJXjZIQi9S4P//vsuv794Uqy+MkV20CaPGRxRqTrXqc3qa8U68
+ AlHNEeYwkOdhtkH3zxg==
+X-Authority-Analysis: v=2.4 cv=ecCo7LEH c=1 sm=1 tr=0 ts=6b1c18c8 cx=c_pps
+ a=UgVkIMxJMSkC9lv97toC5g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
- a=VwQbUJbxAAAA:8 a=VT4XjZGOAAAA:8 a=tfOvsPX-sqMvlN_Jc7wA:9 a=QEXdDO2ut3YA:10
- a=kacYvNCVWA4VmyqE58fU:22 a=6CpsfURP9XNmmWg3j1mJ:22
-X-Proofpoint-ORIG-GUID: ig9n1fZ8bwYGZo2l1fVCAVrPCvd8QaYN
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA2MiBTYWx0ZWRfX3a9WVqLzEEo2
- +l1vIeMWU/aH50D+wodgE9j2sx0NJQu2QvQe7FT3V2XElBuWj07A07e64PvrQkJP7NgO6uGzN7w
- JpXhmFF2OobMhOB/Q0y6ZRXr2hoNr33B3oEx0s/i/3QadDYmYNbwixrK1uOabNIO726YMxH6k42
- 8FNO348ouG/2ZDy3HBCp5B4dMn9oLAox3EL3ApAHLZ63FZtZABsefItuHPXBrl3o8o/yT8w0HWQ
- K48K831HAS2II1Adt1ghmv/SwowmhbyXQZsLCtgAM2hPjH2IfWgyOnQ8uyj+ZtqW4PwtUUvv2Mb
- s5C+mXghcKzXw4v57JdI2TJxekxsDEYHxyEoMRF/eJWGqfc/dYDw2Bz1w+aU9bu3ZcAI1Ez7IPp
- dpBbV2oaUfOUAHbeVZ5I2tyajininjRg/LkfoLOEpVHjxlZ06RX0xMeveeexPPyb6TmMc3/Hwwd
- 7VVD0dnmhM+7IuB5ZdA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA2MiBTYWx0ZWRfX+wpKbIBkCd87
- zdFtLjmIyha2xKcneegJ3/z7hZnofXII3cRWC6TuuSoiGB+DMciPIuLYTMhJwl6eEwp4MtQqLsw
- bd2wuk1RMnuCS5fAp6uuXwvsnEnVlvA=
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=1F9jiJWphyhxmvBvXugA:9 a=QEXdDO2ut3YA:10
+ a=1HOtulTD9v-eNWfpl4qZ:22
+X-Proofpoint-ORIG-GUID: C4QeGDNIUct6IzUs-vxkEwhkKD-GoXPD
+X-Proofpoint-GUID: C4QeGDNIUct6IzUs-vxkEwhkKD-GoXPD
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA2MiBTYWx0ZWRfX2cwffvch2kjU
+ W8Pzwk8BuJ7WW5jrjhE5PLQgkj97inWhJYph7WP2WdPIBtIWTOxXocbH/4Phuy6+XDH3INtbxV8
+ MdggWFszb5VK96gFs8VhHxivEEP/1mc=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_03,2026-12-11_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0 clxscore=1015
- impostorscore=0 adultscore=0 suspectscore=0 priorityscore=1501 spamscore=0
+ lowpriorityscore=0 impostorscore=0 bulkscore=0 clxscore=1015 spamscore=0
+ malwarescore=0 priorityscore=1501 phishscore=0 adultscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110062
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_073748_498755_D88B772A 
-X-CRM114-Status: GOOD (  34.16  )
+X-CRM114-CacheID: sfid-20261211_073745_445808_EF07744F 
+X-CRM114-Status: GOOD (  25.30  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: ath10k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -175,457 +176,160 @@ List-Help: <mailto:ath10k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath10k>,
  <mailto:ath10k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath10k" <ath10k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-24.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On embedded devices using an eMMC it is common that one or more partitions
-on the eMMC are used to store MAC addresses and Wi-Fi calibration EEPROM
-data. Allow referencing the partition in device tree for the kernel and
-Wi-Fi drivers accessing it via the NVMEM layer.
+The OF partition parser reads offset, size and label from each
+"fixed-partitions" child node but does not associate that node with the
+resulting partition block device. As a result a partition has no
+of_node, unlike the whole-disk device which gets its firmware node via
+add_disk_fwnode().
 
-NVMEM is registered for a block device whose OF node describes an NVMEM
-layout, either via an "nvmem-layout" child or by being a "fixed-layout"
-node itself (e.g. an eMMC boot partition associated through its mmc-card
-node). It is a read-only side channel onto a block device that stays fully
-usable in non-exclusive mode. Consumers looking up a cell before the
-provider shows up get -EPROBE_DEFER from the NVMEM core.
+Carry the partition's device tree node through the parser and attach it
+to the partition's block device, mirroring the whole-disk case. Only the
+device tree node is attached, not the firmware node: no driver ever binds
+to a partition, so it must not claim the node, which a device that does
+bind one may need, such as an NVMEM layout described by that node.
 
-Exclusive openers are turned away with -EBUSY, a device described as an
-NVMEM provider is not a filesystem, md or dm member. The whole disk
-overlaps every partition, so an NVMEM on a partition also refuses
-exclusive access to the disk. Resizing such a partition is refused as
-well, as the size of the NVMEM device is fixed when it is registered.
+This lets consumers describe per-partition properties in the device tree
+(for example an NVMEM layout on a partition node) and look them up
+through the partition device.
 
-Reads go directly to the device with bdev_rw_virt(), rounded out to the
-logical block size, as serving them from the page cache would require the
-inode and mapping invalidate locks and a stable block size that only an
-opener can guarantee. That also rules out kernel_read(), which needs a
-struct file and so an open of the block device, taking disk->open_mutex,
-and possibly deadlocking with NVMEM registration and removal.
+No functional change for existing users, partitions without a matching
+device tree node simply get a NULL of_node.
 
+Reviewed-by: Ulf Hansson <ulfh@kernel.org>
 Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 ---
- MAINTAINERS               |   1 +
- block/Kconfig             |  11 +++
- block/Makefile            |   1 +
- block/bdev.c              |  12 ++++
- block/blk-nvmem.c         | 175 ++++++++++++++++++++++++++++++++++++++++++++++
- block/blk.h               |  24 +++++++
- block/genhd.c             |  13 +++-
- block/partitions/core.c   |   7 ++
- include/linux/blk_types.h |   4 ++
- 9 files changed, 245 insertions(+), 3 deletions(-)
+ block/partitions/check.h |  1 +
+ block/partitions/core.c  | 22 +++++++++++++++++++---
+ block/partitions/of.c    |  3 +++
+ 3 files changed, 23 insertions(+), 3 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 8eaabe2747c5d95bd1b4d913106f6f720b61e69b..a8049acb2f8806420f53de8137c7ae76da546b62 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -20482,6 +20482,7 @@ S:	Maintained
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/srini/nvmem.git
- F:	Documentation/ABI/stable/sysfs-bus-nvmem
- F:	Documentation/devicetree/bindings/nvmem/
-+F:	block/blk-nvmem.c
- F:	drivers/nvmem/
- F:	include/dt-bindings/nvmem/
- F:	include/linux/nvmem-consumer.h
-diff --git a/block/Kconfig b/block/Kconfig
-index 70e4a66d941ff66ecb0ec34f4f7eff7fd1e4be40..4899ad572c71ffdbb62460d57623216254893ddc 100644
---- a/block/Kconfig
-+++ b/block/Kconfig
-@@ -209,6 +209,17 @@ config BLK_INLINE_ENCRYPTION_FALLBACK
- 	  by falling back to the kernel crypto API when inline
- 	  encryption hardware is not present.
- 
-+config BLK_NVMEM
-+	bool "Block device NVMEM provider"
-+	depends on OF
-+	depends on NVMEM
-+	help
-+	  Allow block devices (or partitions) to act as NVMEM providers,
-+	  exposing factory-provisioned data such as MAC addresses or Wi-Fi
-+	  calibration blobs to the drivers that consume them. This is
-+	  typically used on embedded devices where such data is stored in a
-+	  dedicated area of an eMMC, instead of a separate EEPROM or OTP.
-+
- source "block/partitions/Kconfig"
- 
- config BLK_PM
-diff --git a/block/Makefile b/block/Makefile
-index e7bd320e3d6971a8abf584f5de42776bb54e8216..826af86edce4e86eceb06c744e740abd0cab139f 100644
---- a/block/Makefile
-+++ b/block/Makefile
-@@ -39,3 +39,4 @@ obj-$(CONFIG_BLK_INLINE_ENCRYPTION)	+= blk-crypto.o blk-crypto-profile.o \
- 					   blk-crypto-sysfs.o
- obj-$(CONFIG_BLK_INLINE_ENCRYPTION_FALLBACK)	+= blk-crypto-fallback.o
- obj-$(CONFIG_BLOCK_HOLDER_DEPRECATED)	+= holder.o
-+obj-$(CONFIG_BLK_NVMEM)		+= blk-nvmem.o
-diff --git a/block/bdev.c b/block/bdev.c
-index 80a5c0ac4c5abeacf002cc372d3b1d89d1269994..945fd28883258c287a67d66ee3eaa616332500b3 100644
---- a/block/bdev.c
-+++ b/block/bdev.c
-@@ -981,6 +981,8 @@ int bdev_open(struct block_device *bdev, blk_mode_t mode, void *holder,
- 	if (!try_module_get(disk->fops->owner))
- 		goto abort_claiming;
- 	ret = -EBUSY;
-+	if (holder && bdev_overlaps_nvmem(bdev))
-+		goto put_module;
- 	if (!bdev_may_open(bdev, mode))
- 		goto put_module;
- 	if (bdev_is_partition(bdev))
-@@ -989,6 +991,11 @@ int bdev_open(struct block_device *bdev, blk_mode_t mode, void *holder,
- 		ret = blkdev_get_whole(bdev, mode);
- 	if (ret)
- 		goto put_module;
-+	/* the partition table may have been rescanned by the get above */
-+	if (holder && bdev_overlaps_nvmem(bdev)) {
-+		ret = -EBUSY;
-+		goto put_bdev;
-+	}
- 	bdev_claim_write_access(bdev, mode);
- 	if (holder) {
- 		bd_finish_claiming(bdev, holder, hops);
-@@ -1023,6 +1030,11 @@ int bdev_open(struct block_device *bdev, blk_mode_t mode, void *holder,
- 	bdev_file->private_data = holder;
- 
- 	return 0;
-+put_bdev:
-+	if (bdev_is_partition(bdev))
-+		blkdev_put_part(bdev);
-+	else
-+		blkdev_put_whole(bdev);
- put_module:
- 	module_put(disk->fops->owner);
- abort_claiming:
-diff --git a/block/blk-nvmem.c b/block/blk-nvmem.c
-new file mode 100644
-index 0000000000000000000000000000000000000000..6ee58aa0d06953c9bb3a7a62d076043eb3891849
---- /dev/null
-+++ b/block/blk-nvmem.c
-@@ -0,0 +1,175 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * block device NVMEM provider
-+ *
-+ * Copyright (c) 2024 Daniel Golle <daniel@makrotopia.org>
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ *
-+ * Useful on devices using a whole disk or a partition (e.g. an eMMC boot
-+ * partition) to store MAC addresses, Bluetooth addresses or Wi-Fi
-+ * calibration EEPROM data.
-+ *
-+ * The NVMEM device is a read-only side channel onto a block device. It never
-+ * opens or claims the device, so non-exclusive users keep working. Exclusive
-+ * access is refused while the NVMEM device exists (-EBUSY).
-+ */
-+
-+#include <linux/bio.h>
-+#include <linux/blkdev.h>
-+#include <linux/device.h>
-+#include <linux/nvmem-provider.h>
-+#include <linux/of.h>
-+#include <linux/slab.h>
-+
-+#include "blk.h"
-+
-+static int blk_nvmem_reg_read(void *priv, unsigned int from,
-+			      void *val, size_t bytes)
-+{
-+	struct block_device *bdev = priv;
-+	unsigned int bsize = bdev_logical_block_size(bdev);
-+	size_t bufsize = max_t(size_t, bsize, PAGE_SIZE);
-+	loff_t size = bdev_nr_bytes(bdev);
-+	loff_t pos = from;
-+	void *buf;
-+	int ret = 0;
-+
-+	if (bytes > size || pos > size - bytes)
-+		return -EIO;
-+
-+	buf = kmalloc(bufsize, GFP_KERNEL);
-+	if (!buf)
-+		return -ENOMEM;
-+
-+	while (bytes) {
-+		loff_t start = round_down(pos, bsize);
-+		size_t offset = pos - start;
-+		size_t len = min(bytes, bufsize - offset);
-+
-+		ret = bdev_rw_virt(bdev, start >> SECTOR_SHIFT, buf,
-+				   round_up(offset + len, bsize), REQ_OP_READ);
-+		if (ret)
-+			break;
-+
-+		memcpy(val, buf + offset, len);
-+
-+		val += len;
-+		pos += len;
-+		bytes -= len;
-+	}
-+
-+	kfree(buf);
-+
-+	return ret;
-+}
-+
-+/*
-+ * Test whether claiming @bdev exclusively would conflict with an NVMEM device,
-+ * the whole disk overlaps every partition, partitions do not overlap each other.
-+ */
-+bool bdev_overlaps_nvmem(struct block_device *bdev)
-+{
-+	struct gendisk *disk = bdev->bd_disk;
-+	struct block_device *part;
-+	unsigned long idx;
-+
-+	lockdep_assert_held(&disk->open_mutex);
-+
-+	/* Is the part already exported as NVMEM or part of a NVMEM disk? */
-+	if (bdev_is_partition(bdev)) {
-+		part = xa_load(&disk->part_tbl, bdev_partno(bdev));
-+
-+		return (part && part->bd_nvmem) || bdev_whole(bdev)->bd_nvmem;
-+	}
-+
-+	/* Is there an NVMEM anywhere on this disk? */
-+	xa_for_each(&disk->part_tbl, idx, part)
-+		if (part->bd_nvmem)
-+			return true;
-+
-+	return false;
-+}
-+
-+/* Register @bdev as an NVMEM device if the device tree describes it as one */
-+void blk_nvmem_add(struct block_device *bdev)
-+{
-+	struct device *dev = &bdev->bd_device;
-+	struct device_node *np = dev_of_node(dev);
-+	unsigned int bsize = bdev_logical_block_size(bdev);
-+	loff_t size = bdev_nr_bytes(bdev);
-+	struct nvmem_config config = {
-+		.id		= NVMEM_DEVID_NONE,
-+		.owner		= THIS_MODULE,
-+		.word_size	= 1,
-+		.stride		= 1,
-+		.read_only	= true,
-+		.root_only	= true,
-+		.ignore_wp	= true,
-+		.dev		= dev,
-+		.name		= dev_name(dev),
-+		.of_node	= np,
-+		.priv		= bdev,
-+		.reg_read	= blk_nvmem_reg_read,
-+	};
-+	struct nvmem_device *nvmem;
-+	struct device_node *child;
-+
-+	/* skip devices which do not have a device tree node */
-+	if (!np)
-+		return;
-+
-+	/*
-+	 * Only register devices which the device tree describes a layout for,
-+	 * either in an "nvmem-layout" child node or on the node itself, as
-+	 * of_nvmem_layout_get_container() looks it up.
-+	 */
-+	child = of_get_child_by_name(np, "nvmem-layout");
-+	if (child)
-+		of_node_put(child);
-+	else if (!of_device_is_compatible(np, "fixed-layout"))
-+		return;
-+
-+	/* nvmem_config.size is an int, so reject anything that would overflow */
-+	if (size > INT_MAX) {
-+		dev_warn(dev, "block device too large to be an NVMEM\n");
-+		return;
-+	}
-+
-+	/* Reads are done in whole logical blocks, both ends must be aligned */
-+	if (!IS_ALIGNED(bdev->bd_start_sect << SECTOR_SHIFT, bsize) ||
-+	    !IS_ALIGNED(size, bsize)) {
-+		dev_warn(dev, "not an NVMEM, not aligned to the %u byte logical block size\n",
-+			 bsize);
-+		return;
-+	}
-+
-+	if (bdev_whole(bdev)->bd_holders) {
-+		dev_warn(dev, "not an NVMEM, block device is already claimed\n");
-+		return;
-+	}
-+
-+	config.size = size;
-+
-+	nvmem = nvmem_register(&config);
-+	if (IS_ERR(nvmem)) {
-+		dev_err(dev, "Failed to register NVMEM device (%pe)\n", nvmem);
-+		return;
-+	}
-+
-+	bdev->bd_nvmem = nvmem;
-+}
-+
-+/*
-+ * Relies on GD_DEAD being set before, so that the readers nvmem_unregister()
-+ * waits for error out instead of waiting for the queue to be unfrozen.
-+ */
-+void blk_nvmem_del(struct block_device *bdev)
-+{
-+	lockdep_assert_held(&bdev->bd_disk->open_mutex);
-+
-+	if (!bdev->bd_nvmem)
-+		return;
-+
-+	nvmem_unregister(bdev->bd_nvmem);
-+	bdev->bd_nvmem = NULL;
-+}
-diff --git a/block/blk.h b/block/blk.h
-index a6bc24c83135ce8cddede2772f6d9eaca52fbd61..5da4cd076f8d5ea4fe9b1f903fa6c84657699c7a 100644
---- a/block/blk.h
-+++ b/block/blk.h
-@@ -852,4 +852,28 @@ static inline void blk_debugfs_unlock(struct request_queue *q,
- 	memalloc_noio_restore(memflags);
- }
- 
-+#ifdef CONFIG_BLK_NVMEM
-+void blk_nvmem_add(struct block_device *bdev);
-+void blk_nvmem_del(struct block_device *bdev);
-+bool bdev_overlaps_nvmem(struct block_device *bdev);
-+
-+static inline bool bdev_is_nvmem(struct block_device *bdev)
-+{
-+	return bdev->bd_nvmem;
-+}
-+#else
-+static inline void blk_nvmem_add(struct block_device *bdev) {}
-+static inline void blk_nvmem_del(struct block_device *bdev) {}
-+
-+static inline bool bdev_overlaps_nvmem(struct block_device *bdev)
-+{
-+	return false;
-+}
-+
-+static inline bool bdev_is_nvmem(struct block_device *bdev)
-+{
-+	return false;
-+}
-+#endif
-+
- #endif /* BLK_INTERNAL_H */
-diff --git a/block/genhd.c b/block/genhd.c
-index 251a5b07baff9c9af8868fd0a0fb25eb58bca5fd..92f173e4e8813c32a61e2ba2a1c91abf3cb2f9e8 100644
---- a/block/genhd.c
-+++ b/block/genhd.c
-@@ -20,6 +20,7 @@
- #include <linux/kmod.h>
- #include <linux/major.h>
- #include <linux/mutex.h>
-+#include <linux/of.h>
- #include <linux/idr.h>
- #include <linux/log2.h>
- #include <linux/pm_runtime.h>
-@@ -407,6 +408,7 @@ static void add_disk_final(struct gendisk *disk)
- 	struct device *ddev = disk_to_dev(disk);
- 
- 	if (!(disk->flags & GENHD_FL_HIDDEN)) {
-+		blk_nvmem_add(disk->part0);
- 		bdev_add(disk->part0, ddev->devt);
- 		if (get_capacity(disk))
- 			disk_scan_partitions(disk, BLK_OPEN_READ);
-@@ -496,8 +498,12 @@ static int __add_disk(struct device *parent, struct gendisk *disk,
- 	ddev->parent = parent;
- 	ddev->groups = groups;
- 	dev_set_name(ddev, "%s", disk->disk_name);
-+	/*
-+	 * No driver ever binds to the disk to act as a supplier, so
-+	 * attach the of_node only, but do not become the fwnode owner.
-+	 */
- 	if (fwnode)
--		device_set_node(ddev, fwnode);
-+		ddev->of_node = to_of_node(fwnode);
- 	if (!(disk->flags & GENHD_FL_HIDDEN))
- 		ddev->devt = MKDEV(disk->major, disk->first_minor);
- 	ret = device_add(ddev);
-@@ -584,10 +590,10 @@ static int __add_disk(struct device *parent, struct gendisk *disk,
-  * @parent: parent device for the disk
-  * @disk: per-device partitioning information
-  * @groups: Additional per-device sysfs groups
-- * @fwnode: attached disk fwnode
-+ * @fwnode: firmware node describing the disk
-  *
-  * This function registers the partitioning information in @disk
-- * with the kernel. Also attach a fwnode to the disk device.
-+ * with the kernel. Also attach the device tree node to the disk device.
-  */
- int __must_check add_disk_fwnode(struct device *parent, struct gendisk *disk,
- 				 const struct attribute_group **groups,
-@@ -736,6 +742,7 @@ static void __del_gendisk(struct gendisk *disk)
- 		blk_freeze_acquire_lock(q);
- 	xa_for_each_start(&disk->part_tbl, idx, part, 1)
- 		drop_partition(part);
-+	blk_nvmem_del(disk->part0);
- 	mutex_unlock(&disk->open_mutex);
- 
- 	if (!(disk->flags & GENHD_FL_HIDDEN)) {
+diff --git a/block/partitions/check.h b/block/partitions/check.h
+index b0997467b61a54a8a621b9c155c8329289649460..326081499d9a6be730dbd659c110449cfa06921f 100644
+--- a/block/partitions/check.h
++++ b/block/partitions/check.h
+@@ -17,6 +17,7 @@ struct parsed_partitions {
+ 		int flags;
+ 		bool has_info;
+ 		struct partition_meta_info info;
++		struct fwnode_handle *fwnode;
+ 	} *parts;
+ 	int next;
+ 	int limit;
 diff --git a/block/partitions/core.c b/block/partitions/core.c
-index d609c424331b7857ca222fb06e68fc1a71bf47cf..167bddb59d62955e42baa816e3fe001aa1b0f2e4 100644
+index b5c59b79ca7cbb28d4d93478ee1c80908f76ee9f..d609c424331b7857ca222fb06e68fc1a71bf47cf 100644
 --- a/block/partitions/core.c
 +++ b/block/partitions/core.c
-@@ -290,6 +290,8 @@ void drop_partition(struct block_device *part)
- 	xa_erase(&part->bd_disk->part_tbl, bdev_partno(part));
- 	kobject_put(part->bd_holder_dir);
+@@ -11,6 +11,8 @@
+ #include <linux/sysfs.h>
+ #include <linux/ctype.h>
+ #include <linux/vmalloc.h>
++#include <linux/of.h>
++#include <linux/property.h>
+ #include <linux/raid/detect.h>
+ #include "check.h"
  
-+	blk_nvmem_del(part);
-+
- 	device_del(&part->bd_device);
- 	put_device(&part->bd_device);
+@@ -110,8 +112,17 @@ static struct parsed_partitions *allocate_partitions(struct gendisk *hd)
+ 	return state;
  }
-@@ -408,6 +410,9 @@ static struct block_device *add_partition(struct gendisk *disk, int partno,
- 	/* suppress uevent if the disk suppresses it */
- 	if (!dev_get_uevent_suppress(ddev))
- 		kobject_uevent(&pdev->kobj, KOBJ_ADD);
+ 
++static void drop_partitions_fwnodes(struct parsed_partitions *state)
++{
++	for (int i = 0; i < state->limit; i++) {
++		fwnode_handle_put(state->parts[i].fwnode);
++		state->parts[i].fwnode = NULL;
++	}
++}
 +
-+	blk_nvmem_add(bdev);
+ static void free_partitions(struct parsed_partitions *state)
+ {
++	drop_partitions_fwnodes(state);
+ 	vfree(state->parts);
+ 	kfree(state);
+ }
+@@ -139,6 +150,7 @@ static struct parsed_partitions *check_partition(struct gendisk *hd)
+ 
+ 	i = res = err = 0;
+ 	while (!res && check_part[i]) {
++		drop_partitions_fwnodes(state);
+ 		memset(state->parts, 0, state->limit * sizeof(state->parts[0]));
+ 		res = check_part[i++](state);
+ 		if (res < 0) {
+@@ -247,6 +259,7 @@ static const struct attribute_group *part_attr_groups[] = {
+ 
+ static void part_release(struct device *dev)
+ {
++	of_node_put(dev->of_node);
+ 	put_disk(dev_to_bdev(dev)->bd_disk);
+ 	bdev_drop(dev_to_bdev(dev));
+ }
+@@ -294,7 +307,8 @@ static const DEVICE_ATTR(whole_disk, 0444, whole_disk_show, NULL);
+  */
+ static struct block_device *add_partition(struct gendisk *disk, int partno,
+ 				sector_t start, sector_t len, int flags,
+-				struct partition_meta_info *info)
++				struct partition_meta_info *info,
++				struct fwnode_handle *fwnode)
+ {
+ 	dev_t devt = MKDEV(0, 0);
+ 	struct device *ddev = disk_to_dev(disk);
+@@ -343,6 +357,8 @@ static struct block_device *add_partition(struct gendisk *disk, int partno,
+ 	pdev->class = &block_class;
+ 	pdev->type = &part_type;
+ 	pdev->parent = ddev;
++	/* attach the device tree node only, leave the firmware node unclaimed */
++	pdev->of_node = of_node_get(to_of_node(fwnode));
+ 
+ 	/* in consecutive minor range? */
+ 	if (bdev_partno(bdev) < disk->minors) {
+@@ -449,7 +465,7 @@ int bdev_add_partition(struct gendisk *disk, int partno, sector_t start,
+ 	}
+ 
+ 	part = add_partition(disk, partno, start, length,
+-			ADDPART_FLAG_NONE, NULL);
++			ADDPART_FLAG_NONE, NULL, NULL);
+ 	ret = PTR_ERR_OR_ZERO(part);
+ out:
+ 	mutex_unlock(&disk->open_mutex);
+@@ -564,7 +580,7 @@ static bool blk_add_partition(struct gendisk *disk,
+ 	}
+ 
+ 	part = add_partition(disk, p, from, size, state->parts[p].flags,
+-			     &state->parts[p].info);
++			     &state->parts[p].info, state->parts[p].fwnode);
+ 	if (IS_ERR(part)) {
+ 		if (PTR_ERR(part) != -ENXIO) {
+ 			printk(KERN_ERR " %s: p%d could not be added: %pe\n",
+diff --git a/block/partitions/of.c b/block/partitions/of.c
+index 53664ea06b6540e3d1155141adaafac7286f2d21..4fc7c80c407de42b2b31be2c82e0e6bc2a30c9e3 100644
+--- a/block/partitions/of.c
++++ b/block/partitions/of.c
+@@ -3,6 +3,7 @@
+ #include <linux/blkdev.h>
+ #include <linux/major.h>
+ #include <linux/of.h>
++#include <linux/property.h>
+ #include <linux/string.h>
+ #include "check.h"
+ 
+@@ -62,6 +63,8 @@ static void add_of_partition(struct parsed_partitions *state, int slot,
+ 		partname = of_get_property(np, "name", &len);
+ 	strscpy(info->volname, partname, sizeof(info->volname));
+ 
++	state->parts[slot].fwnode = fwnode_handle_get(of_fwnode_handle(np));
 +
- 	return bdev;
+ 	seq_buf_printf(&state->pp_buf, "(%s)", info->volname);
+ }
  
- out_del:
-@@ -520,6 +525,8 @@ int bdev_resize_partition(struct gendisk *disk, int partno, sector_t start,
- 		goto out_unlock;
- 
- 	ret = -EBUSY;
-+	if (bdev_is_nvmem(part))
-+		goto out_unlock;
- 	if (partition_overlaps(disk, start, length, partno))
- 		goto out_unlock;
- 
-diff --git a/include/linux/blk_types.h b/include/linux/blk_types.h
-index 644b9528f2749f82df4d014adc0149dc42c986a8..6c442546623e31aae3d4e5c7e64b0b1836ef254b 100644
---- a/include/linux/blk_types.h
-+++ b/include/linux/blk_types.h
-@@ -15,6 +15,7 @@
- struct bio_set;
- struct bio;
- struct bio_integrity_payload;
-+struct nvmem_device;
- struct page;
- struct io_context;
- struct cgroup_subsys_state;
-@@ -74,6 +75,9 @@ struct block_device {
- 	int			bd_writers;
- #ifdef CONFIG_SECURITY
- 	void			*bd_security;
-+#endif
-+#ifdef CONFIG_BLK_NVMEM
-+	struct nvmem_device	*bd_nvmem;
- #endif
- 	/*
- 	 * keep this out-of-line as it's both big and not needed in the fast
 
 -- 
 2.34.1
