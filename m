@@ -2,64 +2,146 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D63F606A327
-	for <ath10k@archiver.kernel.org>; Thu, 10 Dec 2026 20:53:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9810F606A325
+	for <ath10k@archiver.kernel.org>; Fri, 11 Dec 2026 00:07:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ftJAFV8J;
-	dkim=pass (2048-bit key) header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b=wnQ+gmyZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=irpN5wbG;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hbEVUJQl;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NAM9R1eh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=wAbKFFY0aRFjxprmPNUBn32OTwc2wjivtHLsCOibTsI=; b=ftJAFV8JJtniIbkrb3xVtpfppa
-	pKgMULyHnwgvziUSpZMChUzsIdakmGJZUP5IATGCyxrdUrpZdGL9PQXebRwTB6rvKNFAPovLzqOG5
-	LJ+4X3czWzMnYQvxCf5z9mM/ySCGJrirvqa55muadeTvVF/OMtyYptXR+dCvrVJOhD3JFSSh5dDPq
-	sCLR3i+nd2clzV+2T5tcq3lQlJ+3Y69hZ3Fa4s7umtDebZifU1yiDQV3URKqLa5Hn3OYwhpvL31is
-	LVT7Z5ItZnNbbWKLNmjcnSPLq7HDr+iG3fPxbKrJUPL+fjk6Sxg8kg18Vtv6EwhzB7PCbKesiApV3
-	TUgIz5lw==;
+	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=0SPtyjDRWDimYrlCjTEnFH3hph1GyhURIC4yI7t6b6M=; b=irpN5wbGnndsfZ
+	tz0JiKuFAWWsZVGFuI82YbyijNh8jZh/BtbaF1p5JB6rG03QOei/Qx+Mc24NS60GLsrWSm2D9e+UH
+	DjOT5ezkQc1j8+yoD6OPNJJMlHUn5BULBZ7sK3ALGpWYQlqEsXgQ9dm9U3TdbGAFVTpjsvvxDOECd
+	RD8ChNrSJsgW+cYAQ8jKuoVLVcDEIIVYArRlGvQUrEJ7whLXl2dxXlW0Z5YBtiArGkdmJ9oJ+IzrN
+	Dy9R7ggTuBChCH1byHW0hmH0jsbgi+i/CqqGC5CxruXqp38DSFLgI93C5m0la6YF1owOkA9Yn+wOv
+	C6M45CNhQn3+Xcv2/CKQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbl8W-0000000GbHb-125F;
-	Thu, 10 Dec 2026 20:53:08 +0000
-Received: from morty.yoxcu.de ([194.36.144.171])
+	id 1xboAa-0000000GuDE-46Zg;
+	Fri, 11 Dec 2026 00:07:28 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbl8T-0000000GbFe-0Tz5
+	id 1xboAY-0000000GuCg-3VH7
 	for ath10k@lists.infradead.org;
-	Thu, 10 Dec 2026 20:53:06 +0000
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CF2641D87B39;
-	Thu, 10 Dec 2026 21:53:00 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yoxcu.de; s=dkim;
-	t=1796935982; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=wAbKFFY0aRFjxprmPNUBn32OTwc2wjivtHLsCOibTsI=;
-	b=wnQ+gmyZPMGOvkBJhfwQj4Kqq93oF6tsnWRzyhqr7QbkWcaJxG466pTIPQZ9NQHyk9T8i6
-	DuTaCbAXzcBT57SODMp2ihGVX9LrY51kSZDIsyVbgzrMHaZO74UbLQtsRaZ8DYZUdh6Hpw
-	TDPa7fp49F83+OBEfKtMsCYbC23jAVyH/zwkfkIoW318CF/w34AqthVlwz5nofcIRrK3dm
-	Y1bgGqLgqFZXpBVNS12QGmDS573zMHGDvRgaEHlYf+fvTsmw9jOtcKbX6Zj9dDa7UkCKOg
-	bI+C/9/HNe30I1vZmTZ3JBDcQs81RMfb/w3kfn30RBMd+C7AAYOnht9+2Fx08A==
-From: Michael Auer <mick@yoxcu.de>
+	Fri, 11 Dec 2026 00:07:28 +0000
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAKt9ZZ1528346
+	for <ath10k@lists.infradead.org>; Fri, 11 Dec 2026 00:07:25 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	0SPtyjDRWDimYrlCjTEnFH3hph1GyhURIC4yI7t6b6M=; b=hbEVUJQlUPwX7RwI
+	GB5fZX8R8YhQw1+4QsPoIMEGSOCXHk8OC1Ho0ceCpvVsHZ+v0DxR5tvrUpRCdTN8
+	E5YqZ4MGChDNqR5ZoXQonapzWGA4HQ23f2w66q/bB2QAXF5LmkACD7FNiZeZswB4
+	gMQp/rpa99/H5PtqFhbsMVqPRrGjavwhvurFgD2QBjf9nacGzJUeqEHup0CuYJOK
+	EUXRCuViYtECn5Rp6SR+gjFfzhrPV+fGkDhIdTvt1ZbKMA/WTJ9nFephdVNTx1/J
+	X0RA3fKAxnqx8iNbs+d9fNI3WmChH+JOCFshx0+TMsX4DQ3VbtjtbmuT2qyQ8wnc
+	3cY+Cg==
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg3htgjb4-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <ath10k@lists.infradead.org>; Fri, 11 Dec 2026 00:07:25 +0000 (GMT)
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cdb8e8bccdeso224437a12.0
+        for <ath10k@lists.infradead.org>; Thu, 10 Dec 2026 16:07:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796947645; x=1797552445; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0SPtyjDRWDimYrlCjTEnFH3hph1GyhURIC4yI7t6b6M=;
+        b=NAM9R1eh3Ye7BkXQ3iAlYz/04M2Vs4rXXwMkWzv+wC9xHf3FX4YE0Kwem894VeTRmh
+         IQYW+1z/fhoe0mylC6qyFYwxlM/HPdwtpXnjNG7Zu0+TRsd3JR53jLwO5t7j2O+6+TWz
+         UmRIEpgPm77+jLrTqkNHrl5xGEvv54x7sX00jPUvyZzNBxCgPzxqLsyOSpJFAkHiAHhb
+         Qrt6gmFhvGC6zOLtEbH8lqCeAJP3NrObuZz2liGUstuqrIoYSLAIbZQPXpuEwg0tKd52
+         EFr+sQpxHhWoCwkSHxMBuKdXUw8XEK4YUBWdDzrR8C2PtLxylRe/HgDKFvXmnEW1rLsm
+         ei5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796947645; x=1797552445;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0SPtyjDRWDimYrlCjTEnFH3hph1GyhURIC4yI7t6b6M=;
+        b=taAnyhlRTpPsxUgyOUPwMyC+5+Vo/HqChEGRGFz3r92jnLnYlTmw9AkYWxRlEvrgKT
+         tkzrgKiBm3m33HkehZSx9lZ6Vixc0VRZawAhgnHqdkEee7K2dtg0K9UTFaQDqAE9uHRM
+         1/YGYLQAivE31NjJn6g6TbhH3zzsXyvLhbiXMjKM1E6PJ7Z8suzIW7BwBpBqz2/bL2J4
+         bZcGsnhagjuy6jt4Dw8PEATzytS9KthPV2RYY6bbDmk/97qFrHqV5kJMtTV3guhC9Bii
+         NeRtKzXclqYQMrf5wRRUxRPMRYXVS0MckvN2GHfpt32DP/a5+Tzv+KnH+JZs0Ve+fW7P
+         R9ng==
+X-Forwarded-Encrypted: i=1; AL+hErFQTieMWvX/IcXu+COJkaV07Mtp0jdwVweUeaOG79lKsBKOpel0TjsOls1qKagWR9VSr1yV5Pw=@lists.infradead.org
+X-Gm-Message-State: AB4q+uG0/9K3YO+cFtC8c3WwOWA/gZkqwhawb0vo61Hgs9YO0A5mOyRA
+	8yD3rOAYl++9E1IOBTluLUc/Rtr/xdos9EzpPeFotIk52Y5kpoPb7f8p8M9IgFGPbYWMwj7KWoh
+	+mJJPiwqcvublYv2XN6Qmoex4BHsNmOFtvRRiQ8UhrJsGHQ6j8oxZjdjli5DW7RvL
+X-Gm-Gg: AZFdTZdsyAefclSBqS6VdnsLSe0155TwKtwL9iiRnfsbfEXsudYgB5MHLccq9eNgLeR
+	qiUvK8B7zyX28u+62pdY7JDezImmT8a8eyDMFZJidbxWHGy61I7QFrG+zJDMFn1iRG7gGvHmoyI
+	WapXE+RBnEzu24z0itpoRtHcOh+3kzSYkW8xwLzy7l74qM/H1B11sqCoqf1Ni1F89TiZyfXfIE4
+	AThmjzdJWVVDQ6AaPJgr8NIZnRFwYeZ8BmfkvFdYnfVCfZelyCh4XLMT8IJZOUQ2N66tn0j3fQo
+	Da2KGc7XUb/5vo+6np/qXhV8IkNLfzHu1QX5OV7w5ihYL3yUrSoHiR/wmCz/5iQJLaWNy3fkWgY
+	bt/jvQTcud1slrmxl1dTBR7rUPRtGHJRAlSSBlLb4tTbcO71hT35zd8se/TJOdZt8xTAriZEXNG
+	ozQXjWXPXrP6yMfT3VOFymhMuj/1A=
+X-Received: by 2002:a17:902:d4cc:b0:2f0:25ea:8fb9 with SMTP id d9443c01a7336-2f47bc383ebmr9378065ad.13.1796947644784;
+        Thu, 10 Dec 2026 16:07:24 -0800 (PST)
+X-Received: by 2002:a17:902:d4cc:b0:2f0:25ea:8fb9 with SMTP id d9443c01a7336-2f47bc383ebmr9377715ad.13.1796947644254;
+        Thu, 10 Dec 2026 16:07:24 -0800 (PST)
+Received: from hu-jjohnson-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d99247bsm3103805ad.40.2026.12.10.16.07.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 16:07:23 -0800 (PST)
+From: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 To: Jeff Johnson <jjohnson@kernel.org>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: Shunsuke Nagashima <shunsuke@nagashi.ma>,
-	linux-wireless@vger.kernel.org,
-	ath10k@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Michael Auer <mick@yoxcu.de>
-Subject: [PATCH ath-next 0/2] wifi: ath10k: WCN3990 station disconnect fixes
-Date: Thu, 10 Dec 2026 21:52:49 +0100
-Message-ID: <20261210205251.1753951-1-mick@yoxcu.de>
-X-Mailer: git-send-email 2.55.0
+        Chaitanya Tata <chaitanya.mgit@gmail.com>
+Cc: linux-wireless@vger.kernel.org, ath10k@lists.infradead.org,
+        Linus Torvalds <torvalds@linux-foundation.org>,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Felix Fietkau <nbd@nbd.name>
+In-Reply-To: <20261208181717.710199-1-chaitanya.mgit@gmail.com>
+References: <20261208181717.710199-1-chaitanya.mgit@gmail.com>
+Subject: Re: [PATCH ath-next] wifi: ath10k: disconnect stations on every
+ firmware restart
+Message-Id: <179694764310.3313214.9753713785620209992.b4-ty@b4>
+Date: Thu, 10 Dec 2026 16:07:23 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAwMCBTYWx0ZWRfX0VljdaR5G4le
+ zCnPoxMtpgJBv+fpNMmxh/w4vYf/8kxf48AII/ojVMuo6v1YUR0ZMp4GIjT6mz7KkdaOX6zrYIg
+ 30kWnPBsQAYIeotkRevKJk8CB6GTzOY0pY4HQlab3svkgkwmnUIiVDyHF3iPQA6SUccZyo9A64H
+ eLch5SRMrN0UxCVw57BIcG3y5W4PHH8L4gq1i9wnWRGvmKcvCYDBtcOaYzHewhiGRvsAQEs6wnz
+ 5YpvPT6YwY/nYFUjcCFQhOvSsKFzax+Os2OJ9+toS/IMd2FbXzv4KR/d0GNScMaBXklTuNHkrUS
+ EKoBfe5cGAk1Dy4rJoOHqNGVM/k8WG6d7wEJ8TFH2FENMU1KyCfKpav9hX8jYIEhtDr4WZv51M5
+ IAqw+drlHw89zpRql+FVcpClMR8Dt84XopeavuXqzfRjgUSrtMF3Gxi4dMLqrPccnTyGq/jZL+N
+ 1PQaB3qn8cInvIcf/dQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAwMCBTYWx0ZWRfXw7m0KaCaYeCV
+ KBOjgBUhQ00GGlBFGQKanzDssBz7L17dstu2Xa6SCWRajTtzrhm+woO7D/g3gYTmlP5TcurC4bz
+ feNtEP3W/ja/vVCrf57S2SXT1YqsnAU=
+X-Proofpoint-ORIG-GUID: qjPXO5xV0mwH2lIwGI1DwYes9HXJxR5f
+X-Proofpoint-GUID: qjPXO5xV0mwH2lIwGI1DwYes9HXJxR5f
+X-Authority-Analysis: v=2.4 cv=F+HC5ahN c=1 sm=1 tr=0 ts=6b1b3ebd cx=c_pps
+ a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=EUspDBNiAAAA:8 a=IFBnJWODe1capqwpOEIA:9 a=QEXdDO2ut3YA:10
+ a=_Vgx9l1VpLgwpw_dHYaR:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 clxscore=1015 priorityscore=1501 spamscore=0 impostorscore=0
+ phishscore=0 adultscore=0 bulkscore=0 lowpriorityscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110000
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_125305_305970_E6DC8CE2 
-X-CRM114-Status: UNSURE (   9.96  )
+X-CRM114-CacheID: sfid-20261210_160726_993012_81129A2A 
+X-CRM114-Status: UNSURE (   9.01  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-Spam-Score: -2.8 (--)
 X-BeenThere: ath10k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,58 +152,32 @@ List-Help: <mailto:ath10k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath10k>,
  <mailto:ath10k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath10k" <ath10k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On WCN3990, every station disconnect stalls for 3 s on the key
-removal, and afterwards the WLAN firmware keeps the modem awake until
-the next association. On a OnePlus 6 the phone then draws 100-270 mA
-in suspend instead of about 20 mA.
 
-The series applies on top of Shunsuke Nagashima's "wifi: ath10k:
-WCN3990 station fixes for failed connections" v2 [1]. Patch 2 extends
-his patch 2 (VDEV_DOWN after VDEV_STOP for a station vdev that never
-came up) to every station vdev, so it replaces his was_up flag.
+On Tue, 08 Dec 2026 23:47:17 +0530, Chaitanya Tata wrote:
+> The firmware assigns the 802.11 sequence numbers of the data frames a
+> station sends and, outside raw mode, their CCMP/GCMP packet numbers.
+> Both start over when the firmware restarts, but the AP still has the
+> old values. Its block-ack reorder window drops the frames as out of
+> date and its replay check drops them as replays, so the station looks
+> connected while no data gets through until it reconnects or the
+> pairwise key is rekeyed.
+> 
+> [...]
 
-Patch 1 completes the key installation on the WMI-TLV event, so the
-key removal no longer times out. Patch 2 brings a station vdev down
-after the stop instead of before it, as Qualcomm's own driver does.
+Applied, thanks!
 
-Tested on a OnePlus 6 (sdm845, firmware WLAN.HL.2.0.c8-00050) with [1]
-and this series backported to an sdm845-mainline 7.1-rc1 based kernel:
-normal disconnects take the vdev down once after the stop, without the
-key removal timeout. Aborted connection attempts still get the down from
-[1], Wi-Fi reconnects normally and the firmware did not crash. 20
-minutes of suspend after a disconnect: modem asleep 81 %, 18-20 mA. The
-same WMI command order has been in daily use on this phone since
-October. On ath-next the series was build tested (W=1, arm64 and
-x86_64). I could not test other chips.
+[1/1] wifi: ath10k: disconnect stations on every firmware restart
+      commit: eff7ba2cb5fbeb88de54159dadcebd686a956b80
 
-Tool use: the analysis, the code and the commit messages were
-written with an LLM coding assistant (Claude Code). I reviewed all
-of it and tested it on my phone as described above.
-
-[1] https://lore.kernel.org/linux-wireless/20261209-ath10k-series-v1-send-v2-0-d46cc978b62e@nagashi.ma/
-
-Michael Auer (2):
-  wifi: ath10k: wmi-tlv: complete key installation on the WMI event
-  wifi: ath10k: stop a station vdev before taking it down
-
- drivers/net/wireless/ath/ath10k/core.h    |  2 --
- drivers/net/wireless/ath/ath10k/mac.c     | 35 +++++++++--------------
- drivers/net/wireless/ath/ath10k/wmi-tlv.c |  1 +
- 3 files changed, 15 insertions(+), 23 deletions(-)
-
-
-base-commit: 3a63af4482e09a10b0084e6b0d974f3767247e61
-prerequisite-patch-id: 4dfd342fc7ee55af8144dc34edc276ef8a683b1f
-prerequisite-patch-id: 5ff7af6db7261bc57a77ad1de5498360d0e6acef
+Best regards,
 -- 
-2.43.0
+Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 
 
