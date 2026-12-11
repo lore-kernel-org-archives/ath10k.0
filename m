@@ -2,146 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9810F606A325
-	for <ath10k@archiver.kernel.org>; Fri, 11 Dec 2026 00:07:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2573A606A31A
+	for <ath10k@archiver.kernel.org>; Fri, 11 Dec 2026 04:09:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=irpN5wbG;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hbEVUJQl;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NAM9R1eh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QeV4uUAl;
+	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=JC5zS9ZS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0SPtyjDRWDimYrlCjTEnFH3hph1GyhURIC4yI7t6b6M=; b=irpN5wbGnndsfZ
-	tz0JiKuFAWWsZVGFuI82YbyijNh8jZh/BtbaF1p5JB6rG03QOei/Qx+Mc24NS60GLsrWSm2D9e+UH
-	DjOT5ezkQc1j8+yoD6OPNJJMlHUn5BULBZ7sK3ALGpWYQlqEsXgQ9dm9U3TdbGAFVTpjsvvxDOECd
-	RD8ChNrSJsgW+cYAQ8jKuoVLVcDEIIVYArRlGvQUrEJ7whLXl2dxXlW0Z5YBtiArGkdmJ9oJ+IzrN
-	Dy9R7ggTuBChCH1byHW0hmH0jsbgi+i/CqqGC5CxruXqp38DSFLgI93C5m0la6YF1owOkA9Yn+wOv
-	C6M45CNhQn3+Xcv2/CKQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:To:Message-Id:Subject:Date:
+	Mime-Version:From:Content-Transfer-Encoding:Content-Type:Reply-To:Cc:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=EZUHSwbHpWmKrh1p1uYlYmJ8PhV4cQaa+3l2tKARcvQ=; b=QeV4uUAlVIHvM368PawVUQ/rAr
+	3/m8mfltq3EgpFPMlt3+cJ1601lGQERk8Y67v/qlSJUHG09wH0wEvpQVg4trLZHhMruQw8ynaJYsb
+	khbXkxlwkQlQYy/NlKjPqn3+AFfbCuilJVNw+lSwkzRpZecTxlREEXeviGlNSIMZBRKJNx3GdH/Vr
+	SJ4wwSr9m6yySEmweAQIm2gW5Q9m1mEAmD5DjNfrrNg5KbjuyhTUrnurEGqxyIu+AMga+H99nz0aw
+	oCseKeDt78lubM1SEIP1TKnUW7EZQ0I+c1u/4v3ehJdTfClY2d5ePXTf/tFLqK9rQiLMaAUu10kfq
+	SfTtvz9w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xboAa-0000000GuDE-46Zg;
-	Fri, 11 Dec 2026 00:07:28 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xbrx8-0000000HFDM-3AMJ;
+	Fri, 11 Dec 2026 04:09:50 +0000
+Received: from st-2003j-snip6-11.eps.apple.com ([2a01:b747:3001:200::65] helo=outbound.st.icloud.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xboAY-0000000GuCg-3VH7
+	id 1xbrx6-0000000HFCz-3XST
 	for ath10k@lists.infradead.org;
-	Fri, 11 Dec 2026 00:07:28 +0000
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAKt9ZZ1528346
-	for <ath10k@lists.infradead.org>; Fri, 11 Dec 2026 00:07:25 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	0SPtyjDRWDimYrlCjTEnFH3hph1GyhURIC4yI7t6b6M=; b=hbEVUJQlUPwX7RwI
-	GB5fZX8R8YhQw1+4QsPoIMEGSOCXHk8OC1Ho0ceCpvVsHZ+v0DxR5tvrUpRCdTN8
-	E5YqZ4MGChDNqR5ZoXQonapzWGA4HQ23f2w66q/bB2QAXF5LmkACD7FNiZeZswB4
-	gMQp/rpa99/H5PtqFhbsMVqPRrGjavwhvurFgD2QBjf9nacGzJUeqEHup0CuYJOK
-	EUXRCuViYtECn5Rp6SR+gjFfzhrPV+fGkDhIdTvt1ZbKMA/WTJ9nFephdVNTx1/J
-	X0RA3fKAxnqx8iNbs+d9fNI3WmChH+JOCFshx0+TMsX4DQ3VbtjtbmuT2qyQ8wnc
-	3cY+Cg==
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg3htgjb4-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <ath10k@lists.infradead.org>; Fri, 11 Dec 2026 00:07:25 +0000 (GMT)
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cdb8e8bccdeso224437a12.0
-        for <ath10k@lists.infradead.org>; Thu, 10 Dec 2026 16:07:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796947645; x=1797552445; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0SPtyjDRWDimYrlCjTEnFH3hph1GyhURIC4yI7t6b6M=;
-        b=NAM9R1eh3Ye7BkXQ3iAlYz/04M2Vs4rXXwMkWzv+wC9xHf3FX4YE0Kwem894VeTRmh
-         IQYW+1z/fhoe0mylC6qyFYwxlM/HPdwtpXnjNG7Zu0+TRsd3JR53jLwO5t7j2O+6+TWz
-         UmRIEpgPm77+jLrTqkNHrl5xGEvv54x7sX00jPUvyZzNBxCgPzxqLsyOSpJFAkHiAHhb
-         Qrt6gmFhvGC6zOLtEbH8lqCeAJP3NrObuZz2liGUstuqrIoYSLAIbZQPXpuEwg0tKd52
-         EFr+sQpxHhWoCwkSHxMBuKdXUw8XEK4YUBWdDzrR8C2PtLxylRe/HgDKFvXmnEW1rLsm
-         ei5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796947645; x=1797552445;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0SPtyjDRWDimYrlCjTEnFH3hph1GyhURIC4yI7t6b6M=;
-        b=taAnyhlRTpPsxUgyOUPwMyC+5+Vo/HqChEGRGFz3r92jnLnYlTmw9AkYWxRlEvrgKT
-         tkzrgKiBm3m33HkehZSx9lZ6Vixc0VRZawAhgnHqdkEee7K2dtg0K9UTFaQDqAE9uHRM
-         1/YGYLQAivE31NjJn6g6TbhH3zzsXyvLhbiXMjKM1E6PJ7Z8suzIW7BwBpBqz2/bL2J4
-         bZcGsnhagjuy6jt4Dw8PEATzytS9KthPV2RYY6bbDmk/97qFrHqV5kJMtTV3guhC9Bii
-         NeRtKzXclqYQMrf5wRRUxRPMRYXVS0MckvN2GHfpt32DP/a5+Tzv+KnH+JZs0Ve+fW7P
-         R9ng==
-X-Forwarded-Encrypted: i=1; AL+hErFQTieMWvX/IcXu+COJkaV07Mtp0jdwVweUeaOG79lKsBKOpel0TjsOls1qKagWR9VSr1yV5Pw=@lists.infradead.org
-X-Gm-Message-State: AB4q+uG0/9K3YO+cFtC8c3WwOWA/gZkqwhawb0vo61Hgs9YO0A5mOyRA
-	8yD3rOAYl++9E1IOBTluLUc/Rtr/xdos9EzpPeFotIk52Y5kpoPb7f8p8M9IgFGPbYWMwj7KWoh
-	+mJJPiwqcvublYv2XN6Qmoex4BHsNmOFtvRRiQ8UhrJsGHQ6j8oxZjdjli5DW7RvL
-X-Gm-Gg: AZFdTZdsyAefclSBqS6VdnsLSe0155TwKtwL9iiRnfsbfEXsudYgB5MHLccq9eNgLeR
-	qiUvK8B7zyX28u+62pdY7JDezImmT8a8eyDMFZJidbxWHGy61I7QFrG+zJDMFn1iRG7gGvHmoyI
-	WapXE+RBnEzu24z0itpoRtHcOh+3kzSYkW8xwLzy7l74qM/H1B11sqCoqf1Ni1F89TiZyfXfIE4
-	AThmjzdJWVVDQ6AaPJgr8NIZnRFwYeZ8BmfkvFdYnfVCfZelyCh4XLMT8IJZOUQ2N66tn0j3fQo
-	Da2KGc7XUb/5vo+6np/qXhV8IkNLfzHu1QX5OV7w5ihYL3yUrSoHiR/wmCz/5iQJLaWNy3fkWgY
-	bt/jvQTcud1slrmxl1dTBR7rUPRtGHJRAlSSBlLb4tTbcO71hT35zd8se/TJOdZt8xTAriZEXNG
-	ozQXjWXPXrP6yMfT3VOFymhMuj/1A=
-X-Received: by 2002:a17:902:d4cc:b0:2f0:25ea:8fb9 with SMTP id d9443c01a7336-2f47bc383ebmr9378065ad.13.1796947644784;
-        Thu, 10 Dec 2026 16:07:24 -0800 (PST)
-X-Received: by 2002:a17:902:d4cc:b0:2f0:25ea:8fb9 with SMTP id d9443c01a7336-2f47bc383ebmr9377715ad.13.1796947644254;
-        Thu, 10 Dec 2026 16:07:24 -0800 (PST)
-Received: from hu-jjohnson-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d99247bsm3103805ad.40.2026.12.10.16.07.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 16:07:23 -0800 (PST)
-From: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-To: Jeff Johnson <jjohnson@kernel.org>,
-        Chaitanya Tata <chaitanya.mgit@gmail.com>
-Cc: linux-wireless@vger.kernel.org, ath10k@lists.infradead.org,
-        Linus Torvalds <torvalds@linux-foundation.org>,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Felix Fietkau <nbd@nbd.name>
-In-Reply-To: <20261208181717.710199-1-chaitanya.mgit@gmail.com>
-References: <20261208181717.710199-1-chaitanya.mgit@gmail.com>
-Subject: Re: [PATCH ath-next] wifi: ath10k: disconnect stations on every
- firmware restart
-Message-Id: <179694764310.3313214.9753713785620209992.b4-ty@b4>
-Date: Thu, 10 Dec 2026 16:07:23 -0800
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+	Fri, 11 Dec 2026 04:09:49 +0000
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-60-percent-8 (Postfix) with ESMTPS id 45BA318001DB
+	for <ath10k@lists.infradead.org>; Fri, 11 Dec 2026 04:09:43 +0000 (UTC)
+X-ICL-RepId: 01a2634a-e81d-7cd4-92fd-6ef80ab34a78
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1796962186; x=1828498186; bh=EZUHSwbHpWmKrh1p1uYlYmJ8PhV4cQaa+3l2tKARcvQ=; h=Content-Type:From:Mime-Version:Date:Subject:Message-Id:To:x-icloud-hme; b=JC5zS9ZSBEri8X0pEPPPdWUixJ6V3L/T7ouV1S38L9/JK39g60RbTfbAURzyhyCmxf9u23YDCPunX4nMC8wrAIin6ozh4awsK4cMsrKTmSxJWmo09fxE2mtKKHDPNJWL/e0KNGIE71M17ucUuwSr4OOB4AjQcBHC2yA9dMLQ0PgSWTy5zxswdWvJda4hleHsbvLoKhj/EkHT5LDLcqvOki0thUVaJ1GrkWC7zdIyrGNNC+C5XGKk9ZwKl7kdh025+FSU4eukUk2BPfyE49XelrAPwqTIvstNUs9TLvPVcQga7wRaVyxKtqqy7bbuiiM8Mt3eo4Brmpd3zgWxCTVvVw==
+Received: from smtpclient.apple (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-60-percent-8 (Postfix) with ESMTPSA id 5E9961800342
+	for <ath10k@lists.infradead.org>; Fri, 11 Dec 2026 04:09:42 +0000 (UTC)
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAwMCBTYWx0ZWRfX0VljdaR5G4le
- zCnPoxMtpgJBv+fpNMmxh/w4vYf/8kxf48AII/ojVMuo6v1YUR0ZMp4GIjT6mz7KkdaOX6zrYIg
- 30kWnPBsQAYIeotkRevKJk8CB6GTzOY0pY4HQlab3svkgkwmnUIiVDyHF3iPQA6SUccZyo9A64H
- eLch5SRMrN0UxCVw57BIcG3y5W4PHH8L4gq1i9wnWRGvmKcvCYDBtcOaYzHewhiGRvsAQEs6wnz
- 5YpvPT6YwY/nYFUjcCFQhOvSsKFzax+Os2OJ9+toS/IMd2FbXzv4KR/d0GNScMaBXklTuNHkrUS
- EKoBfe5cGAk1Dy4rJoOHqNGVM/k8WG6d7wEJ8TFH2FENMU1KyCfKpav9hX8jYIEhtDr4WZv51M5
- IAqw+drlHw89zpRql+FVcpClMR8Dt84XopeavuXqzfRjgUSrtMF3Gxi4dMLqrPccnTyGq/jZL+N
- 1PQaB3qn8cInvIcf/dQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAwMCBTYWx0ZWRfXw7m0KaCaYeCV
- KBOjgBUhQ00GGlBFGQKanzDssBz7L17dstu2Xa6SCWRajTtzrhm+woO7D/g3gYTmlP5TcurC4bz
- feNtEP3W/ja/vVCrf57S2SXT1YqsnAU=
-X-Proofpoint-ORIG-GUID: qjPXO5xV0mwH2lIwGI1DwYes9HXJxR5f
-X-Proofpoint-GUID: qjPXO5xV0mwH2lIwGI1DwYes9HXJxR5f
-X-Authority-Analysis: v=2.4 cv=F+HC5ahN c=1 sm=1 tr=0 ts=6b1b3ebd cx=c_pps
- a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=IFBnJWODe1capqwpOEIA:9 a=QEXdDO2ut3YA:10
- a=_Vgx9l1VpLgwpw_dHYaR:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 priorityscore=1501 spamscore=0 impostorscore=0
- phishscore=0 adultscore=0 bulkscore=0 lowpriorityscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110000
+From: dabijagabriel18@icloud.com
+X-Archived-By: <archiver.kernel.org>
+Mime-Version: 1.0 (1.0)
+Date: Fri, 11 Dec 2026 05:09:30 +0100
+Subject: Hello,  First of all, my apologies: I used an AI assistant to help write this email. I have been debugging this for about 4 hours and I am very tired. The measurements below are from my own tests.  HARDWARE / SOFTWARE - Laptop: Acer Aspire A315-54K - Wi-Fi: Qualcomm Atheros QCA9377 802.11ac [168c:0042] (rev 31), 0000:02:00.0 - Distro: Linux Mint (Ubuntu noble base) - Kernels tested: 7.0.0-38-generic and 7.0.0-44-generic (identical behaviour) - Firmware: WLAN.TF.2.1-00021-QCARMSWP-1 api 6, board_file api 2, htt-ver 3.56, hwcrypto 1 - AP: AVM FRITZ!Box 7690, 5 GHz (channel 36/40, 80 MHz), signal about -37 to -42 dBm, rx bitrate 433.3 MBit/s VHT-MCS 9, beacon int 100, dtim period 1  PROBLEM 1 (solved): PCIe AER errors Initially dmesg showed repeated correctable PCIe errors on 0000:02:00.0 (RxErr, Rollover, Timeout) reported via the root port 0000:00:1c.5, together with packet loss and "wlp2s0: Connection to AP lost". Booting with pcie_aspm=off removed the AER errors and the pac
+ ket loss completely. This matches other recent reports on this list for the QCA9377.  PROBLEM 2 (still open): latency spikes Even with no AER errors and 0% packet loss, ping to the router (192.168.178.1) is bimodal: replies are either about 1 ms or about 104 ms (very close to the 100 ms beacon interval), with some packets in between. Typical result with 100 pings:   rtt min/avg/max/mdev = 0.9 / 56-70 / 105 / 48 ms The same AP, tested at the same time from a phone (ping app, same Wi-Fi, same network):   avg 10 ms, min 2.9 ms, max 12 ms, stddev 2.9 ms, 0% loss So the AP and the network look fine, and the issue is specific to this laptop's QCA9377.  Additional observations: - It sometimes works well after reconnecting, then degrades again after roughly 2 hours. - Sometimes there are larger spikes (hundreds of ms, once about 760 ms) during a ping run. - Once, dmesg showed "ath10k_pci 0000:02:00.0: failed to flush transmit queue" followed by "wlp2s0: Connection to AP lost" (it reconnecte
+ d on its own).  WHAT I HAVE TRIED (no change in the ~100 ms pattern) - iw dev wlp2s0 set power_save off (iw get power_save reports off) - NetworkManager wifi.powersave = 2 (permanent) - pcie_aspm=off (fixed the AER errors only) - Pinning the BSSID and a fixed band/channel in the connection profile - Disabling random MAC during scans in NetworkManager - Booting kernel 7.0.0-38 vs 7.0.0-44 (same behaviour) - Checked NetworkManager logs: the spikes do not coincide with background scans. ADDITIONAL LOGS  lspci -nnk: 02:00.0 Network controller [0280]: Qualcomm Atheros QCA9377 802.11ac Wireless Network Adapter [168c:0042] (rev 31)         Subsystem: Lite-On Communications Inc Qualcomm Atheros QCA9377 802.11ac Wireless Network Adapter [11ad:08a6]         Kernel driver in use: ath10k_pci         Kernel modules: ath10k_pci  dmesg | grep ath10k (current boot, with pcie_aspm=off, no AER errors): ath10k_pci 0000:02:00.0: pci irq msi oper_irq_mode 2 irq_mode 0 reset_mode 0 ath10k_pci 0000:02:00.
+ 0: qca9377 hw1.1 target 0x05020001 chip_id 0x003821ff sub 11ad:08a6 ath10k_pci 0000:02:00.0: kconfig debug 0 debugfs 1 tracing 1 dfs 0 testmode 0 ath10k_pci 0000:02:00.0: firmware ver WLAN.TF.2.1-00021-QCARMSWP-1 api 6 features wowlan,ignore-otp crc32 42e41877 ath10k_pci 0000:02:00.0: board_file api 2 bmi_id N/A crc32 8aedfa4a ath10k_pci 0000:02:00.0: htt-ver 3.56 wmi-op 4 htt-op 3 cal otp max-sta 32 raw 0 hwcrypto 1 QUESTIONS 1. Is this a known firmware/driver issue with the QCA9377 (for example power save handled inside the firmware, ignoring the iw setting)? 2. Is there a module parameter, firmware version or debugfs setting that you would suggest trying? 3. What additional logs would be most useful? I can provide dmesg with debug_mask enabled, iw station dump, lspci -vv, or anything else you ask for.  Thank you very much for your time and for your work on the driver.  Best regards, Gabriel
+Message-Id: <063FC14F-D9FB-4D3C-A7D1-85A990B39067@icloud.com>
+To: ath10k@lists.infradead.org
+X-Mailer: iPhone Mail (24C5037i)
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAxNiBTYWx0ZWRfX1fR3U18023Qe
+ y7RJQzITcxcBn86Heui8W3t/ueZ9Isf+8QMff73w4Sta0A0JmyA8prMD/Ga5pvPIJg5NOycOSx8
+ Fgg5Lib9ymg66CuaAYd+/2a4WU/wbDzhNvdxdFRA/8mQTxbDN3suDIDag01g7/qK411Cyw+pEvO
+ /MSqFyeG4wxXk/2D+k3874e6aOHj8X0THBWD95lf2fB2qbEUd43weDMdVnjr6u5HQwgKu50QDn8
+ HFGC2jmJIZ5E51aEXhUvjl3htkX6i2Aj/dd49lUz21zz9zO3kPrhzggDCJEt0Zefvs0l8lhX9Pt
+ Tox2PJO7FQx3JeilhTavKtS1wc5zOdqREBZSLsIAD54Tu7AT+aJh9f/OXnELlk=
+X-Proofpoint-GUID: f5KkA8SbYEg9SvlXxFXrBcHjLKwS9DHg
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAxNiBTYWx0ZWRfX7Qc8RIZIOvln
+ Y/SjtguTJwCcLfrqAoySQpz/Cj0hp4/a4e4i+bgwmKEgvlKoAa2T6wMlwAKfYfjjH6CYdwHDcbn
+ gjTkEqIsvPo5i6SLv9sgaXtEGWGD8Vo=
+X-Proofpoint-ORIG-GUID: f5KkA8SbYEg9SvlXxFXrBcHjLKwS9DHg
+X-Authority-Info-Out: v=2.4 cv=WvW+otfv c=1 sm=1 tr=0 ts=6b1b7787
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=DTiAz9oe2JBdm2yo:21 a=OLo57pjxZ3EA:10
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10 a=oOa1BcpAy7oA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=c8vfPlyRl1mTKFn8zNL0:22 a=bDOeu6LTRK7_zQhwhcr3:22
+ a=FARbIGBttzyj0tAlLVMA:9 a=CjuIK1q_8ugA:10
+X-JNJ: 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
+ K+qif2irNJNdYTQ=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_160726_993012_81129A2A 
-X-CRM114-Status: UNSURE (   9.01  )
+X-CRM114-CacheID: sfid-20261210_200948_964983_761F6F27 
+X-CRM114-Status: UNSURE (   9.68  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.8 (--)
+X-Spam-Score: -1.8 (-)
 X-BeenThere: ath10k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -152,32 +111,14 @@ List-Help: <mailto:ath10k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath10k>,
  <mailto:ath10k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath10k" <ath10k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-0.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	PLING_QUERY,SPF_HELO_NONE,SPF_PASS,UNWANTED_DEVICE_2 autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Tue, 08 Dec 2026 23:47:17 +0530, Chaitanya Tata wrote:
-> The firmware assigns the 802.11 sequence numbers of the data frames a
-> station sends and, outside raw mode, their CCMP/GCMP packet numbers.
-> Both start over when the firmware restarts, but the AP still has the
-> old values. Its block-ack reorder window drops the frames as out of
-> date and its replay check drops them as replays, so the station looks
-> connected while no data gets through until it reconnects or the
-> pairwise key is rekeyed.
-> 
-> [...]
-
-Applied, thanks!
-
-[1/1] wifi: ath10k: disconnect stations on every firmware restart
-      commit: eff7ba2cb5fbeb88de54159dadcebd686a956b80
-
-Best regards,
--- 
-Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-
+Enviado desde mi iPhone
 
