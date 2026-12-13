@@ -2,73 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED30B606A31D
-	for <ath10k@archiver.kernel.org>; Fri, 11 Dec 2026 21:12:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F4C9606A32F
+	for <ath10k@archiver.kernel.org>; Sun, 13 Dec 2026 21:19:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pPBniOoe;
-	dkim=pass (1024-bit key) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=pJ3/Half
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G2sCDyMw;
+	dkim=pass (2048-bit key) header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=unH5g9IL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=seuA2WB6BL19fLnITlXZhAIVPUUKOfjb+zaNfYkdxuI=; b=pPBniOoeRacnWatg3uQVG3JRtT
-	jpOlfvm5RzLmH5QhoNvIIqL/yRasvdQxCVVBd+Cfh95ACqrWKQ2Dt2dG0WPtMfsY18QtGAzZCNwzY
-	xN4xUXhAvrtEQwvukpxA+gG0DfXxrbuw9VsW5Bc+DPYG8oXU6msBLjl20xDqoYhezY7Kd2PpLlLSE
-	wee1o+1FJ2g6RKgmAPdDsVlFrNvgjrWSrXTQRM15brODnWebPB0v2MWA97GL7pnliraT/vqvTJpxE
-	gFPV6dKLaQBwhejYw9AID+GVgU1hjFFEs1DY+yfNrlONUJSsXnhCtCV0dLZ3POLh4vvCwTsXQCPO+
-	TOCFBPWg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-ID:Date:References:In-Reply-To:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=u/v2RpLn/rSBFu7vKSqQ0mjIM7gGrcj2ptXMZc5IIRQ=; b=G2sCDyMwEL4Vjb
+	i4gn0dt4JPgDa3q15yclQFi+UORA8XrcCaDm/cFeeUfUV9pDlG+v9l+2O/0HJHOMPq01vbcmMxaqw
+	aJGeTSBadCUkDrgbozqECbla4fSPEwpbIBB9UKpxQ1eLiF0+nimSf0PoGSiIdlJAnfSUq0qepRIQj
+	Lycz8G1O0wLep/MkwibQY8gUDztzsk40lb0zLkXScVAu22edaAHejLzhovb36k6gc9I6GVwX0O4Zx
+	O/ju65Jdvfuow+1gL0qIOGtUNHnXW0sHljwWuUiHhRD3GH7plYnOX2/yLERMYjqIVvCbvcBndNOzq
+	1Yl2Q1/vUaSjZYvflSKQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc7v0-00000001zYU-3WJf;
-	Fri, 11 Dec 2026 21:12:42 +0000
-Received: from dvalin.narfation.org ([213.160.73.56])
+	id 1xcqyd-00000005kBk-3owg;
+	Sun, 13 Dec 2026 21:19:27 +0000
+Received: from mail.toke.dk ([2a0c:4d80:42:2001::664])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc7uy-00000001zXm-20Iz;
-	Fri, 11 Dec 2026 21:12:41 +0000
-Received: by dvalin.narfation.org (Postfix) id A3FE32003E;
-	Fri, 11 Dec 2026 21:12:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=narfation.org;
-	s=20121; t=1797023557;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=seuA2WB6BL19fLnITlXZhAIVPUUKOfjb+zaNfYkdxuI=;
-	b=pJ3/HalfO1fz2dbe9FF6+9aRzn7cea6Ospk//YX/aGQfMQvCcCN7R0jZm/zHv3FxWvJN/n
-	C3jK50gLq6a5GDbAnDfbp/7tdDqbaZmdNIkorGugoYE0PAa8G+djUAUZcYIFNGQF/lrf1q
-	xqQXv38oeTPZvGrwYEY5aOLU53hDXYE=
-From: Sven Eckelmann <sven@narfation.org>
-To: Benjamin Koerner <bk@simonwunderlich.de>
-Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>,
- Sean Wang <sean.wang@mediatek.com>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Jeff Johnson <jjohnson@kernel.org>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Toke =?UTF-8?B?SMO4aWxhbmQtSsO4cmdlbnNlbg==?= <toke@toke.dk>,
- Johannes Berg <johannes@sipsolutions.net>, linux-wireless@vger.kernel.org,
+	id 1xcqyZ-00000005kB1-1zFi;
+	Sun, 13 Dec 2026 21:19:26 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=toke.dk; s=20161023;
+	t=1797196753; bh=u/v2RpLn/rSBFu7vKSqQ0mjIM7gGrcj2ptXMZc5IIRQ=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=unH5g9ILCGaxbG+08jyQ/6fgmkKH7lq3U+vyxpUER8xIoG4yljVPbfT+AP4uKyMpP
+	 mR/9vrfpMaHniYdx7nXP7Vy0u29Dn+V+FUvbLDddJ34GDGQOhbDGeC3AkbjvRa0y4f
+	 UCsIzbPhZxNTOe2uPbvSpMk+L621IidDlpOiS7PkQZNOZnygl7REHbLOOJsADRQUY8
+	 wXsMsmMsP8DEml+2hFo+nn5h0z66NrnzDxKn4A7YFLVUAOXccxuUFNjBagXGjK9uan
+	 mHSW+0h04SB5Cs2jTDGtIOO/JxWct85u8Z72JilFSvazcKMVyf3nDq3TKYtTdth+2z
+	 8fn/dhSXod/Ng==
+From: Toke =?utf-8?Q?H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
+To: Sven Eckelmann <sven@narfation.org>
+Cc: Benjamin Koerner <bk@simonwunderlich.de>, Felix Fietkau <nbd@nbd.name>,
+ Lorenzo Bianconi <lorenzo@kernel.org>, Ryder Lee <ryder.lee@mediatek.com>,
+ Shayne Chen <shayne.chen@mediatek.com>, Sean Wang
+ <sean.wang@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Jeff
+ Johnson <jjohnson@kernel.org>, Loic Poulain
+ <loic.poulain@oss.qualcomm.com>, Johannes Berg
+ <johannes@sipsolutions.net>, linux-wireless@vger.kernel.org,
  linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
  ath10k@lists.infradead.org, ath11k@lists.infradead.org,
- sw@simonwunderlich.de, se@simonwunderlich.de,
- Benjamin Koerner <bk@simonwunderlich.de>
-Subject: Re: [PATCH RFC mt76-next v2 1/2] wifi: make ath spectrum capture format
- reusable
-Date: Fri, 11 Dec 2026 22:12:28 +0100
-Message-ID: <14627869.RDIVbhacDa@sven-desktop>
-In-Reply-To: <20261211-spectrum-scan-v2-1-7026ec84466e@simonwunderlich.de>
+ sw@simonwunderlich.de, se@simonwunderlich.de, Benjamin Koerner
+ <bk@simonwunderlich.de>, Harshal Gohel <hg@simonwunderlich.de>
+Subject: Re: [PATCH RFC mt76-next v2 0/2] wifi: mt76: mt7996: spectrum scan
+ / IQ capture support
+In-Reply-To: <2085841.yKVeVyVuyW@sven-desktop>
 References: <20261211-spectrum-scan-v2-0-7026ec84466e@simonwunderlich.de>
- <20261211-spectrum-scan-v2-1-7026ec84466e@simonwunderlich.de>
+ <87bj6rsrtp.fsf@toke.dk> <2085841.yKVeVyVuyW@sven-desktop>
+Date: Sun, 13 Dec 2026 22:19:13 +0100
+X-Clacks-Overhead: GNU Terry Pratchett
+Message-ID: <875wwwswtq.fsf@toke.dk>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart14167713.dW097sEU6C";
- micalg="pgp-sha512"; protocol="application/pgp-signature"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_131240_686897_C0AE3139 
-X-CRM114-Status: GOOD (  16.86  )
+X-CRM114-CacheID: sfid-20261213_131923_983000_3E7F7861 
+X-CRM114-Status: UNSURE (   9.11  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -4.4 (----)
 X-BeenThere: ath10k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -80,121 +78,37 @@ List-Help: <mailto:ath10k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath10k>,
  <mailto:ath10k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath10k" <ath10k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---nextPart14167713.dW097sEU6C
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
-From: Sven Eckelmann <sven@narfation.org>
-To: Benjamin Koerner <bk@simonwunderlich.de>
-Date: Fri, 11 Dec 2026 22:12:28 +0100
-Message-ID: <14627869.RDIVbhacDa@sven-desktop>
-MIME-Version: 1.0
+Sven Eckelmann <sven@narfation.org> writes:
 
-On Friday, 11 December 2026 13:49:04 CET Benjamin Koerner wrote:
-> To be able to reuse the TLV-based spectrum capture format used for the
-> spectral scan feature of ath wifi driver family, move definitions to a
-> common header file and replace ath-specific naming.
+> On Friday, 11 December 2026 17:30:26 CET Toke H=C3=B8iland-J=C3=B8rgensen=
+ wrote:
+>> Benjamin Koerner <bk@simonwunderlich.de> writes:
+>>=20
+>> > This patch has been tested on a board using the MT7988A SoC and MT7996
+>> > Wi-Fi chip with a recent OpenWrt kernel (backporting took place as
+>> > necessary). However, the patch should just work fine in the normal
+>> > kernel tree.
+>>=20
+>> How did you test the affected ath drivers?
+>
+> The ath drivers only seem to have naming changes which don't affect the c=
+ode.=20
+> Build test should be enough:
+[..]
 
-As already mentioned in the reply to Toke's answer mail to the cover
-letter:
+> # no output - no changes in .text, .data, .rodata, modinfo, ...
 
-...
-common header file and replace the ath-specific naming with the
-following Coccinelle semantic patch:
+Yeah, totally fine, but as you say, please include this in the commit
+message.
 
-    @@
-    @@
-    - struct fft_sample_tlv
-    + struct spectrum_capture_tlv
+pw-bot: cr
 
-[...]
-> diff --git a/drivers/net/wireless/ath/spectral_common.h b/drivers/net/wireless/ath/spectral_common.h
-> index fe187c1fbeb0..6b66ecf746df 100644
-> --- a/drivers/net/wireless/ath/spectral_common.h
-> +++ b/drivers/net/wireless/ath/spectral_common.h
-> @@ -14,6 +14,8 @@
->   * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
->   */
->  
-> +#include <net/spectrum.h>
-> +
->  #ifndef SPECTRAL_COMMON_H
->  #define SPECTRAL_COMMON_H
-
-
- #ifndef SPECTRAL_COMMON_H
- #define SPECTRAL_COMMON_H
-+
-+#include <net/spectrum.h>
-
-> diff --git a/include/net/spectrum.h b/include/net/spectrum.h
-> new file mode 100644
-> index 000000000000..0ef47d9aa119
-> --- /dev/null
-> +++ b/include/net/spectrum.h
-> @@ -0,0 +1,24 @@
-[...]
-
-> +#include <linux/types.h>
-> +
-> +/* Spectrum capture format given to userspace via debugfs.
-> + *
-> + * Please keep the type/length at the front position and change
-> + * other fields after adding another sample type
-> + *
-> + * TODO: this might need rework when switching to nl80211-based
-> + * interface.
-> + */
-> +enum spectrum_capture_type {
-> +	ATH_FFT_SAMPLE_HT20 = 1,
-> +	ATH_FFT_SAMPLE_HT20_40,
-> +	ATH_FFT_SAMPLE_ATH10K,
-> +	ATH_FFT_SAMPLE_ATH11K,
-> +};
-> +
-> +struct spectrum_capture_tlv {
-> +	u8 type;	/* see spectrum_capture_type */
-> +	__be16 length;
-> +	/* type dependent data follows */
-> +} __packed;
-
-Please use an include guard and the correct includes.
-
-#ifndef __NET_SPECTRUM_H
-#define __NET_SPECTRUM_H
-
-#include <linux/compiler_attributes.h>
-#include <linux/types.h>
-
-...
-
-#endif /* __NET_SPECTRUM_H */
-
-
-Regards,
-	Sven
---nextPart14167713.dW097sEU6C
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part.
-Content-Transfer-Encoding: 7Bit
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQS81G/PswftH/OW8cVND3cr0xT1ywUCaxxnPAAKCRBND3cr0xT1
-y2w+AP9o4vIXknpBgBno4Y77XazxVRvWr6Uugq5eZnePkRaZQwEAqRMEXH4rnu3h
-EJKqyw5pSCTzFc9cYVQVj1xOX4DvRQk=
-=NDYI
------END PGP SIGNATURE-----
-
---nextPart14167713.dW097sEU6C--
-
-
-
+-Toke
 
