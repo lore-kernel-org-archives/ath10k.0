@@ -2,159 +2,145 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40617606A31A
-	for <ath10k@archiver.kernel.org>; Mon, 21 Dec 2026 10:20:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5D2F606A337
+	for <ath10k@archiver.kernel.org>; Mon, 21 Dec 2026 11:45:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j1PPU6xK;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UC9FuMJV;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dt4SaN+S
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KJpKM8hU;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WItS1SGF;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QauoTX7x
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/D0f0NBQJmWz89FDe+TGG5nAT66DMUrG6C9azT+3QM8=; b=j1PPU6xK6/Ze0Y
-	aZH2+HNWkzt2U+kXaj/+EHMnvlFfOfJscvlhZyTGbXpPg5CC8xVAsoj44ykzV0PWdXX8nHEomC5AV
-	NWBF+TXCdlnMY+TyUIJPzZjnbQmodkCOTJDue5eemp1oltFdZee1It7SuRbizAjFpAI+WyrPNtDN5
-	9aMgY0Zevg69mS1xmfVFRSvbAuWF/211ExqPBRaBwwCswtGZoceMlwHKV9365Gg6my3dpnNNql61Q
-	ubRGLG0NU9S2BnQTuTTBfg6RqHLPEdY5sdFj04hKOY7bA/JwUYFvgi1nqxxgHJqFVX6sY4CH0hx69
-	URdQGvKn4IofeFoQveFw==;
+	List-Owner; bh=2OHplrgZ+P7Aa7gQU96DXGwU9+4PaIYE4pYeralxRZM=; b=KJpKM8hUAWYysD
+	LVw9uF3GMHGzHFDhWJo0SynWgc0e9v0mlu2ayJ9r09GhOSKk5ohi4ONt5Bh53ald4meewXfAwB7KA
+	kQqU1uNSE94xok8kOuDZ/yck/3Sp+Yiz8KhczitxZdwpulLl0iYshVh59QE8LmdvrXTYCENuGCgbe
+	VqKTQH74Yo4j+Krpc/CDkHY1ed1A9sdN6bn4k3oJODhkvAEcDzwL6+IcmMjT54v92L1hVsct3Gf13
+	GGOOuU7qnGM39j3+/rnFn6E73XVvuW3kZTCBYC/zxjhcag3ZfxNzinlyVj4w9BpUTZZsC5H2uin71
+	si9odE1gjJtnwgjIPxaQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfaVG-00000007hpt-0qSt;
-	Mon, 21 Dec 2026 10:20:26 +0000
+	id 1xfbpZ-00000007rhc-2bUX;
+	Mon, 21 Dec 2026 11:45:29 +0000
 Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfaVD-00000007hpT-11pe
+	id 1xfbpX-00000007rgu-3hie
 	for ath10k@lists.infradead.org;
-	Mon, 21 Dec 2026 10:20:24 +0000
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL9nb4Y3015877
-	for <ath10k@lists.infradead.org>; Mon, 21 Dec 2026 10:20:22 GMT
+	Mon, 21 Dec 2026 11:45:29 +0000
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBVP4G1036929
+	for <ath10k@lists.infradead.org>; Mon, 21 Dec 2026 11:45:27 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	/D0f0NBQJmWz89FDe+TGG5nAT66DMUrG6C9azT+3QM8=; b=UC9FuMJVs/4rpAMa
-	TijNPg0Yjp9eR+kAHC+ZuPMeQiejC16Sr3YFYcsyqP0YDhdYjjfISm2Zkxv/Ynwo
-	MDPFT2Dv62+xlov5bGbapl0KohO/Nyne9e/UDjd5qGrmL3/fqny4YItDoUcInXFf
-	xB3FGqBWjL72FqX+HOzYNJl6FX7vP3t16QiM6qR/elkaeK0f7f7s1FLbBHCZDnYC
-	VP7DKzdvgTFZSupdGsCzxMtQEsFwst+sbwQhHMBGvIOP+40aY5cuC/FkrylyCLRj
-	scu8KJdS/wjCRN1kJHb0KXGNRwm9aMS2lyWfCrtBci4HpafFxmlZ3GXhcKRKTise
-	AMsb0Q==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy188sre-1
+	2OHplrgZ+P7Aa7gQU96DXGwU9+4PaIYE4pYeralxRZM=; b=WItS1SGFTrBzwYKf
+	7Nsd0HaBlqMXfVeH65u/GAQrTpBps2bUdJKYVztqRj/iHX8FP3G6jH7cBAS+af/H
+	Ekea+mGVnqyfOpaFIK9qlW4qrfu7SLV1x4Ed6vP50pzGSnH4VfXx/FBMbpabHkEK
+	x3xINYOypLllkB6LcL6sz/6e9EHJbI2FoxPiwSEsSgUEZPAw6JkdCYPt1xrnwURQ
+	DiEkTvgoBMXQ2NVGjPl0EYFICjSbsM6btyKfxtW3k4h5OubzbvOCqvaEvv618L1n
+	gbS7jawx+gOI51BZqkKPcneFXUZ0phggAVXux3TP+DW8QYVxheBAMRvIqFxKjAdL
+	yIx2xA==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy3rh1k6-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <ath10k@lists.infradead.org>; Mon, 21 Dec 2026 10:20:22 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-95446817e16so142983085a.0
-        for <ath10k@lists.infradead.org>; Mon, 21 Dec 2026 02:20:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797848421; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dNSMMWWN5Csw2GWIvxBHwEwiPPtTAf5SQ1O/L832iLlaCFJk5q4F/VZXETGCOVGA3V
-         2Iirj/llaQY7qFOYUqKN5nnF8V5Vl2hv+it714PN8RZr4K1UR1m1jcRBE4pskimROhmy
-         4eXH8CBOaCIQtQwpKnUkzuCJjSwoPmiYudjt6lnsftq7+10Iv737Tzak0qePWtyWwbfD
-         6EZ/MnNXiV32YYEzLpHkNPTd14Pzqpuq05SAYdtUab1rUH73tARLCHQ0SSEhL1rnTJ7m
-         1J0V5V8WaR4r8igq0WXbtoeTw5/kQ2QGKNL6cKN9877rIDEDE32udsP00iblSJ2HyBse
-         DsSg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=/D0f0NBQJmWz89FDe+TGG5nAT66DMUrG6C9azT+3QM8=;
-        fh=83xvw0ZKgNrrelUw50ac6+03FQc6GKQrVdgpEevbENI=;
-        b=oomPryQYQBNEMACqeK3MZ7qpOs9G6UNMsgvqGXISxYUE4bor88cqOpi/Zq7GY1xqLa
-         TokGXSdNr1DZS1gYeIftuvcTy8L7L4PclKDIVd6cPrvAriVKVLWe1D3he/6lfdFdKunt
-         l9lJQ6oZovQs/Wxogm5vMNWPkPejJK0Pjg0eCN4u87k+RBnKANOMN5M5tgr8Hw5isfif
-         qI8SUzkqSzfa+sIqlP13VNIEoF5pf1hkrdToZRZcFw0OtzR64knjewQBau/azVDmxchK
-         nOEWdt05oMPWMdwLWUuRD497gItpSfXvQXiemVWUTVUZ8uJyrWXjOkfs1wSlEJzGb6kR
-         IHkA==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	for <ath10k@lists.infradead.org>; Mon, 21 Dec 2026 11:45:26 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b574438300so5697287a91.3
+        for <ath10k@lists.infradead.org>; Mon, 21 Dec 2026 03:45:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797848421; x=1798453221; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/D0f0NBQJmWz89FDe+TGG5nAT66DMUrG6C9azT+3QM8=;
-        b=dt4SaN+SoLWPaXMj/EteD7ejjVigYobuJvuqS/MW2B0K4eI/OaYduFpN+US/66O0Ch
-         g35tI82mps9SAi8NGAaXxTgHNmiKMqtFh0Oz2t2Q3rWyR8WpR9DqcrHTzfljTMsIfDQ8
-         +5BzoRh9JZQGRhRPn53ccRLIaRh1BL8ZV8y6GbxZrCqhELwhOUOxDaNZVKs9khiezH2d
-         3la1zN3tTJh0Bhmrb8PjYnBz6rArUcbmI/Jbb6sfME9i8u+fRNXAwbpUd6vUur7mL+Yo
-         O7IlQo9zQL+GQs255EoisnmDkuX+XPOfKD7i9dDx/x9/VvXS36Gyea8Eix8jDLXPIdSW
-         ukWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797848421; x=1798453221;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797853526; x=1798458326; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/D0f0NBQJmWz89FDe+TGG5nAT66DMUrG6C9azT+3QM8=;
-        b=pUU3iFou8nok7Onq9jkBRK8AKcHPpnnjdOkwo2y0VWQA2XITaBQDS/DmGCC83UZ41b
-         WnafQU19VttZqDkZuZ6Hpeky1gL00x8b1UPA2MQoPbsbgcXZtVVRfH7C3BZVr5NJzzCN
-         4YwPrByCgy6lmwXRuRjRiJgNlaXgBO+yhInEe5O7VFkjHTf878MDYA2hxPaEj4psy/6p
-         pvkIDy8Qn/IbbMYjhkn3tnaPVyc05vRJHCD9Pp3fYnwKjKxATwlM9oVfmDW5IlfIpI3x
-         D1ich+vy27HBQ7u6D7b88EFJ0kmIBTzELmOk48zKJ9wm6o9PAo73V9VGn4uuSMbWs5cG
-         7tDA==
-X-Forwarded-Encrypted: i=1; AL+hErF7P3ohg/7YyhRCG9cjJwmXUyZC+OlP7PhpX+qxL5Bb3a76IK0l3aLxFrDCrDH34oL3pOtwzO8=@lists.infradead.org
-X-Gm-Message-State: AB4q+uH1FCb0XHejXJyT3OlfwEByPDoPLB0jZ2ZTFg1GRdqJbcdKQ+Ma
-	V2QFSR9836J2lp3x8Gu5Cnov5WaVjlCPZfkIZatpib/q1iOS/wdS2Wrl66ESxPHWGiRwFzyB49s
-	JAPH5e86t4BBONwk+px79TMy3C+giXDCN+4Rxt7Aig1mtmFbOr9f2WuwU2ZfVHoXwvo8Vy3m4z0
-	LZlHYMO6XqCMbFVVDBaPAmvmHWwobZK1ZZjTUi1bQ=
-X-Gm-Gg: AZFdTZdEOl178QuNn4XWpSPFiA5pOWLwZRUqHBHkSklYr1441h0CW5//SvK9o16tf8L
-	Hc6TE2V0LLnW25dnHMOLttYcujmFY11wBGtMMrZxNKehtcMRWdKixXBySTQQuOuHNiXtIWeas3u
-	OC/Q9a8XcW/syACkpKwTKUylT6HK7RWKqJJiI9kCKlTEgkfEaDvp1h4GyxX63ohudNM68+699J6
-	yItBtCegbUX1XIcTigmvwId9Xa6gCk0moAUB4XF5MSAx2hH+OwY3QgHQRSWwcXmNGS/62Z4cDPq
-	lxHtSKBYlYN1Ty5a6ff861aPvlJVgypzOTk2mbo=
-X-Received: by 2002:a05:620a:2941:b0:949:7bb1:ac5d with SMTP id af79cd13be357-951dde97ea0mr1259962885a.38.1797848421600;
-        Mon, 21 Dec 2026 02:20:21 -0800 (PST)
-X-Received: by 2002:a05:620a:2941:b0:949:7bb1:ac5d with SMTP id
- af79cd13be357-951dde97ea0mr1259958985a.38.1797848421109; Mon, 21 Dec 2026
- 02:20:21 -0800 (PST)
+        bh=2OHplrgZ+P7Aa7gQU96DXGwU9+4PaIYE4pYeralxRZM=;
+        b=QauoTX7xBZ+ga2MxMBCQlvR+jYjwUrWI2caLIfpxXqViEyapRV1frFbJCfCi4tP7xI
+         /LuRQjP5rjLKWaBGZyT3rkIkhHalcT5scGl6xU0V+5/pXPHRxnp5vhRVb0ORUiVMlzxZ
+         thMYATOe5oMll95iK5YYhYRJvepVAYE7OYwbOn4M3TncfjTHf8eWOE7Q1IpoPAqjkrtk
+         dtUJnnB5XZPcreLLL5/mnlNPiSh/jGf9hsv4rvU7qRneU/DZhF7OS9TZpmIl1LNHM707
+         pSE9M0udO16kXdTJxGFDiuNMN/R1AGZvHrzb2lbTw1JxiAyx6Lj6cETEZsuTvnLId/Mi
+         jLig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797853526; x=1798458326;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2OHplrgZ+P7Aa7gQU96DXGwU9+4PaIYE4pYeralxRZM=;
+        b=UxJCF0HDUQVRmVrOfDV/rGtH4zXuqy+Wr0OFAG0t+2bbCKie4zIDUiHIW9ITd/SuVc
+         UdF7vnZGrSs+AAA5qYe5EJRRednvF7eKGgfEY8A+Sxm5RZOVoRTyachMATsC8ewgMKVv
+         tKd0+M5IZuH/Zl8XQLhQMYKSxTfmG8N9sVc2UhQILQBT+mFvT4F0PD/dEmVFAIDWN48b
+         c2VC+upH8piJeiAHSFCjTX3GLIkhDG7Ke/MNb4qI1O6B/QxN83s8gOAII/ifku4cKIt3
+         w34jhrPXdPmIROUg0LNkHsCLUluQSTwZUZlaiGmxRiu/khnnNUfrNbK/O9/WAWb+aNVZ
+         lsiA==
+X-Gm-Message-State: AB4q+uGyRGYWGAvJhS9YQ86wjsfTTEyfGZ6IvTeKnSfyR63nKyNfl3TA
+	npl9qCyvy7F2tlM3CUhVfuAxZstHP3a8tf3f+OnC70mHV6gNSfVwIFkskRKSJMNA0RizvWV2Jhx
+	4DhgZPCF9mElreAFnpyz9gqs8OMjvUbf+4OHftI9S0tAMhJ/aQEF6tkPGJ5gIc67FhRKrn9dS0M
+	r23A==
+X-Gm-Gg: AZFdTZemF5+8DUeL7UzRRrIuJwBiwWacb64hNW6v5tevKAG2M7/AUF1e7K79bpoqwuy
+	6YSDMWXz9JZONLZkFyP/Q/W2cies75y528nQwINvffALcZFPxQL3rBkihQgw7pRAXS79/mLACbe
+	Cy41UYEJt4qN5GYa6g2ggHRedz6ZosY6B9XXraILtMbiiG3uOYct0O/gIKXQ9bPRsrOWbfaFq6e
+	33WIkjCG4/ED9NcMS84lvAS+YN/T5uPLnOXmvR+Fs2VXaPvMZA27YTObdsvZERWogWU74G58BY4
+	+VMqyDt6CnjY2+raXDetjMadR+Rr2jFTM8LAuGJHEzbmCWY5Oe79B81XsBA2BITbtxDvQjTfDxo
+	v1UX2qciOuqX+OWB/2RAyh/Jvc4hBZMAkfGM82K4Sx2niP9Kn5qGjaciZJgyPL1KiS7OcrLA3zT
+	UDRG6J98nXFu7bOGPenaOpPLD9hoJcvLTsO5lW+h8=
+X-Received: by 2002:a17:90b:5805:b0:3b5:c6b9:7de6 with SMTP id 98e67ed59e1d1-3b9b3d74ee3mr5284869a91.51.1797853525981;
+        Mon, 21 Dec 2026 03:45:25 -0800 (PST)
+X-Received: by 2002:a17:90b:5805:b0:3b5:c6b9:7de6 with SMTP id 98e67ed59e1d1-3b9b3d74ee3mr5284850a91.51.1797853525457;
+        Mon, 21 Dec 2026 03:45:25 -0800 (PST)
+Received: from [10.133.33.187] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a9a72c6dsm11895098a91.11.2026.12.21.03.45.23
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 03:45:25 -0800 (PST)
+Message-ID: <dd1a9dde-7af9-43db-ba1d-c87a981a2fb9@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 19:45:22 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261215204826.32040-1-tomaspaukrt@email.cz> <20261215204826.32040-2-tomaspaukrt@email.cz>
-In-Reply-To: <20261215204826.32040-2-tomaspaukrt@email.cz>
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 11:20:09 +0100
-X-Gm-Features: Aa3M54oJCCuTbRBG0xAmb9N009HzNOGZaL_VzOXIolmB4Hia1nzQyvc5D958GN8
-Message-ID: <CAFEp6-2bcpvcEBTO9u=jW8eN9OJRKfQM3fB05UDDzPPJDH-rjA@mail.gmail.com>
-Subject: Re: [PATCH ath-next v2 1/5] wifi: ath10k: complete key installation
- on WMI event
-To: Tomas Paukrt <tomaspaukrt@email.cz>
-Cc: jjohnson@kernel.org, linux-wireless@vger.kernel.org,
-        ath10k@lists.infradead.org, a.bondar@8devices.com, felix@kaechele.ca,
-        david@ixit.cz
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-GUID: JHZ9K1iyf1Al6PG_QG79gAwsolJM_cTA
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyNiBTYWx0ZWRfX/7JXCaLDqQE5
- 2MyFcGAOaO74wqlrYQA4ArnE3EBXykv6KfbYNQWvJWqkFIz3oHN3NT9Soj5ltOv6L5lSNTHsvrC
- f/ghPYK0Vgjadpd/74lWsS0J/IA737Q=
-X-Authority-Analysis: v=2.4 cv=CK6/zhrD c=1 sm=1 tr=0 ts=6b28fd66 cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=eoimf2acIAo5FJnRuUoq:22 a=htAdOrBty9NNaBBOsKgA:9 a=QEXdDO2ut3YA:10
- a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-ORIG-GUID: JHZ9K1iyf1Al6PG_QG79gAwsolJM_cTA
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyNiBTYWx0ZWRfX2z4uriZFhScO
- XICGcs1VH+5tfr2W16FORc884Et697ybuucL6MxFrhmY38qW9/x4Ymv0DGGAxBQBr+LJFGzB3XY
- VotTrKgnrIPKOIzKbUN96AxXgK1PyjlTiTW612b8W6OTobcioovWt959H5z11MzyJbEaVvg+ZA4
- Nv6ZOEWPWNqoJ5FIw5P4zTpowxlvcCUNaGPvPi9FdSbyyrDmKAnJX/TWq80X37B/9xPmPxD5ULk
- 5tTHKAPj/I5oqxTCQ8gJtmlwZ2FFuqaSzhsn8do/+lIdXSJpS6zgfYmjBDJlCR8rmLMLX5em6qO
- DwQHre1c4wvey+gJ2rnjKB3zJaojJKD05K06OFYKFrYfv1J0KQObSfTd+NSlGXK7Xor9EO2i3ti
- vC2W6nBJQ3g+CISbBFCylQAU/C7gKn1hQYIOdkpLyrMuL9K2/IjhlAjqd1YoXYCSgqwMpD5DbN3
- 7YOdbqf6mWOjo0DcUcQ==
+User-Agent: Mozilla Thunderbird
+Subject: Re: ath10k: QCA6174 hw3.2 DMAR write fault on RX of 802.11k Beacon
+ Request (fw WLAN.RM.4.4.1-00309)
+To: =?UTF-8?Q?=C5=81ukasz_Budzynowski?= <lbudzynowski@gmail.com>,
+        herrwaldo@gmail.com
+Cc: ath10k@lists.infradead.org, linux-wireless@vger.kernel.org
+References: <CALmxZEMKtR-A467EU2dzYODt7hkij4Sd2t0Z8En=LsJZFsoedQ@mail.gmail.com>
+Content-Language: en-US
+From: Kang Yang <kang.yang@oss.qualcomm.com>
+In-Reply-To: <CALmxZEMKtR-A467EU2dzYODt7hkij4Sd2t0Z8En=LsJZFsoedQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyOSBTYWx0ZWRfX4CpDpq6T+AF7
+ 7wjXM6LTGGlNx9tOrqTIaGKFqVwerYtBWvTNkaMUSbYd2+ZVCJ0FAv9PeDF2zrB1v5i1K+0dszE
+ K9QOysZMJuu39zKfOBiLokB7Ia1JHraAGuxbtqmsbVzDoQT+28bVWDWJA42RfDuh1pmG1iG++pD
+ ceEfOB9hU6epKV2BeXcrSE8Pt6ddL+eDj2zzdz3XGr/Gl3k7gG1a6XlTVOqFqXKPYDzudsaQ8Ct
+ ofmgPeLodO3ky4szAtZNru6KBVrmXxRI33LekE6zIdThn8tkzcRqJb2k5J2tBglwJuZ7mBTZRmf
+ OzzHO5jOcUFfioX19Ee1rU6a/uBSHzORlZm4WT3cCTdKODg4l2UcPt1wb+Ke4hoN3q3ejvKkrTv
+ voNjCiC/yMBI+kbDsGVZo8xZbFrrxxu/3MgLJRCqJP8O6rsro9akSHMnX5jwIgwU0J8C7G8QzJD
+ JzTK5StndzRrn+CLzzw==
+X-Proofpoint-GUID: 0hPazxw3ukL5YW5VeTRm0BAImRFI-2WF
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyOSBTYWx0ZWRfXwPQ240Lssh1+
+ VVX43TQ34Lqx+EhArpfHnoCDBmSEuhFZNjxoM9Z2Ebt0onbjNfs8XYWtpRkAEvZ41K57un0p8tW
+ mloP5JWFf6wcaRrboxaLyD3tjJWdQYY=
+X-Authority-Analysis: v=2.4 cv=GYSCDgXL c=1 sm=1 tr=0 ts=6b291156 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=NEAV23lmAAAA:8 a=vliRpCxjAAAA:20 a=Vt2AcnKqAAAA:8 a=JfrnYn6hAAAA:8
+ a=vF7HM7XGAAAA:8 a=pGLkceISAAAA:8 a=ycB9A3lDSo1CAwkvFmwA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=uKXjsCUrEbL0IQVhDsJ9:22 a=v10HlyRyNeVhbzM4Lqgd:22
+ a=1CNFftbPRP8L7MoqJWF3:22 a=bNn2QJc11pDkoTYzAKk6:22 a=bA3UWDv6hWIuX7UZL3qL:22
+X-Proofpoint-ORIG-GUID: 0hPazxw3ukL5YW5VeTRm0BAImRFI-2WF
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
+ definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 bulkscore=0 suspectscore=0 spamscore=0
- lowpriorityscore=0 adultscore=0 clxscore=1015 priorityscore=1501
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210026
+ lowpriorityscore=0 spamscore=0 adultscore=0 suspectscore=0 phishscore=0
+ malwarescore=0 impostorscore=0 priorityscore=1501 clxscore=1015 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210029
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_022023_291550_471145F7 
-X-CRM114-Status: GOOD (  27.03  )
+X-CRM114-CacheID: sfid-20261221_034527_925105_3EFBC961 
+X-CRM114-Status: GOOD (  16.19  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: ath10k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -166,110 +152,74 @@ List-Help: <mailto:ath10k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath10k>,
  <mailto:ath10k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath10k" <ath10k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Tomas,
 
-On Tue, Dec 15, 2026 at 9:49=E2=80=AFPM Tomas Paukrt <tomaspaukrt@email.cz>=
- wrote:
->
-> Key installation waits for the HTT security indication, but some
-> firmware sends it late or not at all. QCA9377-7 (USB) sends it for a
-> group key up to 5 seconds after the installation and never for a
-> pairwise key deletion, so the wait times out and the station gets
-> disconnected:
->
->   usb 1-1.1: failed to install key for vdev 0 peer c4:93:00:3b:6c:f9: -11=
-0
->   wlan0: failed to set key (2, ff:ff:ff:ff:ff:ff) to hardware (-110)
->
-> QCA9379-3 (SDIO) shows the same issue on group rekeying.
->
-> WMI_VDEV_INSTALL_KEY_COMPLETE_EVENTID arrives within a millisecond for
-> every key installation and deletion, so complete the wait on this event.
-> Once the firmware is known to send it, stop completing the wait on the
-> HTT security indication, so that a late indication cannot end the wait
-> for the next key. Firmware without this event is not affected.
 
-Is there any reason not to move the completion entirely to this event?
-Or are we being cautious here because some firmware/hardware might not
-generate it?
+On 12/20/2026 11:09 PM, Łukasz Budzynowski wrote:
+> Thank you for documenting this issue.
+> 
+> We investigated similar Intel IOMMU DMA write faults affecting the
+> QCA6174 hw3.2 on Ubuntu 26.10, kernel 7.3.0-15 (firmware
+> WLAN.RM.4.4.1-00309-).
+> 
+> Our experiments identified a correlation between these faults and
+> protected outgoing HTT management frame transmission. We developed an
+> experimental workaround using isolated, bidirectionally mapped DMA
+> buffers.
+> 
+> Repeated reconnection tests and subsequent operation (over three hours
+> of current-boot filtered logs on the same laptop) showed no matching
+> DMAR faults, while WPA3, PMF and IOMMU protection remained enabled.
+> One peer-stats timeout was recorded at startup.
+> 
+> We have published the patch, diagnostic experiments, reproducible
+> build instructions, performance measurements and rollback procedures:
+> https://github.com/lbudzynowski/ath10k-qca6174-dma-fix/tree/999e9d083819976c85dde390cfae199e08db1a88
+> 
+> Detailed evidence:
+> https://github.com/lbudzynowski/ath10k-qca6174-dma-fix/blob/999e9d083819976c85dde390cfae199e08db1a88/evidence/followup-review.md
+> 
+> Independent CI confirmed successful compilation and on-disk rollback
+> in a container, not hardware. This is a local experimental workaround,
+> not a proposed production fix. We have not established that the
+> trigger or underlying cause is identical to either earlier report, nor
+> that DMA quiescence is guaranteed during reset failure.
+> 
+> This follow-up relates to both reports:
+> - James Prestwood, "DMA write/fault when 802.11w is enabled" (23 May
+> 2025): https://www.mail-archive.com/ath10k@lists.infradead.org/msg17088.html
+> - Tom Janssens, "ath10k: QCA6174 hw3.2 DMAR write fault on RX of
+> 802.11k Beacon Request (fw WLAN.RM.4.4.1-00309)" (22 September 2026):
+> https://lore-kernel.gnuweeb.org/linux-wireless/CAAsBusP02gPx6=i6rYqGr71xkUuCzpkG9ujE=DfuG2Y9qmPfXQ@mail.gmail.com/
+> 
+> Further hardware validation and maintainer feedback would be greatly
+> appreciated.
+> 
 
->
-> Tested-on: QCA9377 hw1.1 USB 0.0.0.111
-> Signed-off-by: Tomas Paukrt <tomaspaukrt@email.cz>
-> ---
->  drivers/net/wireless/ath/ath10k/core.h   | 1 +
->  drivers/net/wireless/ath/ath10k/htt_rx.c | 3 ++-
->  drivers/net/wireless/ath/ath10k/wmi.c    | 4 ++++
->  3 files changed, 7 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/net/wireless/ath/ath10k/core.h b/drivers/net/wireles=
-s/ath/ath10k/core.h
-> index dfee432615eb..1d325b4e4203 100644
-> --- a/drivers/net/wireless/ath/ath10k/core.h
-> +++ b/drivers/net/wireless/ath/ath10k/core.h
-> @@ -1154,6 +1154,7 @@ struct ath10k {
->         u8 cfg_rx_chainmask;
->
->         struct completion install_key_done;
-> +       bool install_key_wmi;
 
-Can make the naming a bit more clear like: has_wmi_key_complete.
+Hi Łukasz,
 
->
->         int last_wmi_vdev_start_status;
->         struct completion vdev_setup_done;
-> diff --git a/drivers/net/wireless/ath/ath10k/htt_rx.c b/drivers/net/wirel=
-ess/ath/ath10k/htt_rx.c
-> index ab2d373b4750..72dc3d928168 100644
-> --- a/drivers/net/wireless/ath/ath10k/htt_rx.c
-> +++ b/drivers/net/wireless/ath/ath10k/htt_rx.c
-> @@ -4180,7 +4180,8 @@ bool ath10k_htt_t2h_msg_handler(struct ath10k *ar, =
-struct sk_buff *skb)
->                           __le16_to_cpu(ev->peer_id),
->                           !!(ev->flags & HTT_SECURITY_IS_UNICAST),
->                           MS(ev->flags, HTT_SECURITY_TYPE));
-> -               complete(&ar->install_key_done);
+Thanks for the reproduction and evidence — useful independent corroboration.
 
-Add a short comment explaining that this preserves the legacy behavior
-of completing the key installation here when the firmware does not
-support the dedicated completion event.
+I'm sending a fix to the ath10k list with a different approach: map the 
+skb DMA_BIDIRECTIONAL in the PMF-protected mgmt TX paths, instead of a 
+bounce page. It fixes the IOMMU permission directly, covers all three TX 
+paths, and has no per-frame alloc/memcpy. Verified on QCA6174 hw3.2 + 
+AMD-Vi: 5/5 faults without the fix, 0/5 with it.
 
-> +               if (!READ_ONCE(ar->install_key_wmi))
-> +                       complete(&ar->install_key_done);
->                 break;
->         }
->         case HTT_T2H_MSG_TYPE_RX_FRAG_IND: {
-> diff --git a/drivers/net/wireless/ath/ath10k/wmi.c b/drivers/net/wireless=
-/ath/ath10k/wmi.c
-> index 67be6e8171cd..3192647e8816 100644
-> --- a/drivers/net/wireless/ath/ath10k/wmi.c
-> +++ b/drivers/net/wireless/ath/ath10k/wmi.c
-> @@ -5339,6 +5339,10 @@ void ath10k_wmi_event_vdev_install_key_complete(st=
-ruct ath10k *ar,
->                                                 struct sk_buff *skb)
->  {
->         ath10k_dbg(ar, ATH10K_DBG_WMI, "WMI_VDEV_INSTALL_KEY_COMPLETE_EVE=
-NTID\n");
-> +
-> +       /* the HTT security indication may come late or not at all */
-> +       WRITE_ONCE(ar->install_key_wmi, true);
-> +       complete(&ar->install_key_done);
->  }
->
->  void ath10k_wmi_event_inst_rssi_stats(struct ath10k *ar, struct sk_buff =
-*skb)
-> --
-> 2.43.0
->
+Janssens' RX Beacon Request case isn't covered — RX is already 
+FROM_DEVICE (writable), likely a different root cause(Don't have the 
+log, just a simple analysis).
 
-Regards,
-Loic
+
+> Best regards,
+> Łukasz Budzynowski & Athena (AI-assisted research)
+
 
