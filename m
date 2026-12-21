@@ -2,146 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5D2F606A337
-	for <ath10k@archiver.kernel.org>; Mon, 21 Dec 2026 11:45:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A5176085577
+	for <ath10k@archiver.kernel.org>; Mon, 21 Dec 2026 17:24:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KJpKM8hU;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WItS1SGF;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QauoTX7x
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OLzFjilR;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J/Gevs0G
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=2OHplrgZ+P7Aa7gQU96DXGwU9+4PaIYE4pYeralxRZM=; b=KJpKM8hUAWYysD
-	LVw9uF3GMHGzHFDhWJo0SynWgc0e9v0mlu2ayJ9r09GhOSKk5ohi4ONt5Bh53ald4meewXfAwB7KA
-	kQqU1uNSE94xok8kOuDZ/yck/3Sp+Yiz8KhczitxZdwpulLl0iYshVh59QE8LmdvrXTYCENuGCgbe
-	VqKTQH74Yo4j+Krpc/CDkHY1ed1A9sdN6bn4k3oJODhkvAEcDzwL6+IcmMjT54v92L1hVsct3Gf13
-	GGOOuU7qnGM39j3+/rnFn6E73XVvuW3kZTCBYC/zxjhcag3ZfxNzinlyVj4w9BpUTZZsC5H2uin71
-	si9odE1gjJtnwgjIPxaQ==;
+	List-Owner; bh=4MkYYsebS6fSwQCLSnEVdM4vRzNTrQO07AaaL0hYTqs=; b=OLzFjilR1FAA6Q
+	KV6qMR3Gpfjd+/YAs5DdA7ymOl661rgqAau8JBnIJoIJ+kt8OcYr8PTphWe6DDk0s8NdzYbrrXEcs
+	qpycyFYgYZMXoarQ4L9e7CuAc1qZ/piI7ZD7+2UCGNROEEMKfkwGCTl111UlEX4X4wOlUhUrJpisi
+	MLeWZXGYWwfIMaHHTmPL0qYdoel3yifcmxT5ceJrztQFCaDjWgmIg7Ha+gs5kBWMMEihAKN6wNXpZ
+	y7r7JOUh5KLQJe12hV5rgLW6lY+7ezH1NIfnMQNuV7Z+Sx7jkx+39AiC/nsiTlQVJtNgR32FTLhjK
+	SUrqZOYHs/xT0z2deNYA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfbpZ-00000007rhc-2bUX;
-	Mon, 21 Dec 2026 11:45:29 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xfh7T-00000008hDY-32jX;
+	Mon, 21 Dec 2026 17:24:19 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfbpX-00000007rgu-3hie
+	id 1xfh7R-00000008hBu-3Mvw
 	for ath10k@lists.infradead.org;
-	Mon, 21 Dec 2026 11:45:29 +0000
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBVP4G1036929
-	for <ath10k@lists.infradead.org>; Mon, 21 Dec 2026 11:45:27 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	2OHplrgZ+P7Aa7gQU96DXGwU9+4PaIYE4pYeralxRZM=; b=WItS1SGFTrBzwYKf
-	7Nsd0HaBlqMXfVeH65u/GAQrTpBps2bUdJKYVztqRj/iHX8FP3G6jH7cBAS+af/H
-	Ekea+mGVnqyfOpaFIK9qlW4qrfu7SLV1x4Ed6vP50pzGSnH4VfXx/FBMbpabHkEK
-	x3xINYOypLllkB6LcL6sz/6e9EHJbI2FoxPiwSEsSgUEZPAw6JkdCYPt1xrnwURQ
-	DiEkTvgoBMXQ2NVGjPl0EYFICjSbsM6btyKfxtW3k4h5OubzbvOCqvaEvv618L1n
-	gbS7jawx+gOI51BZqkKPcneFXUZ0phggAVXux3TP+DW8QYVxheBAMRvIqFxKjAdL
-	yIx2xA==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy3rh1k6-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <ath10k@lists.infradead.org>; Mon, 21 Dec 2026 11:45:26 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b574438300so5697287a91.3
-        for <ath10k@lists.infradead.org>; Mon, 21 Dec 2026 03:45:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797853526; x=1798458326; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2OHplrgZ+P7Aa7gQU96DXGwU9+4PaIYE4pYeralxRZM=;
-        b=QauoTX7xBZ+ga2MxMBCQlvR+jYjwUrWI2caLIfpxXqViEyapRV1frFbJCfCi4tP7xI
-         /LuRQjP5rjLKWaBGZyT3rkIkhHalcT5scGl6xU0V+5/pXPHRxnp5vhRVb0ORUiVMlzxZ
-         thMYATOe5oMll95iK5YYhYRJvepVAYE7OYwbOn4M3TncfjTHf8eWOE7Q1IpoPAqjkrtk
-         dtUJnnB5XZPcreLLL5/mnlNPiSh/jGf9hsv4rvU7qRneU/DZhF7OS9TZpmIl1LNHM707
-         pSE9M0udO16kXdTJxGFDiuNMN/R1AGZvHrzb2lbTw1JxiAyx6Lj6cETEZsuTvnLId/Mi
-         jLig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797853526; x=1798458326;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2OHplrgZ+P7Aa7gQU96DXGwU9+4PaIYE4pYeralxRZM=;
-        b=UxJCF0HDUQVRmVrOfDV/rGtH4zXuqy+Wr0OFAG0t+2bbCKie4zIDUiHIW9ITd/SuVc
-         UdF7vnZGrSs+AAA5qYe5EJRRednvF7eKGgfEY8A+Sxm5RZOVoRTyachMATsC8ewgMKVv
-         tKd0+M5IZuH/Zl8XQLhQMYKSxTfmG8N9sVc2UhQILQBT+mFvT4F0PD/dEmVFAIDWN48b
-         c2VC+upH8piJeiAHSFCjTX3GLIkhDG7Ke/MNb4qI1O6B/QxN83s8gOAII/ifku4cKIt3
-         w34jhrPXdPmIROUg0LNkHsCLUluQSTwZUZlaiGmxRiu/khnnNUfrNbK/O9/WAWb+aNVZ
-         lsiA==
-X-Gm-Message-State: AB4q+uGyRGYWGAvJhS9YQ86wjsfTTEyfGZ6IvTeKnSfyR63nKyNfl3TA
-	npl9qCyvy7F2tlM3CUhVfuAxZstHP3a8tf3f+OnC70mHV6gNSfVwIFkskRKSJMNA0RizvWV2Jhx
-	4DhgZPCF9mElreAFnpyz9gqs8OMjvUbf+4OHftI9S0tAMhJ/aQEF6tkPGJ5gIc67FhRKrn9dS0M
-	r23A==
-X-Gm-Gg: AZFdTZemF5+8DUeL7UzRRrIuJwBiwWacb64hNW6v5tevKAG2M7/AUF1e7K79bpoqwuy
-	6YSDMWXz9JZONLZkFyP/Q/W2cies75y528nQwINvffALcZFPxQL3rBkihQgw7pRAXS79/mLACbe
-	Cy41UYEJt4qN5GYa6g2ggHRedz6ZosY6B9XXraILtMbiiG3uOYct0O/gIKXQ9bPRsrOWbfaFq6e
-	33WIkjCG4/ED9NcMS84lvAS+YN/T5uPLnOXmvR+Fs2VXaPvMZA27YTObdsvZERWogWU74G58BY4
-	+VMqyDt6CnjY2+raXDetjMadR+Rr2jFTM8LAuGJHEzbmCWY5Oe79B81XsBA2BITbtxDvQjTfDxo
-	v1UX2qciOuqX+OWB/2RAyh/Jvc4hBZMAkfGM82K4Sx2niP9Kn5qGjaciZJgyPL1KiS7OcrLA3zT
-	UDRG6J98nXFu7bOGPenaOpPLD9hoJcvLTsO5lW+h8=
-X-Received: by 2002:a17:90b:5805:b0:3b5:c6b9:7de6 with SMTP id 98e67ed59e1d1-3b9b3d74ee3mr5284869a91.51.1797853525981;
-        Mon, 21 Dec 2026 03:45:25 -0800 (PST)
-X-Received: by 2002:a17:90b:5805:b0:3b5:c6b9:7de6 with SMTP id 98e67ed59e1d1-3b9b3d74ee3mr5284850a91.51.1797853525457;
-        Mon, 21 Dec 2026 03:45:25 -0800 (PST)
-Received: from [10.133.33.187] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a9a72c6dsm11895098a91.11.2026.12.21.03.45.23
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 03:45:25 -0800 (PST)
-Message-ID: <dd1a9dde-7af9-43db-ba1d-c87a981a2fb9@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 19:45:22 +0800
+	Mon, 21 Dec 2026 17:24:17 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 15268623C5;
+	Mon, 21 Dec 2026 17:24:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EDCB1F000E4;
+	Mon, 21 Dec 2026 17:24:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873856;
+	bh=4MkYYsebS6fSwQCLSnEVdM4vRzNTrQO07AaaL0hYTqs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=J/Gevs0Gxe0euP3JVur8oxWCMeprz4NzPJjjLT9Z9wOARn/Yfv/kXHB77l/Zdgyij
+	 R7E4fiZLR5n4SN9B3lpt9y7JtUmmzhHPWjgelLzosIj7i5PPUogcT8z5XpbwtLGGe1
+	 EFnlWxUXdRG5k7XohNIQ4J6HCl5e6nuu8AiOXwWWI92QATLBtC/AhaMrbPqdHlX0uT
+	 F3ZxN8raqPtHRj3tjWEHeZdrFIGyb2R7FZyYOGwIiyd128HkzJy0rjt2kV1vIJOEYG
+	 t5pIt2x2l0wOHGHcqbBuvMQcw1bYHDLWTaeTH6ooju6XVYBvtQ7FN3RTJbxXVPPtbf
+	 rqTGOK33YfXNg==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Linus Torvalds <torvalds@linux-foundation.org>,
+	Jeff Johnson <jjohnson@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	ath10k@lists.infradead.org,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] ath10: set 'hw_restart_disconnect' for qca6174 hw3.2
+Date: Mon, 21 Dec 2026 11:54:35 -0500
+Message-ID: <20261221171316.1184659-360-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: ath10k: QCA6174 hw3.2 DMAR write fault on RX of 802.11k Beacon
- Request (fw WLAN.RM.4.4.1-00309)
-To: =?UTF-8?Q?=C5=81ukasz_Budzynowski?= <lbudzynowski@gmail.com>,
-        herrwaldo@gmail.com
-Cc: ath10k@lists.infradead.org, linux-wireless@vger.kernel.org
-References: <CALmxZEMKtR-A467EU2dzYODt7hkij4Sd2t0Z8En=LsJZFsoedQ@mail.gmail.com>
-Content-Language: en-US
-From: Kang Yang <kang.yang@oss.qualcomm.com>
-In-Reply-To: <CALmxZEMKtR-A467EU2dzYODt7hkij4Sd2t0Z8En=LsJZFsoedQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyOSBTYWx0ZWRfX4CpDpq6T+AF7
- 7wjXM6LTGGlNx9tOrqTIaGKFqVwerYtBWvTNkaMUSbYd2+ZVCJ0FAv9PeDF2zrB1v5i1K+0dszE
- K9QOysZMJuu39zKfOBiLokB7Ia1JHraAGuxbtqmsbVzDoQT+28bVWDWJA42RfDuh1pmG1iG++pD
- ceEfOB9hU6epKV2BeXcrSE8Pt6ddL+eDj2zzdz3XGr/Gl3k7gG1a6XlTVOqFqXKPYDzudsaQ8Ct
- ofmgPeLodO3ky4szAtZNru6KBVrmXxRI33LekE6zIdThn8tkzcRqJb2k5J2tBglwJuZ7mBTZRmf
- OzzHO5jOcUFfioX19Ee1rU6a/uBSHzORlZm4WT3cCTdKODg4l2UcPt1wb+Ke4hoN3q3ejvKkrTv
- voNjCiC/yMBI+kbDsGVZo8xZbFrrxxu/3MgLJRCqJP8O6rsro9akSHMnX5jwIgwU0J8C7G8QzJD
- JzTK5StndzRrn+CLzzw==
-X-Proofpoint-GUID: 0hPazxw3ukL5YW5VeTRm0BAImRFI-2WF
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyOSBTYWx0ZWRfXwPQ240Lssh1+
- VVX43TQ34Lqx+EhArpfHnoCDBmSEuhFZNjxoM9Z2Ebt0onbjNfs8XYWtpRkAEvZ41K57un0p8tW
- mloP5JWFf6wcaRrboxaLyD3tjJWdQYY=
-X-Authority-Analysis: v=2.4 cv=GYSCDgXL c=1 sm=1 tr=0 ts=6b291156 cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=NEAV23lmAAAA:8 a=vliRpCxjAAAA:20 a=Vt2AcnKqAAAA:8 a=JfrnYn6hAAAA:8
- a=vF7HM7XGAAAA:8 a=pGLkceISAAAA:8 a=ycB9A3lDSo1CAwkvFmwA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=uKXjsCUrEbL0IQVhDsJ9:22 a=v10HlyRyNeVhbzM4Lqgd:22
- a=1CNFftbPRP8L7MoqJWF3:22 a=bNn2QJc11pDkoTYzAKk6:22 a=bA3UWDv6hWIuX7UZL3qL:22
-X-Proofpoint-ORIG-GUID: 0hPazxw3ukL5YW5VeTRm0BAImRFI-2WF
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 spamscore=0 adultscore=0 suspectscore=0 phishscore=0
- malwarescore=0 impostorscore=0 priorityscore=1501 clxscore=1015 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210029
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_034527_925105_3EFBC961 
-X-CRM114-Status: GOOD (  16.19  )
-X-Spam-Score: -2.8 (--)
 X-BeenThere: ath10k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -152,74 +81,316 @@ List-Help: <mailto:ath10k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath10k>,
  <mailto:ath10k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath10k" <ath10k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Linus Torvalds <torvalds@linux-foundation.org>
 
+[ Upstream commit 13781efe819fdb9a5f5b786f7711214566dde6f0 ]
 
-On 12/20/2026 11:09 PM, Łukasz Budzynowski wrote:
-> Thank you for documenting this issue.
-> 
-> We investigated similar Intel IOMMU DMA write faults affecting the
-> QCA6174 hw3.2 on Ubuntu 26.10, kernel 7.3.0-15 (firmware
-> WLAN.RM.4.4.1-00309-).
-> 
-> Our experiments identified a correlation between these faults and
-> protected outgoing HTT management frame transmission. We developed an
-> experimental workaround using isolated, bidirectionally mapped DMA
-> buffers.
-> 
-> Repeated reconnection tests and subsequent operation (over three hours
-> of current-boot filtered logs on the same laptop) showed no matching
-> DMAR faults, while WPA3, PMF and IOMMU protection remained enabled.
-> One peer-stats timeout was recorded at startup.
-> 
-> We have published the patch, diagnostic experiments, reproducible
-> build instructions, performance measurements and rollback procedures:
-> https://github.com/lbudzynowski/ath10k-qca6174-dma-fix/tree/999e9d083819976c85dde390cfae199e08db1a88
-> 
-> Detailed evidence:
-> https://github.com/lbudzynowski/ath10k-qca6174-dma-fix/blob/999e9d083819976c85dde390cfae199e08db1a88/evidence/followup-review.md
-> 
-> Independent CI confirmed successful compilation and on-disk rollback
-> in a container, not hardware. This is a local experimental workaround,
-> not a proposed production fix. We have not established that the
-> trigger or underlying cause is identical to either earlier report, nor
-> that DMA quiescence is guaranteed during reset failure.
-> 
-> This follow-up relates to both reports:
-> - James Prestwood, "DMA write/fault when 802.11w is enabled" (23 May
-> 2025): https://www.mail-archive.com/ath10k@lists.infradead.org/msg17088.html
-> - Tom Janssens, "ath10k: QCA6174 hw3.2 DMAR write fault on RX of
-> 802.11k Beacon Request (fw WLAN.RM.4.4.1-00309)" (22 September 2026):
-> https://lore-kernel.gnuweeb.org/linux-wireless/CAAsBusP02gPx6=i6rYqGr71xkUuCzpkG9ujE=DfuG2Y9qmPfXQ@mail.gmail.com/
-> 
-> Further hardware validation and maintainer feedback would be greatly
-> appreciated.
-> 
+I suspect all the ath10 cases should set this flag (or the test for it
+in ath10k_reconfig_complete() should just be deleted), but this is the
+only hardware I can actually test.
 
+I've been running this on my old Dell XPS 13 for most of a month now,
+and for the first time in the years I've had this laptop, the wireless
+no longer needs a manual restart every once in a while when the firmware
+goes tits up.
 
-Hi Łukasz,
+What apparently happens is that the firmware restart resets a wifi mac
+sequence number, and as a result the AP will no longer talk to the
+machine because the sequence number has jumped to the past.  End result:
+everything _looks_ fine after the firmware restart, but no actual
+traffic goes through.
 
-Thanks for the reproduction and evidence — useful independent corroboration.
+[ See also commits 2c3fc50591ff ("ath10k: Trigger sta disconnect on
+  hardware restart") and 75bd32f5ce94 ("wifi: ath10k: Trigger STA
+  disconnect after reconfig complete on hardware restart").
 
-I'm sending a fix to the ath10k list with a different approach: map the 
-skb DMA_BIDIRECTIONAL in the PMF-protected mgmt TX paths, instead of a 
-bounce page. It fixes the IOMMU permission directly, covers all three TX 
-paths, and has no per-frame alloc/memcpy. Verified on QCA6174 hw3.2 + 
-AMD-Vi: 5/5 faults without the fix, 0/5 with it.
+  I'm just parroting that first commit message, I don't actually know
+  anything about how the ath10 hardware restart works or how the AP
+  sequence numbers affect the time of day.
 
-Janssens' RX Beacon Request case isn't covered — RX is already 
-FROM_DEVICE (writable), likely a different root cause(Don't have the 
-log, just a simple analysis).
+  Somebody who knows the driver better should decide if this whole
+  restart should be made unconditional for all ath10 versions or whether
+  the list of entries that set the restart flag should be extended, or
+  whether it really is just a couple of special cases ... ]
 
+Cc: Jeff Johnson <jjohnson@kernel.org>
+Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
 
-> Best regards,
-> Łukasz Budzynowski & Athena (AI-assisted research)
+LLM Generated explanations, may be completely bogus:
+
+This commit belongs in the 7.3.6 tree. It turns on an existing firmware-
+restart recovery for QCA6174 hw3.2 PCI, the chip in Linus's Dell XPS 13,
+so a firmware crash reconnects the station instead of leaving the link
+up with no traffic.
+
+The checkout is 7.3.6 (`Makefile` `VERSION`/`PATCHLEVEL`/`SUBLEVEL`,
+`git describe` `v7.3.6-9106-gd1461b6bd0c5b`). At tag `v7.3.6` the
+QCA6174 hw3.2 PCI entry still has `hw_restart_disconnect = false`. The
+recovery code that consumes the flag is already present and unchanged
+relative to that tag.
+
+## Phase 1: Commit message forensics
+
+**Step 1.1.** Record: [ath10k] [set] enable `hw_restart_disconnect` for
+the qca6174 hw3.2 hardware-parameter entry.
+
+**Step 1.2.** Record: No `Fixes:` tag. No `Reported-by:`. No `Tested-
+by:` or `Reviewed-by:` on the commit itself. `Cc: Jeff Johnson
+<jjohnson@kernel.org>`. `Signed-off-by: Linus Torvalds`. Upstream commit
+is `13781efe819f` ("ath10: set 'hw_restart_disconnect' for qca6174
+hw3.2"), committed directly (one parent) and present in `origin/master`
+as `v7.4-rc7~49` / Linux 7.4. It is not an ancestor of `v7.3.6`. Body
+points at `2c3fc50591ff` and `75bd32f5ce94`.
+
+**Step 1.3.** Record: After a firmware restart the MAC sequence number
+(and, per later review, the CCMP packet number) starts over. The AP
+still expects the old values, so it drops frames. The interface stays
+associated and passes no traffic until the user reconnects manually.
+Linus ran the change on a Dell XPS 13 for about a month and the stuck
+link stopped happening. He only claims this for the hardware he tested.
+
+**Step 1.4.** Record: This is a bug fix, not a hidden cleanup. The verb
+is "set", and the body describes a real connectivity failure and the
+existing flag that avoids it.
+
+## Phase 2: Diff analysis
+
+**Step 2.1.** Record: `drivers/net/wireless/ath/ath10k/core.c`, one line
+in `ath10k_hw_params_list[]` for `"qca6174 hw3.2"`
+(`QCA6174_HW_3_2_VERSION`, `QCA6174_2_1_DEVICE_ID`, `ATH10K_BUS_PCI`).
+Scope is a single-field hardware-parameter change. The SDIO hw3.2 entry
+and the other PCI revisions stay false.
+
+**Step 2.2.** Record: Before, `ath10k_init_hw_params()` copies
+`hw_restart_disconnect = false` for this PCI id/version/bus match. After
+a successful restart, `ath10k_reconfig_complete()` skips
+`ieee80211_hw_restart_disconnect()`. After, that call runs for every up
+station vdev.
+
+**Step 2.3.** Record: Hardware workaround / logic fix. The flag already
+gates station disconnect after `IEEE80211_RECONFIG_TYPE_RESTART` when
+`ar->state == ATH10K_STATE_RESTARTED`. WCN3990 has had it set since
+`2c3fc50591ff`. This commit opts QCA6174 hw3.2 PCI into the same path.
+`ieee80211_hw_restart_disconnect()` only sets
+`IEEE80211_SDATA_DISCONNECT_HW_RESTART` and taints keys so mac80211
+drops the association after reconfig.
+
+**Step 2.4.** Record: The change is one boolean in a table that already
+has the field. It does not change locking, AP/mesh vdevs, or the
+recovery state machine. The user-visible effect is a reconnect after a
+firmware crash instead of a silent black hole. That is the same behavior
+WCN3990 has shipped since 2022, corrected in 2023 by `75bd32f5ce94` to
+run from `ath10k_reconfig_complete()`.
+
+## Phase 3: Git history
+
+**Step 3.1.** Record: `git blame` on the current line is the candidate
+commit itself. At `v7.3.6` the same entry, same surrounding fields
+(`hw_clk = qca6174_clk`, `fw_diag_ce_download = true`,
+`mcast_frame_registration = true`), is `false`. The flag was introduced
+by `2c3fc50591ff` (2022-03-21), which set it true only for WCN3990 and
+false for every other entry, including both QCA6174 hw3.2 rows.
+`75bd32f5ce94` (2023-06-01) moved the disconnect from early recovery
+into `ath10k_reconfig_complete()` and did not change which chips set the
+flag.
+
+**Step 3.2.** Record: No `Fixes:` tag. Both cited commits are ancestors
+of `HEAD` and of `v7.3.6`. `2c3fc50591ff` lists `Tested-on: QCA6174
+hw3.2 PCI` while leaving the flag false, so that tag is a no-behavior-
+change test, not evidence the chip was immune. The 2026 report shows the
+same failure on that PCI part.
+
+**Step 3.3.** Record: Recent `core.c` history is unrelated
+initialization and recovery work. This commit is standalone. A later
+ath-next patch ("wifi: ath10k: disconnect stations on every firmware
+restart") deletes the flag entirely. It is not in Linux 7.4
+(`origin/master` still has the flag and the `if` in `mac.c`). It is not
+a prerequisite. On this chip it would do the same thing this one-line
+change already does.
+
+**Step 3.4.** Record: Author is Linus Torvalds, who committed it
+directly after weeks on his own laptop and asked Jeff Johnson to judge
+whether every ath10k chip should do this. Jeff is the wireless
+maintainer who was Cc'd. Not an ath10k-only series.
+
+**Step 3.5.** Record: Depends only on `hw_restart_disconnect`,
+`ath10k_reconfig_complete()`, and `ieee80211_hw_restart_disconnect()`.
+All three are in `v7.3.6`. `git diff v7.3.6` vs the parent of the
+candidate shows no change to `mac.c` or `hw.h`. Applies as a one-line
+context match.
+
+## Phase 4: Mailing list
+
+`b4 dig` got a lore server error for both the local and upstream hashes.
+A direct lore search found the thread.
+
+**Step 4.1.** Record: https://lore.kernel.org/all/gmail-patch-
+mxdgikns.j83zarqvktvr@linux-foundation.org/ — Linus posted the patch on
+2026-12-07, noted he had already committed it, and asked for comment. No
+NAK. Revisions: one submitted version, which matches `13781efe819f`.
+
+**Step 4.2.** Record: To Jeff Johnson; Cc `linux-wireless` and `ath10k`.
+Jeff replied on 2026-12-08: "The PN reset is indeed the issue here. I'm
+not sure why the nerd knob wasn't set for that hardware version."
+Qualcomm agreed a follow-up that drops the flag for every chip is
+appropriate. Loic Poulain replied `Reviewed-by` on that follow-up, and
+wrote that behavior on WCN3990 and QCA6174 hw3.2 is unchanged by making
+the disconnect unconditional. Chaitanya Tata reproduced the AP-side drop
+(reorder window and CCMP replay) on hwsim.
+
+**Step 4.3.** Record: No bugzilla or syzbot link. The report is the
+author's laptop: firmware crash every so often, link looks up, no
+traffic, manual reconnect required, gone after a month on this patch.
+Severity is loss of connectivity, not an oops.
+
+**Step 4.4.** Record: The follow-up that removes the flag is not in v7.4
+and is not required here. This commit is the mainline fix for the tested
+chip.
+
+**Step 4.5.** Record: A stable-list search for the same words did not
+show a discussion of this commit. No recorded reason to keep it out.
+
+## Phase 5: Call chain
+
+**Step 5.1.** Record: No function body changes. The modified object is
+the `ath10k_hw_params_list[]` initializer. The consumer is
+`ath10k_reconfig_complete()`.
+
+**Step 5.2.** Record: `ath10k_init_hw_params()` selects the row by bus,
+target version, and device id, then copies it into `ar->hw_params`.
+`ath10k_reconfig_complete` is `ieee80211_ops.reconfig_complete`.
+mac80211 calls it after a hardware restart. `ath10k_start()` moves
+`ATH10K_STATE_RESTARTING` to `ATH10K_STATE_RESTARTED` before that
+callback.
+
+**Step 5.3.** Record: On the flagged path the callee is
+`ieee80211_hw_restart_disconnect()` →
+`ieee80211_reconfig_disconnect(...,
+IEEE80211_SDATA_DISCONNECT_HW_RESTART)`. It warns if called outside
+reconfig; this callback runs during reconfig. WCN3990 has used that
+sequence since 2023.
+
+**Step 5.4.** Record: Reachable from normal station operation whenever
+ath10k firmware restarts, and from debugfs `simulate_fw_crash`
+(`drivers/net/wireless/ath/ath10k/debug.c`). No special privilege is
+required for a real firmware crash.
+
+**Step 5.5.** Record: The same flag is already true for WCN3990 and
+false for the other ath10k rows. ath11k and ath12k disconnect stations
+on restart by their own logic. No second QCA6174 hw3.2 PCI row exists.
+The SDIO hw3.2 row is a different entry and is untouched.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: The buggy setting exists at
+`v7.3.6:drivers/net/wireless/ath/ath10k/core.c` line 391,
+`.hw_restart_disconnect = false` on `"qca6174 hw3.2"`. The bug dates to
+the flag's introduction in 2022, which left this chip opted out. Both
+prerequisite commits are in `v7.3.6`.
+
+**Step 6.2.** Record: Clean apply. The `v7.3.6` struct fields around the
+line match the patch context. `mac.c` and `hw.h` match between `v7.3.6`
+and the parent of this change.
+
+**Step 6.3.** Record: `git log -S`/`--grep` on
+`drivers/net/wireless/ath/ath10k/` shows no other change that sets this
+flag for qca6174 hw3.2. `v7.3.6` still has it false.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: `drivers/net/wireless/ath/ath10k/`. Important, not
+core: users of QCA6174 PCI (a common laptop chip, including the XPS 13
+named in the commit).
+
+**Step 7.2.** Record: The driver is mature. The recovery hook has been
+stable since 2023. Recent `core.c` commits are small fixes, not a
+redesign of this table.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Driver-specific and chip-specific. Only PCI
+devices that match QCA6174 hw3.2's bus, target version, and device id.
+Other ath10k chips keep the old flag.
+
+**Step 8.2.** Record: Trigger is a firmware restart while a station
+interface is up. That happens in ordinary use on this hardware; it can
+also be provoked through `simulate_fw_crash`. Not a privileged-userspace
+memory-safety bug.
+
+**Step 8.3.** Record: Failure mode is a dead association: the AP drops
+data frames because the sequence number and the CCMP PN went backwards.
+Severity HIGH for anyone on this chip (network unusable until a manual
+reconnect). Not a panic or filesystem corruption.
+
+**Step 8.4.** Record: Benefit is high for a widely deployed laptop chip,
+and the maintainer confirmed the PN reset is why the flag should have
+been set. Risk is low: one tested boolean, same helper WCN3990 already
+uses, station vdevs only. After a crash the client reconnects instead of
+sitting associated with no traffic.
+
+## Phase 9: Synthesis
+
+Evidence for backporting: real, repeatedly observed loss of
+connectivity; a month of testing on the affected laptop; maintainer
+confirmation that the packet-number reset is the bug and that this
+hardware should have had the flag; one line; prerequisites already in
+7.3.6; identical context so it applies cleanly; no new API.
+
+Evidence against: the author was unsure whether every ath10k chip should
+disconnect, and the follow-up that does that is not in mainline yet.
+That argues against backporting a broader change. It does not argue
+against this chip-specific line. There was no NAK.
+
+Unresolved: lore's `b4` endpoint failed, so the thread was read via the
+raw mailing-list messages instead. No stable-list nomination for this
+exact commit was found.
+
+Stable-rules checklist:
+
+1. Obviously correct and tested? PASS. One existing flag, exercised for
+   weeks on the hardware, and the maintainer identified the PN reset as
+   the reason.
+2. Fixes a real bug that affects users? PASS. Associated station passes
+   no traffic after firmware restart.
+3. Important? PASS. Silent loss of the network link until a manual
+   reconnect. Same class as the existing WCN3990 hardware-restart quirk.
+4. Small and contained? PASS. One line, one table entry.
+5. No new features or APIs? PASS. Enables an existing mac80211
+   disconnect helper for one chip.
+6. Applies to this tree? PASS. `v7.3.6` has the false flag and the same
+   consumer.
+
+Exception category: hardware quirk for an existing driver.
+
+**YES**
+
+ drivers/net/wireless/ath/ath10k/core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/net/wireless/ath/ath10k/core.c b/drivers/net/wireless/ath/ath10k/core.c
+index 7c2939cbde5f0..286eeaa0854c4 100644
+--- a/drivers/net/wireless/ath/ath10k/core.c
++++ b/drivers/net/wireless/ath/ath10k/core.c
+@@ -388,7 +388,7 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
+ 		.tx_stats_over_pktlog = false,
+ 		.supports_peer_stats_info = true,
+ 		.dynamic_sar_support = true,
+-		.hw_restart_disconnect = false,
++		.hw_restart_disconnect = true,
+ 		.use_fw_tx_credits = true,
+ 		.delay_unmap_buffer = false,
+ 		.mcast_frame_registration = true,
+-- 
+2.53.0
 
 
