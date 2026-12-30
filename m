@@ -2,104 +2,95 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5793D606A31F
-	for <ath10k@archiver.kernel.org>; Tue, 29 Dec 2026 18:58:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20555606A31F
+	for <ath10k@archiver.kernel.org>; Wed, 30 Dec 2026 02:10:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4/UmzY23;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPD6TzBN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MekONxgB;
+	dkim=pass (2048-bit key) header.d=segob.gob.mx header.i=@segob.gob.mx header.a=rsa-sha256 header.s=TM-DKIM-20210529143418 header.b=QFzxOslj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:Message-ID:Date:Subject:To:From:Cc:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=b5tznfc/0aNBoEDOBeA+STTSOnhbMAk6clq6YjzbENk=; b=4/UmzY230wxaBJohU0UJ8sfjPP
-	zNsd1xooWmvxWfBrf+kcuA//q7D3++EihA1L7tBNe/G9T3dbaGhsUO1HkDzQFmWdfYPhwVQPCapZF
-	T3a37eOyynhZGN/Rt8ud7XzINoMRv3lIOaYb0tHoOLV1bPIjc8uIotMvkfojj5Fy0EVgNJcGBgAKQ
-	slv2BUJzreUAFbUc9vYejP6C80EcdbIruGT+RDE7SCBdpNU8Ok/oaciD/ax9PyrQefeVg6rLcdy+5
-	s55KPP5RqHGksL+cmpnZ0WbiwHl6Zq/GhsNF1RVQ+2Vb0SDw32egRh87ORhXAF6qYq3UQKjAgdsF2
-	vx9c+nEA==;
+	bh=Mj/DakdU0ezb6sU/1T84a3CHrnDLvDKALTKRZpb23Iw=; b=MekONxgBFyda8MoO286UIdY0/T
+	9CMs/Bcovg1zpe/26WUF0XP5aj+DI43qNCDl+4JxHcZ1WkVHM1mim6EJDefEVms93pRgV+TxFgSOV
+	K02FlOEi3ZiQBqNmj3BtT6pL7FzoUpWAOUJ5cMHpNUJy0u+DYQvHhwyd9A1YS1B15YN8N6caa4rTn
+	3KFSHY38rFiC0oL3Yh2MgBPbo7fb8Hsiri/r3YNQ6MPO/xykJpLpdz1IZT8ysYIrim4IEUoQO7H0i
+	IC9f/qbdSUA8I7px+oE9WiMKg93RPaYJtzefREdgxjoyiSBKVWcwfvwXGLDC8a7jwD/rtBFsJWaZn
+	CFWpBNGA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xicP4-00000004Rvt-0SUC;
-	Tue, 29 Dec 2026 18:58:34 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xij9S-00000004v48-21qV;
+	Wed, 30 Dec 2026 02:10:54 +0000
+Received: from repost01.tmes.trendmicro.com ([18.208.22.193])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xicP3-00000004Rvk-0I4P
+	id 1xij9P-00000004v2z-1CBn
 	for ath10k@lists.infradead.org;
-	Tue, 29 Dec 2026 18:58:33 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 787704088A;
-	Tue, 29 Dec 2026 18:58:32 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798570712;
-	b=Khp9+wFEiRA0VbitdRt27RB5YgbxhABoav0tG0yg47UcSxb+xYTJ6bQ7Gov8HDPuHLPE
-	 9H1KPQY09vu5fPk5JbTbcmtN/XbNHrkvesu4eAAa+bpwAeb/xa8LsV4QXo3CS3A3xMJ8j
-	 lkUnGHu+of644fkc26rczZXb9ecsZab7xSzXNVLpQpfeDXaQ3wR9gnLWSmGS5P0drn/RB
-	 iqeUBljXTjX18t7K6/S7uWemv02/nijStwFOvrhMY7qYCZ8eP1XI6+Z03IWPuF07fqDAr
-	 FBZl97A+2DiGx8VOKbuJcR9JHUTbJGVngJmY90niSRY8bUFuFNScuAbfK7vwD+iu6mw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798570712;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=b5tznfc/0aNBoEDOBeA+STTSOnhbMAk6clq6YjzbENk=;
-	b=PDNmSdyh4vroJkoHz8z1EbZxNp0vG8+Y3681qWoMSKxtF2ztnkTarKMimnLoBLcp8tjH
-	 aFvgKCuyC0pbr6FMxWO8EtyHdQ+Rwamac/Wu/5g8T9a8X11cfnNH8MDJCqZ8nysIOKDJb
-	 BAdd2xP6zOALJ/82IrQXwjhU37EH7NfvHkfQZb+ECk0XAq/W1EUaw5SM0GAOe54T9iF5m
-	 1livpTr5jgGAOzdLypuwNKJJ+5pUsIRiLSXdcw2vlJ2epwnMyEGf+QxbHGa+bqchHtBcD
-	 OcbuHzEOqsmBwGhb6Ot2Kwx1O7KrccmQE/cfpLSzr0cg3f6XkHBvorsSSdyfTQp/FEA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E55701F000DA;
-	Tue, 29 Dec 2026 18:58:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798570712;
-	bh=b5tznfc/0aNBoEDOBeA+STTSOnhbMAk6clq6YjzbENk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=nPD6TzBNCaeb7Nb60HYahRVI/mOX9//yJ+O69dx/M05RbKDPdlsghvysAesSlp/93
-	 slat3jOI8R9BHc7cfBYqkwJRNpFhI0blrjk3Ruvgmm1L7x4F/YcETTauje7nss2w4P
-	 BLFeFfyG1+KlbRrfbDgRlg+2yq7Ihppsbi8Axy0goYgQtIaS3XTdX/AqwL1EfjWkyL
-	 WT31H0IUYjuExzXdWj9Ds/KJXm2+Kpl9ZOaNfia/rcLwZKsw3vtMfjShVw/54mSEfq
-	 F03vkP7m6+O/pmq+7DMBXNObmKUFWGzNuNUGP2732SMec1ajRXf09KKBdS8mxRJDM4
-	 doYsgYFSucbyw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7332E58863;
-	Tue, 29 Dec 2026 18:58:31 +0000 (UTC)
-From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Date: Tue, 29 Dec 2026 12:58:32 -0600
-Subject: [PATCH ath-current] wifi: ath10k: free pkt_addr when idr_alloc()
- fails in mgmt tx
+	Wed, 30 Dec 2026 02:10:52 +0000
+Received: from 187.218.29.253_.trendmicro.com (unknown [192.168.183.162])
+	by repost01.tmes.trendmicro.com (Postfix) with SMTP id 79B53C0001B0
+	for <ath10k@lists.infradead.org>; Wed, 30 Dec 2026 02:10:47 +0000 (UTC)
+X-TM-MAIL-RECEIVED-TIME: 1798596645.308000
+X-TM-MAIL-UUID: 49aff8e7-4c1e-4c23-be51-b102a0575b0d
+Received: from correoweb.segob.gob.mx (unknown [187.218.29.253])
+	by repre01.tmes.trendmicro.com (Trend Micro Email Security) with ESMTPS id 4B6C8C000205
+	for <ath10k@lists.infradead.org>; Wed, 30 Dec 2026 02:10:45 +0000 (UTC)
+Received: from SGCEI-MBX03.secgob.gob.mx (10.2.56.22) by
+ SGCEI-MBX02.secgob.gob.mx (10.2.56.21) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.1748.39; Tue, 29 Dec 2026 19:41:50 -0600
+Received: from [10.0.10.83] (10.2.56.14) by correoweb.segob.gob.mx
+ (10.2.56.22) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Tue, 29 Dec 2026 19:41:49 -0600
+From: Sarah Lancashire <www@segob.gob.mx>
+To: <ath10k@lists.infradead.org>
+Subject: =?utf-8?b?4KS14KS/4KS34KSvOiDgpIbgpKrgpJXgpYsg4KSt4KWB4KSX4KSk4KS+?=
+ =?utf-8?b?4KSoIOCkleClhyDgpLjgpILgpKzgpILgpKcg4KSu4KWH4KSCLCDgpLXgpL/gpLU=?=
+ =?utf-8?b?4KSw4KSjIOCkleClhyDgpLLgpL/gpI8g4KSJ4KSk4KWN4KSk4KSwIOCkpuClhw==?=
+ =?utf-8?b?4KSC4KWk?=
+Date: Wed, 30 Dec 2026 02:41:52 +0100
+Message-ID: <179859491259.1124.15147092812912509470@segob.gob.mx>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-kbug-l3403-v1-1-2260fdd2b61c@illinois.edu>
-X-B4-Tracking: v=1; b=H4sIANcCNGsC/yWM0Q6CMAwAf4X02SajCEF/xfhQZoGqmabbjAnh3
- 53weLncLRDFVCKcqwVMPhr1FQrUhwr8zGES1FthIEddTdTjY8gTPpuja/DkPLckTGPHUIK3yaj
- fbXYBTjP6bCYhwXWXMQ938em/g3X9AenS6vx7AAAA
-X-Change-ID: 20261228-kbug-l3403-90ca52ea2f6a
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: linux-wireless@vger.kernel.org, ath10k@lists.infradead.org, 
- Weidong Wang <weidongw@illinois.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798570711; l=1474;
- i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
- bh=liKoiU2s6XF/Hk/UhI9G2VvdGN4Ku7fLbGrmoh2d9rQ=;
- b=haxq6X79V6jz3EE3dWX+sR4ZHUXlgWtx7FENV6V8oXOwyWqT8t1o6XFHGXG1GLqv7nWszUvTy
- HCMF+YuqQbDDXmC9by1JQISS5jiDCxxger/Ru9+tUVC4YLCkBw3cRgX
-X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
- pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
-X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
- auth_id=1449
-X-Original-From: Weidong Wang <weidongw@illinois.edu>
-Content-Transfer-Encoding: 7bit
+X-TM-AS-ERS: 187.218.29.253-0.0.0.0
+X-TMASE-Version: StarCloud-1.3-9.2.1014-30412.003
+X-TMASE-Result: 10-3.176300-4.500000
+X-TMASE-MatchedRID: NdUk2cVEpTYUBk6bcjLh2tVqhd6k0DmdyfjF8MS6pxVBRmUI+A4g/LWL
+	IdIxkpCPsmznRYeE6hqNfczRoWaFQ7hhbcg8GUOa0Gn0wMvcnm9WPx536TZMQP05USGGnYJJ+cK
+	0urbXUvViyuQOZndK/eaOLqeqLSisrIb1ErZspKx3m+zkUX5nnC77SjLif/8NnUMd2b0ZX2VhPh
+	Lr6FkJ2A==
+X-TMASE-XGENCLOUD: 484aaf7a-1fe5-45f0-90b3-a7a57e283c50-0-0-200-0
+X-TM-Deliver-Signature: 60C33ACB4215395098CB56E017C8B3F0
+X-TM-Addin-Auth: phCOgJ3ToQPhx08MpZhxf3X7DFNynoL4dbmgxEI27VMfhVlYAjiYQWuhRMW
+	tsbJ+VFKx8yZL7QQg3KC7WWci+1unF+qRdmizzwkHtMQpIQIg5knEaIs9b9CuH5t7jOETDyNpMt
+	dW3z/sjeky+H/oLs5OpJ0nsLQ3Cvt8Y0fx6BpKLA7YvXyPQ8umxJCUV7cGAAssQqy1XNUszEpXE
+	7ZH6JINCvxjYn5jrW4y6PGC0cdII5mN2gvZnx2kIFZSNr/jQJxoKIJNuwEdrnL44OVwYjx1UGC/
+	wDhkbFofGe12FVMPJiBfbeOLu2Tlq6WS9r8q.VZCxkoduetoHq7/1KVHIYPHXWpBeEhqjK9mdnM
+	TIuGKbgWPzlZN8U73VunDBzReKn7bb5ebFqjnSXgP9V1XC9fB7JhZ1URSg84DlMXX+kXmK/bboB
+	BSDtnGXhiu2Dn6hXIEvEdK6d41ghs8czJhaoO0jE9u/W2xiRpk+D16cto2m/fBAxAVskZnKJMOj
+	uvbbOl9hLnrsMW6i/bLHzpHiD1/1aaQPHRKsL/vO6UpbPYiTnHOgTzm/avVnw5TlYwkQsuDwwJG
+	xSWWYiDNpK0HJ3GMUx1Km+whrX6eR8nQzghixSm1WSwfhTfnOv7mRgZHxcvlOBQ6sA6jFzUJ+yX
+	InZQ==
+X-TM-Addin-ProductCode: EMS
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=segob.gob.mx;
+	s=TM-DKIM-20210529143418; t=1798596647;
+	bh=Mj/DakdU0ezb6sU/1T84a3CHrnDLvDKALTKRZpb23Iw=; l=2748;
+	h=From:To:Date;
+	b=QFzxOsljfw0VQsk6cKOX3mdm1zDuEPXFNSeA+/2sbzZEj2CY1vpdSBtyc98JnHYdP
+	 4PWrlXCFrsBh7eSh5AyI1Qa53HxTlfhSKqTcr2AxtQq/vR/LFHQArkaYc+t329Qrcs
+	 mZJ28XE6m9bIvfP604Od+6GlI30uvZvaOwTKYZrGcvxXnOYXFwxWi33ptlSSKsXUSA
+	 2oQOgHwHrHzHDelzRNvXv8cjr0EigQ0XOYpnh5XNRcppbQvmai4aNn3FFHqR0sxhTT
+	 j/kcHeJumbd89a7nJNhAvhj0Lqaz6XJvfmafS9PEkqZ+bFBk+bTZRpbQ/MD7QnpxUe
+	 KntkYDnLOGRoQ==
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261229_181051_585236_842B887E 
+X-CRM114-Status: UNSURE (   0.69  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -0.2 (/)
 X-BeenThere: ath10k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,59 +100,49 @@ List-Post: <mailto:ath10k@lists.infradead.org>
 List-Help: <mailto:ath10k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath10k>,
  <mailto:ath10k-request@lists.infradead.org?subject=subscribe>
-Reply-To: weidongw@illinois.edu
+Reply-To: Sarah Lancashire <carlocasa@i-ken.org>
 Sender: "ath10k" <ath10k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,LOTS_OF_MONEY,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Weidong Wang <weidongw@illinois.edu>
-
-If idr_alloc() fails in ath10k_wmi_mgmt_tx_alloc_msdu_id(), the error
-is returned but pkt_addr is neither stored nor freed, so it is leaked.
-Free it on that path.
-
-Found by a static analysis tool.
-
-Fixes: dc405152bb64 ("ath10k: handle mgmt tx completion event")
-Signed-off-by: Weidong Wang <weidongw@illinois.edu>
----
-The fix and the changelog were drafted with AI assistance (Claude Code),
-then reviewed by the submitter.
-
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/net/wireless/ath/ath10k/wmi-tlv.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/net/wireless/ath/ath10k/wmi-tlv.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/net/wireless/ath/ath10k/wmi-tlv.c b/drivers/net/wireless/ath/ath10k/wmi-tlv.c
-index 01f2d1fa9d7d..72703ae4a574 100644
---- a/drivers/net/wireless/ath/ath10k/wmi-tlv.c
-+++ b/drivers/net/wireless/ath/ath10k/wmi-tlv.c
-@@ -3078,6 +3078,8 @@ ath10k_wmi_mgmt_tx_alloc_msdu_id(struct ath10k *ar, struct sk_buff *skb,
- 	ret = idr_alloc(&wmi->mgmt_pending_tx, pkt_addr, 0,
- 			wmi->mgmt_max_num_pending_tx, GFP_ATOMIC);
- 	spin_unlock_bh(&ar->data_lock);
-+	if (ret < 0)
-+		kfree(pkt_addr);
- 
- 	ath10k_dbg(ar, ATH10K_DBG_WMI, "wmi mgmt tx alloc msdu_id ret %d\n", ret);
- 	return ret;
-
----
-base-commit: 08d0d57c8b4e3bb880f959d2ef94c67d4cce8a40
-change-id: 20261228-kbug-l3403-90ca52ea2f6a
-
-Best regards,
---  
-Weidong Wang <weidongw@illinois.edu>
-
-
+4KS14KS/4KS34KSvOiDgpIbgpKrgpJXgpYsg4KSt4KWB4KSX4KSk4KS+4KSoIOCkleClhyDgpLjg
+pILgpKzgpILgpKcg4KSu4KWH4KSCLCDgpLXgpL/gpLXgpLDgpKMg4KSV4KWHIOCksuCkv+CkjyDg
+pIngpKTgpY3gpKTgpLAg4KSm4KWH4KSC4KWkCgrgpLDgpYfgpKvgpLDgpYfgpILgpLgg4KSo4KSC
+4KSs4KSwOiBDUC9XQi1GUi8yMC1FVTgKCuCkuOClgeCkquCljeCksOCkreCkvuCkpCwKCuCkueCk
+ruClh+CkgiDgpKrgpJXgpY3gpJXgpL4g4KSo4KS54KWA4KSCIOCkquCkpOCkviDgpJXgpL8g4KSG
+4KSq4KSV4KWLIOCkueCkruCkvuCksOCkviDgpKrgpL/gpJvgpLLgpL4g4KSF4KSC4KSX4KWN4KSw
+4KWH4KSc4KS84KWAIOCkuOCkguCkpuClh+CktiDgpK7gpL/gpLLgpL4g4KSv4KS+IOCkqOCkueCl
+gOCkgiwg4KSy4KWH4KSV4KS/4KSoIOCkueCkriDgpIfgpLgg4KSu4KS+4KSn4KWN4KSv4KSuIOCk
+uOClhyDgpIbgpKrgpJXgpYsg4KSs4KSn4KS+4KSIIOCkpuClh+CkqOCkviDgpJrgpL7gpLngpKTg
+pYcg4KS54KWI4KSCIOCklOCksCDgpLjgpYLgpJrgpL/gpKQg4KSV4KSw4KSo4KS+IOCkmuCkvuCk
+ueCkpOClhyDgpLngpYjgpIIg4KSV4KS/IOCkteCkv+CkreCkv+CkqOCljeCkqCDgpLjgpILgpJfg
+pKDgpKjgpYvgpIIg4KSU4KSwIOCkteCkv+CkpOCljeCkpOClgOCkryDgpLjgpILgpLjgpY3gpKXg
+pL7gpKjgpYvgpIIg4KSu4KWH4KSCIOCkruCljOCknOClguCkpiDgpLjgpK3gpYAg4KSy4KS+4KS1
+4KS+4KSw4KS/4KS4IOCkq+CkguCkoeCli+CkgiDgpJXgpYAg4KSX4KS54KSoIOCkuOCkruClgOCk
+leCljeCkt+CkviDgpJTgpLAg4KSv4KWC4KSw4KWL4KSq4KWA4KSvIOCkuOCkguCkmCAoRXVyb3Bl
+YW4gVW5pb24pIOCkleClhyDgpJHgpKHgpL/gpJ/gpLAg4KSV4KWAIOCkruClguCksuCljeCkr+Ck
+vuCkguCkleCkqCDgpLDgpL/gpKrgpYvgpLDgpY3gpJ8g4KSV4KWHIOCkhuCkp+CkvuCksCDgpKrg
+pLAsIOCkhuCkquCkleCkviDgpIjgpK7gpYfgpLIg4KS14KS/4KS14KSw4KSjIOCkueCkruCkvuCk
+sOClhyDgpJXgpL7gpLDgpY3gpK/gpL7gpLLgpK8g4KSV4KWLIOCkreClh+CknOCkviDgpJfgpK/g
+pL4g4KS54KWI4KWkIOCkh+CkuOCkleClhyDgpKTgpLngpKQsIOKCrDEsODUwLDAwMC4wMCBFVVIg
+4KSV4KWAIOCksOCkvuCktuCkvyDgpIbgpKrgpJXgpYcg4KSm4KWH4KS2IOCkruClh+CkgiDgpIbg
+pKrgpJXgpYcg4KSs4KWI4KSC4KSVIOCkluCkvuCkpOClhyDgpK7gpYfgpIIg4KSk4KWB4KSw4KSC
+4KSkIOCkn+CljeCksOCkvuCkguCkuOCkq+CksCDgpJXgpYAg4KSc4KS+4KSo4KWAIOCkueCliOCl
+pAoK4oKsMSw4NTAsMDAwLjAwIEVVUiDgpJXgpYAg4KSv4KS5IOCksOCkvuCktuCkvyDgpKTgpYHg
+pLDgpILgpKQg4KSq4KWN4KSw4KS+4KSq4KWN4KSkIOCkleCksOCkqOClhyDgpJXgpYcg4KSy4KS/
+4KSPLCDgpJXgpYPgpKrgpK/gpL4g4KSG4KScIOCkueClgCDgpIXgpKrgpKjgpYAg4KSq4KS44KSC
+4KSm4KWA4KSm4KS+IOCkreCkvuCkt+CkviDgpK7gpYfgpIIg4KSF4KSq4KSo4KS+IOCkn+Clh+Ck
+suClgOCkq+Cli+CkqCDgpKjgpILgpKzgpLAg4KSy4KS/4KSW4KSV4KSwIOCkueCkruClh+CkgiDg
+pIngpKTgpY3gpKTgpLAg4KSm4KWH4KSC4KWkIOCkh+CkuOCkuOClhyDgpLngpK7gpL7gpLDgpYAg
+4KSq4KWH4KSu4KWH4KSC4KSfIOCkoeCkvuCkr+CksOClh+CkleCljeCkn+CksCwg4KS24KWN4KSw
+4KWA4KSu4KSk4KWAIOCkruCkvuCksOCljeCkl+CksOClh+CknyDgpLLgpYfgpLXgpYfgpJ8sIOCk
+huCkquCkuOClhyDgpLjgpYDgpKfgpYcg4KS44KSC4KSq4KSw4KWN4KSVIOCkleCksCDgpLjgpJXg
+pYfgpILgpJfgpYDgpaQKCuCkj+CklSDgpKzgpL7gpLAg4KSr4KS/4KSwLCDgpKzgpKfgpL7gpIgg
+4KS54KWLIQoK4KS44KS+4KSm4KSwLArgpKvgpL7gpIfgpKjgpYfgpILgpLbgpL/gpK/gpLIg4KS4
+4KSw4KWN4KS14KS/4KS44KWH4KScLCDgpK/gpYLgpKjgpL7gpIfgpJ/gpYfgpKEg4KSV4KS/4KSC
+4KSX4KSh4KSuCg==
 
