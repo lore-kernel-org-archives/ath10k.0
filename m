@@ -2,101 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B301606A31F
-	for <ath10k@archiver.kernel.org>; Thu, 31 Dec 2026 09:32:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9A76606A31F
+	for <ath10k@archiver.kernel.org>; Thu, 31 Dec 2026 11:21:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MxtBLDAs;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JYoUczpq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=p0dJU19s;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=planestimations.com header.i=@planestimations.com header.a=rsa-sha256 header.s=202505 header.b=LIKlCpAq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=r8UMv2+sVAnSz+20blpMJLjW3RngZZrv2eNmbncX1SE=; b=MxtBLDAsyblMXjBYmyntiyoRXm
-	I6vJEwtnWdltEgIjA8Qexea6hVSev1Got90lZ1IvLcvquRryhissuD3HcQzNW91qypNqBYa2A8iUC
-	qSrMe7WQUEaulOWjBwOn1MfGW9JMGRFR1drTP3BIzYlG9xHp8gXeMLPzBXashdWMHdiYJkjjXl99q
-	dlUGKjV0J9og28Q1d34kA8lwNkB4ze1//iVLOsN36WD1kuuqYA7xi0VXmSK9esXwil9Is+CMQfFKy
-	5jDEFGmgcIL+374SzZXke1f7eVjkCgfQQkg8Qk8x7irAVLQe8TGqGyoUae1/oZiaRgdH8z8elFkwo
-	9qgeceLw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Date:Content-Transfer-Encoding:Subject:To:From:List-Unsubscribe-Post:
+	Message-ID:In-Reply-To:References:Reply-To:Cc:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Owner; bh=cdItCCxlZ7ScgE+GN6PH/hW8Jox1nm7Dr5nNP4GM/tQ=; b=p0dJU19sdEaATO
+	JTNnQC4tCexJ1pnlCF+I4fzRHy2R6xvfHIMYa2OE/1uQkL0f9YCEtnP19hNtsBrt4HykTl7HNaAIC
+	7wK8gEGkeC7kouaFbohtxYEU+EuVAog+wMTlM/99XdqmMG+rgLj1zf/akkNMF8fl0kJ2Tho4djbaN
+	T41vMsCms7nC1Xe0C4TcWfvXW/aQuRjY01wm8nxgNslHDjIQaifgx2Fp0GP2cCi5UbeS4lBM52vSX
+	IUflhIBe0p6NNBlIt2FXFuR2/T8AlAOLUP7RXPU4J0sBrv7DNPIRAITCEugLCIRXZvbcntn4bPKQd
+	Y5nBkbMKWQnph7h4ma8w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjCWY-0000000776H-0IyK;
-	Thu, 31 Dec 2026 09:32:42 +0000
-Received: from mail-ed1-x531.google.com ([2a00:1450:4864:20::531])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjCWU-0000000775d-2k0L
+	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
+	id 1xjEDY-000000002Zm-2DRs;
+	Thu, 31 Dec 2026 11:21:12 +0000
+Received: from mail.planestimations.com ([45.92.8.66])
+	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
+	id 1xjEDV-000000002ZI-0WQK
 	for ath10k@lists.infradead.org;
-	Thu, 31 Dec 2026 09:32:41 +0000
-Received: by mail-ed1-x531.google.com with SMTP id 4fb4d7f45d1cf-6d695597f12so5996900a12.2
-        for <ath10k@lists.infradead.org>; Thu, 31 Dec 2026 01:32:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798709556; x=1799314356; darn=lists.infradead.org;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=r8UMv2+sVAnSz+20blpMJLjW3RngZZrv2eNmbncX1SE=;
-        b=JYoUczpqkpMOleKQcjWz/eH1eJCicNr3ZpCBOR9pBBYaPxi1GBzxRr9ufihKZNoXPw
-         pVoGbHzgJNGq3l4lvmFlJaqoMHn8m4D5Y86K94G4NNchf4zxYXCEhPXnfhtnkIm41/wS
-         +AJETrKMJahxDDo/k5ARyf943vhRQraAYTJdpRjc/lXLOtAAkNSUINrGoWrLJ1fXhPtE
-         OdRTE3DNqVbzpbXhhxwF09UEbO3ZpgR+rgwE/yyxRT5Pa2esfFbsAYWjzw6N01XVVRjJ
-         5p7JK4zh5phx4GW8dxsEJhGA7+i6VuogkhQf5JMXbjD+h1nfLC9atIAr40TeuWIaezAK
-         OY6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798709556; x=1799314356;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=r8UMv2+sVAnSz+20blpMJLjW3RngZZrv2eNmbncX1SE=;
-        b=2j4IgW/dnKGhz0CAJ570qNN7g8+TVbMwla+1ARIXWER8rUXBB+fINpsEeKyhiukavy
-         AD3MAZ/bhL8f4CXOOCPyhsHle4DvrZeTBIYoxFkdAalonPTtbKdfRwcrRfzx/sAWE+Xn
-         PDUaoqnqcDtHiqEAEKU0eq3CPAiU53bhcE1pH7PFbV64piUpXKYEvMcnTDfnu3bsyLDY
-         DbOc0sm1WqDWOydkd+mrWlGv685UDiaB3oDhFUDJEUA4iGME+JKiaurPxsw4gO4qKoFc
-         rHkN5F/pOpoe/hdiB8PqVUgDgivXN4mGJ8BVQVS68xMhNgx6GR4d73hdUe3P7vqjmJZ7
-         l2Cg==
-X-Forwarded-Encrypted: i=1; AL+hErG0wd5VqC7IV7xcGi+cuFQJNuh/Wq7R/jTeoi7634w26tl8eYHFHp7c5cTkoVX8tmb0OZQ+owg=@lists.infradead.org
-X-Gm-Message-State: AB4q+uE6SmN7ja5m4X9HpJL+vrG8NdBuQEKuyfL8BG/yOziNk+xPqR4p
-	GnoBzOPwvqO9dBInsbVl6UAiedX+iIuddRegnGlCq1D6e7YXvMGHsWq8
-X-Gm-Gg: AZFdTZc8G/j+x55iJZlNltIZTeABJmye2YEchCxWv6I1xLGyyj0XUv3KOa0xyixC0Yk
-	8F0okvNJRg+RSKel3EkJJylrMYFGQ6ONWSschnxP8EX8Tninxj+BKhmH3e4KkJ6bG0nDYbDHssJ
-	pfTusZyWviwLxcYimGXFLmcEzqM+ywKkBGwEmzYflKdEOo/jky6bVv+7bJDIQVsrH2bEWODKUcZ
-	ynCJekiWDj9mxOln2v8ouIJ8hHvItInzBRFg0zeCNS3MN5LS4r7ZPrRtxTkMyWeUmp4DmaB705P
-	usX+QdHYZq5hcRe5q3+Ob8pHqrfNipsk/lfQ1yD0eqijfNOrsoBcrYk+IdWaJg7/0Gy6ifwsgMm
-	zaCqOed1wd83UNrIj5vqUm1NSuAFxlwkanNIlaoyHmif6O8Tr/Nvk1tItsxUPVAFjjiUrssBAQV
-	cit6HzfGiZ7a8xjgatDiEIml0AzoVPsHAtkgpoeGmPPsNI81K2Stpk5K+ksICPcPUg/AYMO+a8k
-	Q19K5SLP2J55QEDisfcTpnWrG1XLcISXHhFmCsFEdHXkUZEfEPr4obooaBoqMsI6bwdyy7VP/mW
-	YIrZnmxDnKWFrkxJr27Co/r986rEpxu+X/VwOcr9CN2xjAEYQYg+iMnoDn3M383OI3g12WI=
-X-Received: by 2002:a05:6402:c710:20b0:6d6:ff4a:4c86 with SMTP id 4fb4d7f45d1cf-6d6ff4a501cmr6452525a12.3.1798709556135;
-        Thu, 31 Dec 2026 01:32:36 -0800 (PST)
-Received: from desktop-e5kmkj3.localnet ([64.226.75.86])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d01122a5f1sm9749869a12.1.2026.12.31.01.32.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 01:32:34 -0800 (PST)
-From: Mikalai Kaliaha <nikolaikolyago@gmail.com>
-To: "Nagashima, Shunsuke" <shunsuke@nagashi.ma>
-Cc: David Heidelberg <david@ixit.cz>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Conn O'Griofa <connogriofa@gmail.com>, Jeff Johnson <jjohnson@kernel.org>,
- linux-wireless@vger.kernel.org, ath10k@lists.infradead.org,
- linux-kernel@vger.kernel.org, Fabricio Akio <fabricioakio@gmail.com>,
- Tawheed Makhdoomi <_@tawheed.cc>
-Subject: Re: [PATCH ath-next 1/3] wifi: ath10k: set the PMF peer flag on WCN3990
-Date: Thu, 31 Dec 2026 12:32:32 +0300
-Message-ID: <L5ANHUJkShiidG9TQSFMoQ@gmail.com>
-In-Reply-To: <CACB3TC+oTHLdNW8W+1Snh3Ct4Z9S87SDYW3q92uz=EratJQ3FA@mail.gmail.com>
-References: <20261016-ath10k-series-v1-send-v1-0-c847697b3558@nagashi.ma>
- <58d5c13e-3892-4042-99cc-ec7bc9f18452@ixit.cz>
- <CACB3TC+oTHLdNW8W+1Snh3Ct4Z9S87SDYW3q92uz=EratJQ3FA@mail.gmail.com>
+	Thu, 31 Dec 2026 11:21:11 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=planestimations.com;
+	s=202505; t=1798716064;
+	bh=cdItCCxlZ7ScgE+GN6PH/hW8Jox1nm7Dr5nNP4GM/tQ=;
+	h=References:In-Reply-To:From:To:Subject:List-Unsubscribe:Date:
+	 From;
+	b=LIKlCpAqYiw4N2HRsvMfTRdg2e0NRbW8mnx2eYlzh2Xw1CK10mQZYu+hPqIWEtuYI
+	 WvQqOXWajtOjlDRS5rtJ0nJ3JLcHBw1TtoGsK36rjCDH+PrsXZbcJ0eLmTZKvJcg4K
+	 FtfTrwmHsbQs+aAdTV76jA1Xkokbk2UFeZWLXfZwgAyzS1AyKeZe0VPifHbe+hHJXC
+	 /R1P2FVv8LYFeL++uoToSejyYwLUelcKVQs8XC7tgOQwQN4Vy42NDSSSVf65tFsiWu
+	 igoNJHn1MIWFLfir4ZOUlNX9nNIbfb2FmZPKuINMqa4i/cV9sYgWjve9u+FIN7qbhx
+	 tJHRgEh/OzFQA==
+Received: from ip-172-31-21-25.ec2.internal (ec2-54-234-123-188.compute-1.amazonaws.com [54.234.123.188])
+	by mail.planestimations.com (Postfix) with ESMTPSA id 570445012D3
+	for <ath10k@lists.infradead.org>; Thu, 31 Dec 2026 12:21:04 +0100 (CET)
+References: <3d350336-cd83-44d8-85df-f4ba85b70267@planestimations.com>
+ <c30de7b6-eedd-429c-ae24-85ca238e86d8@planestimations.com>
+ <b215ca80-a08f-42d2-80e7-5383e5d947a4@planestimations.com>
+In-Reply-To: <3d350336-cd83-44d8-85df-f4ba85b70267@planestimations.com>
+Message-ID: <dd1f3254-6762-43f4-9688-c741902eaa85@planestimations.com>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+From: Jane Wells <jw@planestimations.com>
+To: ath10k@lists.infradead.org
+Subject: Accurate CSI Cost Estimates for Your Builds
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 31 Dec 2026 11:21:04 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=utf-8
+X-Bad-Reply: References and In-Reply-To but no 'Re:' in Subject.
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_013238_771754_1A00E106 
-X-CRM114-Status: UNSURE (   6.79  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261231_032109_330561_66B1F79E 
+X-CRM114-Status: GOOD (  10.11  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath10k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -108,46 +71,87 @@ List-Help: <mailto:ath10k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath10k>,
  <mailto:ath10k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath10k" <ath10k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.8 required=3.0 tests=BAYES_20,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thursday, December 10, 2026 you wrote:
-> With that, the file with
-> the bit has run on 01387, c10-00459 and HL.3.2.0.c8.
+Hey there,
 
-Hi Shunsuke,
+Just a quick note=E2=80=94we currently have some availability =
+for cost estimating work this week.
 
-One more result for the shared WCN3990/hw1.0/firmware-5.bin on a
-Xiaomi Pad 5 (nabu, Snapdragon 860, ath10k_snoc). This is a different
-WLAN.HL build from the ones in your December 10 report.
+If you=E2=80=99re planning tenders, we=
+ can help with fast turnaround.
 
-Fedora 45, kernel 7.4.0-krjy
-qmi fw_version 0x320f048c fw_build_timestamp 2021-07-30 10:14
-fw_build_id QC_IMAGE_VERSION_STRING=WLAN.HL.3.2.0-01164-QCAHLSWMTPLZ-1.424057.3
+Let me know if you'd like to get started.
 
-With the stock file (crc32 b3d4b790), iw showed MFP enabled and an
-RX rate of 780 Mbit/s on 5 GHz, VHT80, two streams. The AP reported
-6 Mbit/s for the station. A speed test gave about 30 Mbit/s.
+Regards,
 
-I changed only bit 12 of the features IE in a copy of the stock
-60-byte metadata file and loaded that override after a reboot.
-The resulting file matches yours (md5 7218bcced78fedb354472ea6c6510539).
-The driver now reports:
+Jane Wells | Sales Representative
+Plan Estimating
 
-  features wowlan,mfp,mgmt-tx-by-reference,non-bmi crc32 eda01cc5
+Click Here to Unsubscribe
 
-The AP now reports 780 Mbit/s and a speed test to a local server
-reached 560 Mbit/s. These are observations from one tablet, without
-a controlled same-server benchmark or repeated reconnect tests.
-The radio firmware and board data were unchanged.
-
-Codex assisted with the metadata change and drafting this report.
-I ran the tests on the tablet.
-
-
-
+On Tue, 24 Nov 2026 at 16:17, Jane Wells =
+<jw@planestimations.com> wrote:
+> Hello ,
+>
+> I wanted to send a quick =
+example of our estimating output.
+>
+> We recently completed a detailed CSI =
+takeoff covering multi-trade scope projects with structured cost breakdowns=
+.
+>
+> If interested, I can share a similar sample tailored to your work =
+scope.
+>
+> Should I send that?
+>
+> Regards,
+>
+> Jane Wells | Sales =
+Representative
+> Plan Estimating
+>
+> Click Here to Unsubscribe
+>
+> On Tue, 27 Oct 2026 at 16:16, Jane Wells <jw@planestimations.com> wrote:
+>> Hello ,
+>>
+>> Just circling back in case my previous email got buried.
+>>
+>> We support contractors with fast takeoffs to help save estimating =
+time.
+>>
+>> If helpful, I can provide a sample estimate so you can evaluate=
+.
+>>
+>> Feel free to reply if you=E2=80=99d like to take a look.
+>>
+>> Best,
+>>
+>> Jane Wells | Sales Representative
+>> Plan Estimating
+>>
+>> Click Here to Unsubscribe
+>>
+>> On Mon, 28 Sep 2026 at 23:48, Jane Wells=
+ <jw@planestimations.com> wrote:
+>>> We focus on detailed CSI estimating =
+solutions for developers working across residential projects.
+>>>
+>>> Each estimate comes with complete material breakdowns and clear trade =
+separation to support better bidding.
+>>>
+>>> Let me know if you=E2=80=99d =
+like to see an example or schedule a short discussion.
+>>>
+>>> Jane Wells | Sales Representative
+>>> Plan Estimating
+>>>
+>>> Click Here to Unsubscribe
 
