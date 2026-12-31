@@ -2,74 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BD10606A684
-	for <ath10k@archiver.kernel.org>; Thu, 31 Dec 2026 12:25:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CBC8606A31F
+	for <ath10k@archiver.kernel.org>; Thu, 31 Dec 2026 17:12:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZFnxjuU/;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=yKv6Lh3N
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rJqyW72A;
+	dkim=pass (2048-bit key) header.d=freebox-fr.20260707.gappssmtp.com header.i=@freebox-fr.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=uL+fvJGS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
-	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=FepK5s41bDujhRvYhZBr1XMHYMmA+O+zljgVAOkyJ4Q=; b=ZFnxjuU/3Kopd0w8Nvan5N3s0i
-	WbdIc4SmwXxlm6CZ8NvAuCSjCyIKfaxPh6IuEti1NpQxjFlbKOwL6hjhxXhFYTfJb1r2RX52nEbJP
-	zT8wkyADQsZIpA26zF5eNzDDJIHkSpni/Vd4u9UcRxEC+E0KhZrb/oZ11otqg7estGlrniVY5AITv
-	rbldoSG1IrxmNe95TImEmif5m93D82HCREGSMqEmCd3sk1vArAiKxrtXHv0EZFCh56MIrCa0qoK21
-	NozWMKfQQLu3iR2oNDwPQtX3yMiG+wp/+UmQsY0BK4JpHrVtyFWjY3GjFOcwcY99jOdYHr9gQQkl3
-	HciplHQg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Ztbm0YugO9Ddx4VYpV7uczkjvYQ2g1dXBVJ9LKJkn28=; b=rJqyW72AhmR1Cx
+	B9COWJgM5JNAtq3xvzdLI8uUwrnoAnD0Vgbhs+pL2cdCFhFLZvyq77HySiftU8fw6ohbkCZ/Dfwnp
+	qGprEnZNZBKxNXgRHyzFeEx8Ce7JnU5bfaAzwFeYIPXi0JxyZdWatjQgDhfVGaVdeKUKQhKzxr2fo
+	CFgpz3lSd4ZsA0duwvP7PirvCBhvfMgHuFWNqiYSfpILs1ugrf0FH4EnYsrjFng2sIX9hw+YPIyLp
+	J2KjawfruOVpkpZI4SfS3oXOnMXcUsCO1ZJrAOtYZzkyUvvLQ9zuc5Fz2UVZeReE87/NoJOPrMc4b
+	xaNdhnlYCYrwUpdtwyiw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjFDJ-000000005Hy-3qAq;
-	Thu, 31 Dec 2026 12:25:01 +0000
-Received: from s3.sipsolutions.net ([2a01:4f8:242:246e::2] helo=sipsolutions.net)
+	id 1xjJhc-00000000L3l-1Rgy;
+	Thu, 31 Dec 2026 17:12:36 +0000
+Received: from mail-wr1-x430.google.com ([2a00:1450:4864:20::430])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjFDG-000000005Gy-0Nyu;
-	Thu, 31 Dec 2026 12:25:01 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
-	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
-	Resent-Cc:Resent-Message-ID; bh=FepK5s41bDujhRvYhZBr1XMHYMmA+O+zljgVAOkyJ4Q=;
-	t=1798719897; x=1799929497; b=yKv6Lh3NXDsk7RJkCyYDU/nHKOEWA9tMB7B8BHV2rnKuICM
-	IjTloL+gQQI4ozGbpjwNTBrM2X+dPAIYm1faf8gMe0YUxR7+q25PbrwIfZHeyUsncmlI55ln6n49A
-	UdsF/Z+cwc0V0ALLXYT3xIah4/UsCC4ZhknY+aOsuH3hHgNHAfCidgSQC6Un86oCBim2Pfyg07QSg
-	hYrdfnNoll+8RCJ+WqGmv/3qphI5gFwPhsgV80xn8QB6A0LKCUvK5vLqMLb1lidg5GcV2ag7FHWtZ
-	amR/92/lZMb0+sc186EjykE+VbF6St4lNpUawKNDAvguRI4eCoO1IN4tQiG5U38Q==;
-Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
-	(Exim 4.98.2)
-	(envelope-from <johannes@sipsolutions.net>)
-	id 1xjFD8-00000001GDT-01lk;
-	Thu, 31 Dec 2026 13:24:50 +0100
-Message-ID: <66e28f45523309dbfda4d9e127e250793a7b15b7.camel@sipsolutions.net>
-Subject: Re: [PATCH wireless-next] wifi: mac80211: restart the RX BA session
- on a repeated ADDBA request
-From: Johannes Berg <johannes@sipsolutions.net>
-To: Florian Maurer <fmaurer@disroot.org>
-Cc: linux-wireless@vger.kernel.org, ath10k@lists.infradead.org, 
-	ath11k@lists.infradead.org, ath12k@lists.infradead.org, Felix Fietkau	
- <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, Remi Pommarel	
- <repk@triplefau.lt>, Manish Dharanenthiran	
- <manish.dharanenthiran@oss.qualcomm.com>, Hari Naraayana Desikan Kannan	
- <hnaraaya@qti.qualcomm.com>, Pablo Martin-Gomez <pmartin-gomez@freebox.fr>,
-  Andreas Ufert <ath11k@domov.de>, Miri Korenblit
- <miriam.rachel.korenblit@intel.com>, Ilan Peer	 <ilan.peer@intel.com>
-Date: Thu, 31 Dec 2026 13:24:49 +0100
-In-Reply-To: <20261231115241.1862098-1-fmaurer@disroot.org>
-References: <20261231115241.1862098-1-fmaurer@disroot.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	id 1xjJhZ-00000000L2S-00LO
+	for ath10k@lists.infradead.org;
+	Thu, 31 Dec 2026 17:12:35 +0000
+Received: by mail-wr1-x430.google.com with SMTP id ffacd0b85a97d-4f15e363f36so4306794f8f.2
+        for <ath10k@lists.infradead.org>; Thu, 31 Dec 2026 09:12:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=freebox-fr.20260707.gappssmtp.com; s=20260707; t=1798737150; x=1799341950; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ztbm0YugO9Ddx4VYpV7uczkjvYQ2g1dXBVJ9LKJkn28=;
+        b=uL+fvJGSh2/ukUpZ2cTvho9l6VK2w5qxoVbWRdcwDfkpDrNOkp3vSowrrfHWXV5pif
+         WTqph50HxS+Dff2ZI2QboLW0dZIew1wlaesdEel8eLT6PWzkZV//I80MuL8QxUoIAs/x
+         wlQySHUv4mSaUhPIOcCnGoH4HOKVmWPgh+uxSBGKMrt2P8Mg6YMj5YesPLyBGUdQKPXM
+         UzPLYZ9U3mGQfrLXc1TXL3ZN3WUChQJQDEMalABvjJVxgrT45+OlsS1IrdSI9pwr/+5A
+         E/tbIbrb2yZlDc4pxB8KV826RSGtLv0BzgNOQ2O1w0K4zuszlswbLTcL1/LwWElHcVvV
+         qsmQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798737150; x=1799341950;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ztbm0YugO9Ddx4VYpV7uczkjvYQ2g1dXBVJ9LKJkn28=;
+        b=Bf4gERYWkoAsWviJkTLd4AV9QJcBn4ESRBePXeZ4u088r59mEJBZb9La9DIPe5plgT
+         QGmkhnlQt2UB4Ze07oHY0MSVAS9oWREO3LOA6RO1X4R61lwbUqc01rPH2Ps+dyMS36yX
+         PEVgvT4g7YbRELz3Cl0gImfvbNcP+WKTB1nSLlrlj29T1ZyXy8Uy4m9djTXYbms0yxNO
+         88q7zS1uvJDozZRs2LfLd49F9uwP0kANPplNW4AAIh1fvmLwhXCr/v0sjJnGcU05uSJ/
+         3orBpDrXAHtIUY7EwOo64ymZ1SQgoVVnrYTT5ji4hNx7wyvgfmxdwWJq2a/EDtVsm2AC
+         OzJw==
+X-Forwarded-Encrypted: i=1; AL+hErFMJci8XDmNdJqEFQhrHJM98b6yuxnCahGB9PNrzCyNFQWi2Y8GXYXG+/DzeCSJfej7ibCjIto=@lists.infradead.org
+X-Gm-Message-State: AB4q+uG4jkeIasWsc/KQoJ/wGY0zUa2AWWv4I1aFUN9sEuXWZIXUk7mQ
+	YxWhzNM+84iS7b8DKRkBWEHg46FLZm4e8+sP32YrKOKs2nDUDks2bsqDZFfAoCwhOfo=
+X-Gm-Gg: AZFdTZc8nE1salrHG0mLBJ7cHQjuuGg5sqb7TWfpI7ttlsSbgQ2wgTUDbPOXrptYjf1
+	JsNNrLk/2VT5rRigmTVvRis8weSy3Rfsavd99VCHNvyL22fMK53xl/wP+C4cRZxAqfPIeOdOXCi
+	qtmClECTKLhjeYhKQXWsipOofE7CMu0ANNj59H26t96QU9P63Zzn7/A/kFBp31HZXPeaSQyEwbh
+	m7S4VY1HP/UMeVQ9WZCVb3zCO9j8ifPxVRh9VM6xy4cJ8xw5c4JURTsFoG7+1U44MM40SCoA2zW
+	9fdp5qyVfS1IWqPXAhbvijt5cn7LKLi5jQsSZxy/TIkuxAVgW/Mb8HpEWL5FihHK7ImfGJSkT0D
+	s8ZXdt474/aC/ocKeEYvqTu20ql0iZjZQCxhx3tYbTKTp8h90EWYCeLOstg/ksE/9h2fR5wAuHp
+	foiUnYRI/M43sSI/M6Lk/DxduyHPKu/YmfgySw9h69fxeJZ+VrTMuDd481nbBJodZlIgdd2ii3Z
+	oeXrEjoKW0EfCjnQ79F/slnM8wtX5pIPfRDBcLTcx/C7TbWPysnMimAEQyUQM7Np3b9F1ChNzUt
+	HiGTg4tQK9EtkqqyXpCCtNpubvz9ZpQNFysp7Uz3hX2x4ODl6EymcSO8HCqJZ1QXm6aDxkqWcUy
+	645w4EnY=
+X-Received: by 2002:a05:6000:420c:b0:4ef:a59f:69b with SMTP id ffacd0b85a97d-4f00e0e0c51mr44741326f8f.45.1798737150453;
+        Thu, 31 Dec 2026 09:12:30 -0800 (PST)
+Received: from [192.168.108.113] (freebox.vlq16.iliad.fr. [213.36.7.13])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cd030asm76236756f8f.50.2026.12.31.09.12.29
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 31 Dec 2026 09:12:30 -0800 (PST)
+Message-ID: <32d4e4ab-5d66-43a3-bae8-95d7e0f09538@freebox.fr>
+Date: Thu, 31 Dec 2026 18:12:29 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-malware-bazaar: not-scanned
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH wireless-next] wifi: mac80211: restart the RX BA session
+ on a repeated ADDBA request
+To: Johannes Berg <johannes@sipsolutions.net>,
+ Florian Maurer <fmaurer@disroot.org>
+Cc: linux-wireless@vger.kernel.org, ath10k@lists.infradead.org,
+ ath11k@lists.infradead.org, ath12k@lists.infradead.org,
+ Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
+ Remi Pommarel <repk@triplefau.lt>,
+ Manish Dharanenthiran <manish.dharanenthiran@oss.qualcomm.com>,
+ Hari Naraayana Desikan Kannan <hnaraaya@qti.qualcomm.com>,
+ Andreas Ufert <ath11k@domov.de>,
+ Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+ Ilan Peer <ilan.peer@intel.com>
+References: <20261231115241.1862098-1-fmaurer@disroot.org>
+ <66e28f45523309dbfda4d9e127e250793a7b15b7.camel@sipsolutions.net>
+Content-Language: en-US
+From: Pablo MARTIN-GOMEZ <pmartin-gomez@freebox.fr>
+In-Reply-To: <66e28f45523309dbfda4d9e127e250793a7b15b7.camel@sipsolutions.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_042458_418534_F3CAFA9E 
-X-CRM114-Status: UNSURE (   5.72  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261231_091233_094604_9D319532 
+X-CRM114-Status: GOOD (  12.16  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: ath10k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,18 +114,34 @@ List-Help: <mailto:ath10k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath10k>,
  <mailto:ath10k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath10k" <ath10k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 2026-12-31 at 11:52 +0000, Florian Maurer wrote:
-> We therefore always stop the
-> session and start a new one, as for a different token.
+On 31/12/2026 13:24, Johannes Berg wrote:
+> On Thu, 2026-12-31 at 11:52 +0000, Florian Maurer wrote:
+>> We therefore always stop the
+>> session and start a new one, as for a different token.
+> 
+> I don't see how this is acceptable to the spec.
+> 
+> pw-bot: rejected
+I agree that this statement per se is not compliant regarding the spec.
+But I'm not sure we agree on the why.
 
-I don't see how this is acceptable to the spec.
+The issue I have with the statement is that it's only compliant in case
+of success. In case of failure, an ADDBA request must be a no-op so the
+previous session must be kept in place; so if you fail to start a new
+session but you already stopped the old one and end up with no session
+at all, you are not compliant. So the way to do it would be create
+successfully the new session, have a infallible switch operation from
+the old session to the new one, and then stop the old one.
+Unfortunately, you will not achieve that by simply removing some lines
+of code.
 
-pw-bot: rejected
+Pablo MG
+
 
