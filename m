@@ -2,95 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20555606A31F
-	for <ath10k@archiver.kernel.org>; Wed, 30 Dec 2026 02:10:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B301606A31F
+	for <ath10k@archiver.kernel.org>; Thu, 31 Dec 2026 09:32:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MekONxgB;
-	dkim=pass (2048-bit key) header.d=segob.gob.mx header.i=@segob.gob.mx header.a=rsa-sha256 header.s=TM-DKIM-20210529143418 header.b=QFzxOslj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MxtBLDAs;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JYoUczpq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:Message-ID:Date:Subject:To:From:Cc:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Mj/DakdU0ezb6sU/1T84a3CHrnDLvDKALTKRZpb23Iw=; b=MekONxgBFyda8MoO286UIdY0/T
-	9CMs/Bcovg1zpe/26WUF0XP5aj+DI43qNCDl+4JxHcZ1WkVHM1mim6EJDefEVms93pRgV+TxFgSOV
-	K02FlOEi3ZiQBqNmj3BtT6pL7FzoUpWAOUJ5cMHpNUJy0u+DYQvHhwyd9A1YS1B15YN8N6caa4rTn
-	3KFSHY38rFiC0oL3Yh2MgBPbo7fb8Hsiri/r3YNQ6MPO/xykJpLpdz1IZT8ysYIrim4IEUoQO7H0i
-	IC9f/qbdSUA8I7px+oE9WiMKg93RPaYJtzefREdgxjoyiSBKVWcwfvwXGLDC8a7jwD/rtBFsJWaZn
-	CFWpBNGA==;
+	bh=r8UMv2+sVAnSz+20blpMJLjW3RngZZrv2eNmbncX1SE=; b=MxtBLDAsyblMXjBYmyntiyoRXm
+	I6vJEwtnWdltEgIjA8Qexea6hVSev1Got90lZ1IvLcvquRryhissuD3HcQzNW91qypNqBYa2A8iUC
+	qSrMe7WQUEaulOWjBwOn1MfGW9JMGRFR1drTP3BIzYlG9xHp8gXeMLPzBXashdWMHdiYJkjjXl99q
+	dlUGKjV0J9og28Q1d34kA8lwNkB4ze1//iVLOsN36WD1kuuqYA7xi0VXmSK9esXwil9Is+CMQfFKy
+	5jDEFGmgcIL+374SzZXke1f7eVjkCgfQQkg8Qk8x7irAVLQe8TGqGyoUae1/oZiaRgdH8z8elFkwo
+	9qgeceLw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xij9S-00000004v48-21qV;
-	Wed, 30 Dec 2026 02:10:54 +0000
-Received: from repost01.tmes.trendmicro.com ([18.208.22.193])
+	id 1xjCWY-0000000776H-0IyK;
+	Thu, 31 Dec 2026 09:32:42 +0000
+Received: from mail-ed1-x531.google.com ([2a00:1450:4864:20::531])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xij9P-00000004v2z-1CBn
+	id 1xjCWU-0000000775d-2k0L
 	for ath10k@lists.infradead.org;
-	Wed, 30 Dec 2026 02:10:52 +0000
-Received: from 187.218.29.253_.trendmicro.com (unknown [192.168.183.162])
-	by repost01.tmes.trendmicro.com (Postfix) with SMTP id 79B53C0001B0
-	for <ath10k@lists.infradead.org>; Wed, 30 Dec 2026 02:10:47 +0000 (UTC)
-X-TM-MAIL-RECEIVED-TIME: 1798596645.308000
-X-TM-MAIL-UUID: 49aff8e7-4c1e-4c23-be51-b102a0575b0d
-Received: from correoweb.segob.gob.mx (unknown [187.218.29.253])
-	by repre01.tmes.trendmicro.com (Trend Micro Email Security) with ESMTPS id 4B6C8C000205
-	for <ath10k@lists.infradead.org>; Wed, 30 Dec 2026 02:10:45 +0000 (UTC)
-Received: from SGCEI-MBX03.secgob.gob.mx (10.2.56.22) by
- SGCEI-MBX02.secgob.gob.mx (10.2.56.21) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.1748.39; Tue, 29 Dec 2026 19:41:50 -0600
-Received: from [10.0.10.83] (10.2.56.14) by correoweb.segob.gob.mx
- (10.2.56.22) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Tue, 29 Dec 2026 19:41:49 -0600
-From: Sarah Lancashire <www@segob.gob.mx>
-To: <ath10k@lists.infradead.org>
-Subject: =?utf-8?b?4KS14KS/4KS34KSvOiDgpIbgpKrgpJXgpYsg4KSt4KWB4KSX4KSk4KS+?=
- =?utf-8?b?4KSoIOCkleClhyDgpLjgpILgpKzgpILgpKcg4KSu4KWH4KSCLCDgpLXgpL/gpLU=?=
- =?utf-8?b?4KSw4KSjIOCkleClhyDgpLLgpL/gpI8g4KSJ4KSk4KWN4KSk4KSwIOCkpuClhw==?=
- =?utf-8?b?4KSC4KWk?=
-Date: Wed, 30 Dec 2026 02:41:52 +0100
-Message-ID: <179859491259.1124.15147092812912509470@segob.gob.mx>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	Thu, 31 Dec 2026 09:32:41 +0000
+Received: by mail-ed1-x531.google.com with SMTP id 4fb4d7f45d1cf-6d695597f12so5996900a12.2
+        for <ath10k@lists.infradead.org>; Thu, 31 Dec 2026 01:32:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798709556; x=1799314356; darn=lists.infradead.org;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=r8UMv2+sVAnSz+20blpMJLjW3RngZZrv2eNmbncX1SE=;
+        b=JYoUczpqkpMOleKQcjWz/eH1eJCicNr3ZpCBOR9pBBYaPxi1GBzxRr9ufihKZNoXPw
+         pVoGbHzgJNGq3l4lvmFlJaqoMHn8m4D5Y86K94G4NNchf4zxYXCEhPXnfhtnkIm41/wS
+         +AJETrKMJahxDDo/k5ARyf943vhRQraAYTJdpRjc/lXLOtAAkNSUINrGoWrLJ1fXhPtE
+         OdRTE3DNqVbzpbXhhxwF09UEbO3ZpgR+rgwE/yyxRT5Pa2esfFbsAYWjzw6N01XVVRjJ
+         5p7JK4zh5phx4GW8dxsEJhGA7+i6VuogkhQf5JMXbjD+h1nfLC9atIAr40TeuWIaezAK
+         OY6g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798709556; x=1799314356;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=r8UMv2+sVAnSz+20blpMJLjW3RngZZrv2eNmbncX1SE=;
+        b=2j4IgW/dnKGhz0CAJ570qNN7g8+TVbMwla+1ARIXWER8rUXBB+fINpsEeKyhiukavy
+         AD3MAZ/bhL8f4CXOOCPyhsHle4DvrZeTBIYoxFkdAalonPTtbKdfRwcrRfzx/sAWE+Xn
+         PDUaoqnqcDtHiqEAEKU0eq3CPAiU53bhcE1pH7PFbV64piUpXKYEvMcnTDfnu3bsyLDY
+         DbOc0sm1WqDWOydkd+mrWlGv685UDiaB3oDhFUDJEUA4iGME+JKiaurPxsw4gO4qKoFc
+         rHkN5F/pOpoe/hdiB8PqVUgDgivXN4mGJ8BVQVS68xMhNgx6GR4d73hdUe3P7vqjmJZ7
+         l2Cg==
+X-Forwarded-Encrypted: i=1; AL+hErG0wd5VqC7IV7xcGi+cuFQJNuh/Wq7R/jTeoi7634w26tl8eYHFHp7c5cTkoVX8tmb0OZQ+owg=@lists.infradead.org
+X-Gm-Message-State: AB4q+uE6SmN7ja5m4X9HpJL+vrG8NdBuQEKuyfL8BG/yOziNk+xPqR4p
+	GnoBzOPwvqO9dBInsbVl6UAiedX+iIuddRegnGlCq1D6e7YXvMGHsWq8
+X-Gm-Gg: AZFdTZc8G/j+x55iJZlNltIZTeABJmye2YEchCxWv6I1xLGyyj0XUv3KOa0xyixC0Yk
+	8F0okvNJRg+RSKel3EkJJylrMYFGQ6ONWSschnxP8EX8Tninxj+BKhmH3e4KkJ6bG0nDYbDHssJ
+	pfTusZyWviwLxcYimGXFLmcEzqM+ywKkBGwEmzYflKdEOo/jky6bVv+7bJDIQVsrH2bEWODKUcZ
+	ynCJekiWDj9mxOln2v8ouIJ8hHvItInzBRFg0zeCNS3MN5LS4r7ZPrRtxTkMyWeUmp4DmaB705P
+	usX+QdHYZq5hcRe5q3+Ob8pHqrfNipsk/lfQ1yD0eqijfNOrsoBcrYk+IdWaJg7/0Gy6ifwsgMm
+	zaCqOed1wd83UNrIj5vqUm1NSuAFxlwkanNIlaoyHmif6O8Tr/Nvk1tItsxUPVAFjjiUrssBAQV
+	cit6HzfGiZ7a8xjgatDiEIml0AzoVPsHAtkgpoeGmPPsNI81K2Stpk5K+ksICPcPUg/AYMO+a8k
+	Q19K5SLP2J55QEDisfcTpnWrG1XLcISXHhFmCsFEdHXkUZEfEPr4obooaBoqMsI6bwdyy7VP/mW
+	YIrZnmxDnKWFrkxJr27Co/r986rEpxu+X/VwOcr9CN2xjAEYQYg+iMnoDn3M383OI3g12WI=
+X-Received: by 2002:a05:6402:c710:20b0:6d6:ff4a:4c86 with SMTP id 4fb4d7f45d1cf-6d6ff4a501cmr6452525a12.3.1798709556135;
+        Thu, 31 Dec 2026 01:32:36 -0800 (PST)
+Received: from desktop-e5kmkj3.localnet ([64.226.75.86])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d01122a5f1sm9749869a12.1.2026.12.31.01.32.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 01:32:34 -0800 (PST)
+From: Mikalai Kaliaha <nikolaikolyago@gmail.com>
+To: "Nagashima, Shunsuke" <shunsuke@nagashi.ma>
+Cc: David Heidelberg <david@ixit.cz>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Conn O'Griofa <connogriofa@gmail.com>, Jeff Johnson <jjohnson@kernel.org>,
+ linux-wireless@vger.kernel.org, ath10k@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Fabricio Akio <fabricioakio@gmail.com>,
+ Tawheed Makhdoomi <_@tawheed.cc>
+Subject: Re: [PATCH ath-next 1/3] wifi: ath10k: set the PMF peer flag on WCN3990
+Date: Thu, 31 Dec 2026 12:32:32 +0300
+Message-ID: <L5ANHUJkShiidG9TQSFMoQ@gmail.com>
+In-Reply-To: <CACB3TC+oTHLdNW8W+1Snh3Ct4Z9S87SDYW3q92uz=EratJQ3FA@mail.gmail.com>
+References: <20261016-ath10k-series-v1-send-v1-0-c847697b3558@nagashi.ma>
+ <58d5c13e-3892-4042-99cc-ec7bc9f18452@ixit.cz>
+ <CACB3TC+oTHLdNW8W+1Snh3Ct4Z9S87SDYW3q92uz=EratJQ3FA@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-TM-AS-ERS: 187.218.29.253-0.0.0.0
-X-TMASE-Version: StarCloud-1.3-9.2.1014-30412.003
-X-TMASE-Result: 10-3.176300-4.500000
-X-TMASE-MatchedRID: NdUk2cVEpTYUBk6bcjLh2tVqhd6k0DmdyfjF8MS6pxVBRmUI+A4g/LWL
-	IdIxkpCPsmznRYeE6hqNfczRoWaFQ7hhbcg8GUOa0Gn0wMvcnm9WPx536TZMQP05USGGnYJJ+cK
-	0urbXUvViyuQOZndK/eaOLqeqLSisrIb1ErZspKx3m+zkUX5nnC77SjLif/8NnUMd2b0ZX2VhPh
-	Lr6FkJ2A==
-X-TMASE-XGENCLOUD: 484aaf7a-1fe5-45f0-90b3-a7a57e283c50-0-0-200-0
-X-TM-Deliver-Signature: 60C33ACB4215395098CB56E017C8B3F0
-X-TM-Addin-Auth: phCOgJ3ToQPhx08MpZhxf3X7DFNynoL4dbmgxEI27VMfhVlYAjiYQWuhRMW
-	tsbJ+VFKx8yZL7QQg3KC7WWci+1unF+qRdmizzwkHtMQpIQIg5knEaIs9b9CuH5t7jOETDyNpMt
-	dW3z/sjeky+H/oLs5OpJ0nsLQ3Cvt8Y0fx6BpKLA7YvXyPQ8umxJCUV7cGAAssQqy1XNUszEpXE
-	7ZH6JINCvxjYn5jrW4y6PGC0cdII5mN2gvZnx2kIFZSNr/jQJxoKIJNuwEdrnL44OVwYjx1UGC/
-	wDhkbFofGe12FVMPJiBfbeOLu2Tlq6WS9r8q.VZCxkoduetoHq7/1KVHIYPHXWpBeEhqjK9mdnM
-	TIuGKbgWPzlZN8U73VunDBzReKn7bb5ebFqjnSXgP9V1XC9fB7JhZ1URSg84DlMXX+kXmK/bboB
-	BSDtnGXhiu2Dn6hXIEvEdK6d41ghs8czJhaoO0jE9u/W2xiRpk+D16cto2m/fBAxAVskZnKJMOj
-	uvbbOl9hLnrsMW6i/bLHzpHiD1/1aaQPHRKsL/vO6UpbPYiTnHOgTzm/avVnw5TlYwkQsuDwwJG
-	xSWWYiDNpK0HJ3GMUx1Km+whrX6eR8nQzghixSm1WSwfhTfnOv7mRgZHxcvlOBQ6sA6jFzUJ+yX
-	InZQ==
-X-TM-Addin-ProductCode: EMS
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=segob.gob.mx;
-	s=TM-DKIM-20210529143418; t=1798596647;
-	bh=Mj/DakdU0ezb6sU/1T84a3CHrnDLvDKALTKRZpb23Iw=; l=2748;
-	h=From:To:Date;
-	b=QFzxOsljfw0VQsk6cKOX3mdm1zDuEPXFNSeA+/2sbzZEj2CY1vpdSBtyc98JnHYdP
-	 4PWrlXCFrsBh7eSh5AyI1Qa53HxTlfhSKqTcr2AxtQq/vR/LFHQArkaYc+t329Qrcs
-	 mZJ28XE6m9bIvfP604Od+6GlI30uvZvaOwTKYZrGcvxXnOYXFwxWi33ptlSSKsXUSA
-	 2oQOgHwHrHzHDelzRNvXv8cjr0EigQ0XOYpnh5XNRcppbQvmai4aNn3FFHqR0sxhTT
-	 j/kcHeJumbd89a7nJNhAvhj0Lqaz6XJvfmafS9PEkqZ+bFBk+bTZRpbQ/MD7QnpxUe
-	 KntkYDnLOGRoQ==
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_181051_585236_842B887E 
-X-CRM114-Status: UNSURE (   0.69  )
+X-CRM114-CacheID: sfid-20261231_013238_771754_1A00E106 
+X-CRM114-Status: UNSURE (   6.79  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -0.2 (/)
+X-Spam-Score: -2.1 (--)
 X-BeenThere: ath10k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -100,49 +107,47 @@ List-Post: <mailto:ath10k@lists.infradead.org>
 List-Help: <mailto:ath10k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath10k>,
  <mailto:ath10k-request@lists.infradead.org?subject=subscribe>
-Reply-To: Sarah Lancashire <carlocasa@i-ken.org>
 Sender: "ath10k" <ath10k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,LOTS_OF_MONEY,MAILING_LIST_MULTI,
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
 	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-4KS14KS/4KS34KSvOiDgpIbgpKrgpJXgpYsg4KSt4KWB4KSX4KSk4KS+4KSoIOCkleClhyDgpLjg
-pILgpKzgpILgpKcg4KSu4KWH4KSCLCDgpLXgpL/gpLXgpLDgpKMg4KSV4KWHIOCksuCkv+CkjyDg
-pIngpKTgpY3gpKTgpLAg4KSm4KWH4KSC4KWkCgrgpLDgpYfgpKvgpLDgpYfgpILgpLgg4KSo4KSC
-4KSs4KSwOiBDUC9XQi1GUi8yMC1FVTgKCuCkuOClgeCkquCljeCksOCkreCkvuCkpCwKCuCkueCk
-ruClh+CkgiDgpKrgpJXgpY3gpJXgpL4g4KSo4KS54KWA4KSCIOCkquCkpOCkviDgpJXgpL8g4KSG
-4KSq4KSV4KWLIOCkueCkruCkvuCksOCkviDgpKrgpL/gpJvgpLLgpL4g4KSF4KSC4KSX4KWN4KSw
-4KWH4KSc4KS84KWAIOCkuOCkguCkpuClh+CktiDgpK7gpL/gpLLgpL4g4KSv4KS+IOCkqOCkueCl
-gOCkgiwg4KSy4KWH4KSV4KS/4KSoIOCkueCkriDgpIfgpLgg4KSu4KS+4KSn4KWN4KSv4KSuIOCk
-uOClhyDgpIbgpKrgpJXgpYsg4KSs4KSn4KS+4KSIIOCkpuClh+CkqOCkviDgpJrgpL7gpLngpKTg
-pYcg4KS54KWI4KSCIOCklOCksCDgpLjgpYLgpJrgpL/gpKQg4KSV4KSw4KSo4KS+IOCkmuCkvuCk
-ueCkpOClhyDgpLngpYjgpIIg4KSV4KS/IOCkteCkv+CkreCkv+CkqOCljeCkqCDgpLjgpILgpJfg
-pKDgpKjgpYvgpIIg4KSU4KSwIOCkteCkv+CkpOCljeCkpOClgOCkryDgpLjgpILgpLjgpY3gpKXg
-pL7gpKjgpYvgpIIg4KSu4KWH4KSCIOCkruCljOCknOClguCkpiDgpLjgpK3gpYAg4KSy4KS+4KS1
-4KS+4KSw4KS/4KS4IOCkq+CkguCkoeCli+CkgiDgpJXgpYAg4KSX4KS54KSoIOCkuOCkruClgOCk
-leCljeCkt+CkviDgpJTgpLAg4KSv4KWC4KSw4KWL4KSq4KWA4KSvIOCkuOCkguCkmCAoRXVyb3Bl
-YW4gVW5pb24pIOCkleClhyDgpJHgpKHgpL/gpJ/gpLAg4KSV4KWAIOCkruClguCksuCljeCkr+Ck
-vuCkguCkleCkqCDgpLDgpL/gpKrgpYvgpLDgpY3gpJ8g4KSV4KWHIOCkhuCkp+CkvuCksCDgpKrg
-pLAsIOCkhuCkquCkleCkviDgpIjgpK7gpYfgpLIg4KS14KS/4KS14KSw4KSjIOCkueCkruCkvuCk
-sOClhyDgpJXgpL7gpLDgpY3gpK/gpL7gpLLgpK8g4KSV4KWLIOCkreClh+CknOCkviDgpJfgpK/g
-pL4g4KS54KWI4KWkIOCkh+CkuOCkleClhyDgpKTgpLngpKQsIOKCrDEsODUwLDAwMC4wMCBFVVIg
-4KSV4KWAIOCksOCkvuCktuCkvyDgpIbgpKrgpJXgpYcg4KSm4KWH4KS2IOCkruClh+CkgiDgpIbg
-pKrgpJXgpYcg4KSs4KWI4KSC4KSVIOCkluCkvuCkpOClhyDgpK7gpYfgpIIg4KSk4KWB4KSw4KSC
-4KSkIOCkn+CljeCksOCkvuCkguCkuOCkq+CksCDgpJXgpYAg4KSc4KS+4KSo4KWAIOCkueCliOCl
-pAoK4oKsMSw4NTAsMDAwLjAwIEVVUiDgpJXgpYAg4KSv4KS5IOCksOCkvuCktuCkvyDgpKTgpYHg
-pLDgpILgpKQg4KSq4KWN4KSw4KS+4KSq4KWN4KSkIOCkleCksOCkqOClhyDgpJXgpYcg4KSy4KS/
-4KSPLCDgpJXgpYPgpKrgpK/gpL4g4KSG4KScIOCkueClgCDgpIXgpKrgpKjgpYAg4KSq4KS44KSC
-4KSm4KWA4KSm4KS+IOCkreCkvuCkt+CkviDgpK7gpYfgpIIg4KSF4KSq4KSo4KS+IOCkn+Clh+Ck
-suClgOCkq+Cli+CkqCDgpKjgpILgpKzgpLAg4KSy4KS/4KSW4KSV4KSwIOCkueCkruClh+CkgiDg
-pIngpKTgpY3gpKTgpLAg4KSm4KWH4KSC4KWkIOCkh+CkuOCkuOClhyDgpLngpK7gpL7gpLDgpYAg
-4KSq4KWH4KSu4KWH4KSC4KSfIOCkoeCkvuCkr+CksOClh+CkleCljeCkn+CksCwg4KS24KWN4KSw
-4KWA4KSu4KSk4KWAIOCkruCkvuCksOCljeCkl+CksOClh+CknyDgpLLgpYfgpLXgpYfgpJ8sIOCk
-huCkquCkuOClhyDgpLjgpYDgpKfgpYcg4KS44KSC4KSq4KSw4KWN4KSVIOCkleCksCDgpLjgpJXg
-pYfgpILgpJfgpYDgpaQKCuCkj+CklSDgpKzgpL7gpLAg4KSr4KS/4KSwLCDgpKzgpKfgpL7gpIgg
-4KS54KWLIQoK4KS44KS+4KSm4KSwLArgpKvgpL7gpIfgpKjgpYfgpILgpLbgpL/gpK/gpLIg4KS4
-4KSw4KWN4KS14KS/4KS44KWH4KScLCDgpK/gpYLgpKjgpL7gpIfgpJ/gpYfgpKEg4KSV4KS/4KSC
-4KSX4KSh4KSuCg==
+On Thursday, December 10, 2026 you wrote:
+> With that, the file with
+> the bit has run on 01387, c10-00459 and HL.3.2.0.c8.
+
+Hi Shunsuke,
+
+One more result for the shared WCN3990/hw1.0/firmware-5.bin on a
+Xiaomi Pad 5 (nabu, Snapdragon 860, ath10k_snoc). This is a different
+WLAN.HL build from the ones in your December 10 report.
+
+Fedora 45, kernel 7.4.0-krjy
+qmi fw_version 0x320f048c fw_build_timestamp 2021-07-30 10:14
+fw_build_id QC_IMAGE_VERSION_STRING=WLAN.HL.3.2.0-01164-QCAHLSWMTPLZ-1.424057.3
+
+With the stock file (crc32 b3d4b790), iw showed MFP enabled and an
+RX rate of 780 Mbit/s on 5 GHz, VHT80, two streams. The AP reported
+6 Mbit/s for the station. A speed test gave about 30 Mbit/s.
+
+I changed only bit 12 of the features IE in a copy of the stock
+60-byte metadata file and loaded that override after a reboot.
+The resulting file matches yours (md5 7218bcced78fedb354472ea6c6510539).
+The driver now reports:
+
+  features wowlan,mfp,mgmt-tx-by-reference,non-bmi crc32 eda01cc5
+
+The AP now reports 780 Mbit/s and a speed test to a local server
+reached 560 Mbit/s. These are observations from one tablet, without
+a controlled same-server benchmark or repeated reconnect tests.
+The radio firmware and board data were unchanged.
+
+Codex assisted with the metadata change and drafting this report.
+I ran the tests on the tablet.
+
+
+
 
